@@ -1,0 +1,5594 @@
+{
+  "report": {
+    "model_name": "Football Betting OneShot",
+    "model_version": "v0.19.0",
+    "report_type": "确定性赛前分析",
+    "analysis_timestamp": "2026-11-30T13:50:44+00:00",
+    "final_execution_version": false,
+    "ai_provider": null,
+    "ai_model": null,
+    "market_checkpoint": {
+      "stage": "T-6H",
+      "scheduled_at": "2026-11-30T21:45:00+08:00",
+      "captured_at": "2026-11-30T21:50:29.453092+08:00",
+      "target_minutes_before": 360,
+      "actual_minutes_before": 354.51,
+      "lateness_minutes": 5.49,
+      "exact": false,
+      "capture_quality": "historical_recovery",
+      "historical_recovery": {
+        "status": "recovered",
+        "files": [
+          {
+            "file": "data/fetch_runs/20261130_215029_checkpoint_T_6H/20261130_215029_nowscore.json",
+            "status": "recovered",
+            "recovered_companies": 17,
+            "recovered_quotes": 48
+          }
+        ],
+        "recovered_quotes": 48
+      }
+    },
+    "checkpoint_health": {
+      "stage": "T-6H",
+      "scheduled_at": "2026-11-30T21:45:00+08:00",
+      "captured_at": "2026-11-30T21:50:29.453092+08:00",
+      "status": "historical_recovery",
+      "recovered_quotes": 48
+    }
+  },
+  "match": {
+    "business_date": "2026-11-30",
+    "match_id": "2993876",
+    "home": "卡利亚里",
+    "away": "AC米兰",
+    "match_num": "周一003",
+    "competition": "意甲",
+    "league": "意甲",
+    "kickoff_local": "2026-12-01T03:45+08:00",
+    "canonical_match_id": "FBOS-202612010345-e9125ced48",
+    "provider_match_id": "2993876"
+  },
+  "decisions": {
+    "unique_primary_dimension": "亚洲让球：主队+0.75（模型55.9%）",
+    "primary_contract": {
+      "contract_id": "asian_handicap.0.75.home",
+      "family": "asian_handicap",
+      "selection": "home",
+      "label": "亚洲让球：主队+0.75",
+      "line": 0.75,
+      "model_probability": 0.559337,
+      "conservative_probability": 0.484337,
+      "push_probability": 0.119731,
+      "fair_odds": 1.7878,
+      "odds": null,
+      "reference_odds": 1.82,
+      "market_probability": null,
+      "edge": null,
+      "ev": null,
+      "reference_ev": 0.070755,
+      "price_source": "asian_handicap_consensus_reference",
+      "price_executable": false,
+      "scope": "90分钟含伤停，不含加时与点球"
+    },
+    "primary_selection_rule": {
+      "candidate_scope": "每场各玩法先选一个最佳方向，再跨玩法选一个唯一主维度",
+      "minimum_model_probability": 0.5,
+      "minimum_decimal_odds_or_fair_odds": 1.45,
+      "ranking": "保守概率 + 0.5×模型相对市场优势；同分取模型概率更高者",
+      "abstain_allowed": true
+    },
+    "dimension_predictions": {
+      "1x2": {
+        "contract_id": "1x2.away",
+        "family": "1x2",
+        "selection": "away",
+        "label": "胜平负：客胜",
+        "line": null,
+        "model_probability": 0.507633,
+        "conservative_probability": 0.432633,
+        "push_probability": 0.0,
+        "fair_odds": 1.9699,
+        "odds": null,
+        "reference_odds": 1.81,
+        "market_probability": 0.524181,
+        "edge": -0.016548,
+        "ev": null,
+        "reference_ev": -0.081185,
+        "price_source": "bookmaker_consensus_reference",
+        "price_executable": false,
+        "scope": "90分钟含伤停，不含加时与点球"
+      },
+      "double_chance": {
+        "contract_id": "double_chance.1x",
+        "family": "double_chance",
+        "selection": "1x",
+        "label": "主队不败（1X）",
+        "line": null,
+        "model_probability": 0.492367,
+        "conservative_probability": 0.417367,
+        "push_probability": 0.0,
+        "fair_odds": 2.031,
+        "odds": null,
+        "reference_odds": 2.102,
+        "market_probability": 0.475819,
+        "edge": 0.016548,
+        "ev": null,
+        "reference_ev": 0.034778,
+        "price_source": "derived_no_vig_1x2_reference",
+        "price_executable": false,
+        "scope": "90分钟含伤停，不含加时与点球"
+      },
+      "btts": {
+        "contract_id": "btts.yes",
+        "family": "btts",
+        "selection": "yes",
+        "label": "双方进球：是",
+        "line": null,
+        "model_probability": 0.518954,
+        "conservative_probability": 0.443954,
+        "push_probability": 0.0,
+        "fair_odds": 1.927,
+        "odds": null,
+        "reference_odds": null,
+        "market_probability": null,
+        "edge": null,
+        "ev": null,
+        "reference_ev": null,
+        "price_source": null,
+        "price_executable": false,
+        "scope": "90分钟含伤停，不含加时与点球"
+      },
+      "total": {
+        "contract_id": "total.2.5.under",
+        "family": "total",
+        "selection": "under",
+        "label": "大小球：小2.5",
+        "line": 2.5,
+        "model_probability": 0.503473,
+        "conservative_probability": 0.428473,
+        "push_probability": 0.0,
+        "fair_odds": 1.9862,
+        "odds": null,
+        "reference_odds": 1.92,
+        "market_probability": null,
+        "edge": null,
+        "ev": null,
+        "reference_ev": -0.033331,
+        "price_source": "asian_total_consensus_reference",
+        "price_executable": false,
+        "scope": "90分钟含伤停，不含加时与点球"
+      },
+      "asian_handicap": {
+        "contract_id": "asian_handicap.0.75.home",
+        "family": "asian_handicap",
+        "selection": "home",
+        "label": "亚洲让球：主队+0.75",
+        "line": 0.75,
+        "model_probability": 0.559337,
+        "conservative_probability": 0.484337,
+        "push_probability": 0.119731,
+        "fair_odds": 1.7878,
+        "odds": null,
+        "reference_odds": 1.82,
+        "market_probability": null,
+        "edge": null,
+        "ev": null,
+        "reference_ev": 0.070755,
+        "price_source": "asian_handicap_consensus_reference",
+        "price_executable": false,
+        "scope": "90分钟含伤停，不含加时与点球"
+      },
+      "exact_total": {
+        "contract_id": "exact_total.2",
+        "family": "exact_total",
+        "selection": "2",
+        "label": "精确总进球：2",
+        "line": null,
+        "model_probability": 0.247463,
+        "conservative_probability": 0.172463,
+        "push_probability": 0.0,
+        "fair_odds": 4.041,
+        "odds": null,
+        "reference_odds": null,
+        "market_probability": null,
+        "edge": null,
+        "ev": null,
+        "reference_ev": null,
+        "price_source": null,
+        "price_executable": false,
+        "scope": "90分钟含伤停，不含加时与点球",
+        "goals": "2",
+        "consistency": {
+          "status": "aligned_with_total_dimension",
+          "total_contract_id": "total.2.5.under",
+          "total_selection": "under",
+          "total_line": 2.5,
+          "compatible_bucket_count": 3
+        }
+      },
+      "exact_score": {
+        "contract_id": "exact_score.1-1",
+        "family": "exact_score",
+        "selection": "1-1",
+        "label": "精确比分：1-1",
+        "line": null,
+        "model_probability": 0.117942,
+        "conservative_probability": 0.042942,
+        "push_probability": 0.0,
+        "fair_odds": 8.4787,
+        "odds": null,
+        "reference_odds": null,
+        "market_probability": null,
+        "edge": null,
+        "ev": null,
+        "reference_ev": null,
+        "price_source": null,
+        "price_executable": false,
+        "scope": "90分钟含伤停，不含加时与点球",
+        "score": "1-1"
+      }
+    },
+    "unique_score": "1-1",
+    "score_top3": [
+      {
+        "score": "1-1",
+        "probability": 0.117942,
+        "fair_odds": 8.4787,
+        "rank": 1
+      },
+      {
+        "score": "0-1",
+        "probability": 0.113154,
+        "fair_odds": 8.8375,
+        "rank": 2
+      },
+      {
+        "score": "1-2",
+        "probability": 0.095397,
+        "fair_odds": 10.4825,
+        "rank": 3
+      }
+    ],
+    "prediction_tier": "formal",
+    "formal_unique_score": "1-1",
+    "checkpoint_feature_summary": {
+      "snapshot_count": 3,
+      "state": "tracked",
+      "leader_reversals": 0,
+      "probability_delta": {
+        "home": 0.003425,
+        "draw": 0.001255,
+        "away": -0.00468
+      }
+    },
+    "score_reasoning": "正式唯一比分采用比分矩阵峰值（单格概率11.8%；符合平局主剧本、落在总进球众数2、符合双方进球倾向、净胜球接近亚洲让球中枢+0.75）。情景选择器建议1-2，当前仅作影子候选，待样本外验证后再决定是否覆盖。",
+    "score_selection_trace": {
+      "method": "matrix_map_with_scenario_challenger_v1",
+      "selected_score": "1-1",
+      "selected_probability": 0.117942,
+      "mathematical_first_score": "1-1",
+      "scenario_selected_score": "1-2",
+      "scenario_selected_probability": 0.095397,
+      "model_outcome_leader": "away",
+      "market_outcome_leader": "away",
+      "total_goal_centre": 2.5,
+      "asian_handicap_median": 0.75,
+      "btts_yes": true,
+      "confidence": "高",
+      "utility_gap_to_second": 0.187193,
+      "main_risk": "裁判公开样本的牌数与红牌率偏高，比分右尾和比赛状态突变风险高于基础泊松假设",
+      "selected_factors": [
+        "符合平局主剧本",
+        "落在总进球众数2",
+        "符合双方进球倾向",
+        "净胜球接近亚洲让球中枢+0.75"
+      ],
+      "candidates": [
+        {
+          "rank": 1,
+          "score": "1-2",
+          "matrix_probability": 0.095397,
+          "scenario_score": 1.030576,
+          "factor_contributions": {
+            "比分矩阵": 0.4449,
+            "模型方向": 0.18,
+            "总进球中枢": 0.1,
+            "双方进球": 0.08,
+            "市场方向": 0.1,
+            "亚洲让球": 0.0857,
+            "比赛剧本": 0.04
+          },
+          "decision": "challenger_selected",
+          "rejection_reason": null
+        },
+        {
+          "rank": 2,
+          "score": "0-1",
+          "matrix_probability": 0.113154,
+          "scenario_score": 0.843384,
+          "factor_contributions": {
+            "比分矩阵": 0.5277,
+            "模型方向": 0.18,
+            "总进球中枢": 0.02,
+            "双方进球": -0.04,
+            "市场方向": 0.1,
+            "亚洲让球": 0.0857,
+            "比赛剧本": -0.03
+          },
+          "decision": "rejected",
+          "rejection_reason": "综合情景分低于候选，不按相邻比分算命中"
+        },
+        {
+          "rank": 3,
+          "score": "0-2",
+          "matrix_probability": 0.091523,
+          "scenario_score": 0.795372,
+          "factor_contributions": {
+            "比分矩阵": 0.4268,
+            "模型方向": 0.18,
+            "总进球中枢": 0.1,
+            "双方进球": -0.04,
+            "市场方向": 0.1,
+            "亚洲让球": 0.0286,
+            "比赛剧本": 0.0
+          },
+          "decision": "rejected",
+          "rejection_reason": "综合情景分低于候选，不按相邻比分算命中"
+        },
+        {
+          "rank": 4,
+          "score": "1-3",
+          "matrix_probability": 0.05144,
+          "scenario_score": 0.688453,
+          "factor_contributions": {
+            "比分矩阵": 0.2399,
+            "模型方向": 0.18,
+            "总进球中枢": 0.02,
+            "双方进球": 0.08,
+            "市场方向": 0.1,
+            "亚洲让球": 0.0286,
+            "比赛剧本": 0.04
+          },
+          "decision": "rejected",
+          "rejection_reason": "综合情景分低于候选，不按相邻比分算命中"
+        },
+        {
+          "rank": 5,
+          "score": "1-1",
+          "matrix_probability": 0.117942,
+          "scenario_score": 0.617143,
+          "factor_contributions": {
+            "比分矩阵": 0.55,
+            "模型方向": -0.12,
+            "总进球中枢": 0.1,
+            "双方进球": 0.08,
+            "市场方向": -0.05,
+            "亚洲让球": 0.0571,
+            "比赛剧本": 0.0
+          },
+          "decision": "matrix_selected",
+          "rejection_reason": null
+        },
+        {
+          "rank": 6,
+          "score": "2-1",
+          "matrix_probability": 0.061467,
+          "scenario_score": 0.336638,
+          "factor_contributions": {
+            "比分矩阵": 0.2866,
+            "模型方向": -0.12,
+            "总进球中枢": 0.1,
+            "双方进球": 0.08,
+            "市场方向": -0.05,
+            "亚洲让球": 0.0,
+            "比赛剧本": 0.04
+          },
+          "decision": "rejected",
+          "rejection_reason": "综合情景分低于候选，不按相邻比分算命中"
+        },
+        {
+          "rank": 7,
+          "score": "2-2",
+          "matrix_probability": 0.049717,
+          "scenario_score": 0.258987,
+          "factor_contributions": {
+            "比分矩阵": 0.2318,
+            "模型方向": -0.12,
+            "总进球中枢": 0.02,
+            "双方进球": 0.08,
+            "市场方向": -0.05,
+            "亚洲让球": 0.0571,
+            "比赛剧本": 0.04
+          },
+          "decision": "rejected",
+          "rejection_reason": "综合情景分低于候选，不按相邻比分算命中"
+        },
+        {
+          "rank": 8,
+          "score": "0-0",
+          "matrix_probability": 0.069948,
+          "scenario_score": 0.143332,
+          "factor_contributions": {
+            "比分矩阵": 0.3262,
+            "模型方向": -0.12,
+            "总进球中枢": 0.0,
+            "双方进球": -0.04,
+            "市场方向": -0.05,
+            "亚洲让球": 0.0571,
+            "比赛剧本": -0.03
+          },
+          "decision": "rejected",
+          "rejection_reason": "综合情景分低于候选，不按相邻比分算命中"
+        }
+      ],
+      "rule": "比分预测与比分投注分离；只有取得可成交赔率且EV通过，才生成模拟注单。"
+    },
+    "mathematical_first": "90分钟主胜24.4%、平局24.8%、客胜50.8%；λ=1.04-1.62。",
+    "market_first": "多公司去水共识主胜21.7%、平局25.9%、客胜52.4%；大小球中轴2.50。",
+    "match_story": "AC米兰的进攻期望更高，卡利亚里需要依靠主场开局和转换效率保持平衡；总进球中枢处于常规区间，2至3球是主要密集带；教练剧本：客队教练的客场组织与拿分稳定性更强（主场PPG 1.53，客场PPG 2.09；样本 32/117 场），更支持其在僵持阶段掌控调整节奏；裁判剧本：M. 迪.比路在228场公开样本中场均双方合计黄牌约4.38、红牌约0.20，比赛中断与红牌尾部风险偏高，领先方未必能平稳控场。",
+    "market_conflict": "多公司市场对客胜的定价比模型更强1.7%，不能把市场热度直接当成模型优势",
+    "score_vs_outcome_explanation": "唯一比分1-1只是单个比分格的最高点；胜平负主线客胜是多个比分格合计，二者不要求同方向。",
+    "maximum_error_points": [
+      "裁判公开样本的牌数与红牌率偏高，比分右尾和比赛状态突变风险高于基础泊松假设",
+      "若早段进球、红牌或比赛节奏偏离基准，总进球与比分尾部会同步变化",
+      "首发或关键伤停与当前假设不一致，会直接改变双方λ",
+      "临盘若出现跨公司同步升降盘，本次赛前快照的价格结构会失效"
+    ],
+    "value_judgement": "仅完成模型概率与市场基线；须取得用户渠道即时赔率后才计算EV。",
+    "final_state": "空仓｜未锁单",
+    "data_grade": "B",
+    "checkpoint_count": 3
+  },
+  "model": {
+    "status": "确定性融合模型（可核验近期攻防 + 市场校准）",
+    "method": "recent_form_market_calibrated_poisson_v2",
+    "lambda_home": 1.042319,
+    "lambda_away": 1.617681,
+    "rho": 0.0,
+    "expected_goals": 2.66,
+    "probabilities": {
+      "home": 0.244394,
+      "draw": 0.247973,
+      "away": 0.507633
+    },
+    "total_goals_buckets": [
+      {
+        "goals": "0",
+        "probability": 0.069948
+      },
+      {
+        "goals": "1",
+        "probability": 0.186062
+      },
+      {
+        "goals": "2",
+        "probability": 0.247463
+      },
+      {
+        "goals": "3",
+        "probability": 0.219417
+      },
+      {
+        "goals": "4",
+        "probability": 0.145912
+      },
+      {
+        "goals": "5",
+        "probability": 0.077625
+      },
+      {
+        "goals": "6+",
+        "probability": 0.053572
+      }
+    ],
+    "btts": {
+      "yes": 0.518954,
+      "no": 0.481046,
+      "judgement": "双方进球无明显倾向"
+    },
+    "score_probabilities": [
+      {
+        "score": "1-1",
+        "probability": 0.117942,
+        "fair_odds": 8.4787,
+        "rank": 1
+      },
+      {
+        "score": "0-1",
+        "probability": 0.113154,
+        "fair_odds": 8.8375,
+        "rank": 2
+      },
+      {
+        "score": "1-2",
+        "probability": 0.095397,
+        "fair_odds": 10.4825,
+        "rank": 3
+      },
+      {
+        "score": "0-2",
+        "probability": 0.091523,
+        "fair_odds": 10.9262,
+        "rank": 4
+      },
+      {
+        "score": "1-0",
+        "probability": 0.072908,
+        "fair_odds": 13.7158,
+        "rank": 5
+      },
+      {
+        "score": "0-0",
+        "probability": 0.069948,
+        "fair_odds": 14.2963,
+        "rank": 6
+      },
+      {
+        "score": "2-1",
+        "probability": 0.061467,
+        "fair_odds": 16.2689,
+        "rank": 7
+      },
+      {
+        "score": "1-3",
+        "probability": 0.05144,
+        "fair_odds": 19.44,
+        "rank": 8
+      },
+      {
+        "score": "2-2",
+        "probability": 0.049717,
+        "fair_odds": 20.1139,
+        "rank": 9
+      },
+      {
+        "score": "0-3",
+        "probability": 0.049352,
+        "fair_odds": 20.2626,
+        "rank": 10
+      }
+    ],
+    "market_predictions": [
+      {
+        "contract_id": "1x2.home",
+        "family": "1x2",
+        "selection": "home",
+        "label": "胜平负：主胜",
+        "line": null,
+        "model_probability": 0.244394,
+        "conservative_probability": 0.169394,
+        "push_probability": 0.0,
+        "fair_odds": 4.0918,
+        "odds": null,
+        "reference_odds": 4.33,
+        "market_probability": 0.217012,
+        "edge": 0.027382,
+        "ev": null,
+        "reference_ev": 0.058227,
+        "price_source": "bookmaker_consensus_reference",
+        "price_executable": false,
+        "scope": "90分钟含伤停，不含加时与点球"
+      },
+      {
+        "contract_id": "1x2.draw",
+        "family": "1x2",
+        "selection": "draw",
+        "label": "胜平负：平局",
+        "line": null,
+        "model_probability": 0.247973,
+        "conservative_probability": 0.172973,
+        "push_probability": 0.0,
+        "fair_odds": 4.0327,
+        "odds": null,
+        "reference_odds": 3.63,
+        "market_probability": 0.258807,
+        "edge": -0.010834,
+        "ev": null,
+        "reference_ev": -0.099858,
+        "price_source": "bookmaker_consensus_reference",
+        "price_executable": false,
+        "scope": "90分钟含伤停，不含加时与点球"
+      },
+      {
+        "contract_id": "1x2.away",
+        "family": "1x2",
+        "selection": "away",
+        "label": "胜平负：客胜",
+        "line": null,
+        "model_probability": 0.507633,
+        "conservative_probability": 0.432633,
+        "push_probability": 0.0,
+        "fair_odds": 1.9699,
+        "odds": null,
+        "reference_odds": 1.81,
+        "market_probability": 0.524181,
+        "edge": -0.016548,
+        "ev": null,
+        "reference_ev": -0.081185,
+        "price_source": "bookmaker_consensus_reference",
+        "price_executable": false,
+        "scope": "90分钟含伤停，不含加时与点球"
+      },
+      {
+        "contract_id": "double_chance.1x",
+        "family": "double_chance",
+        "selection": "1x",
+        "label": "主队不败（1X）",
+        "line": null,
+        "model_probability": 0.492367,
+        "conservative_probability": 0.417367,
+        "push_probability": 0.0,
+        "fair_odds": 2.031,
+        "odds": null,
+        "reference_odds": 2.102,
+        "market_probability": 0.475819,
+        "edge": 0.016548,
+        "ev": null,
+        "reference_ev": 0.034778,
+        "price_source": "derived_no_vig_1x2_reference",
+        "price_executable": false,
+        "scope": "90分钟含伤停，不含加时与点球"
+      },
+      {
+        "contract_id": "double_chance.x2",
+        "family": "double_chance",
+        "selection": "x2",
+        "label": "客队不败（X2）",
+        "line": null,
+        "model_probability": 0.755606,
+        "conservative_probability": 0.680606,
+        "push_probability": 0.0,
+        "fair_odds": 1.3234,
+        "odds": null,
+        "reference_odds": 1.277,
+        "market_probability": 0.782988,
+        "edge": -0.027382,
+        "ev": null,
+        "reference_ev": -0.034971,
+        "price_source": "derived_no_vig_1x2_reference",
+        "price_executable": false,
+        "scope": "90分钟含伤停，不含加时与点球"
+      },
+      {
+        "contract_id": "double_chance.12",
+        "family": "double_chance",
+        "selection": "12",
+        "label": "不平（12）",
+        "line": null,
+        "model_probability": 0.752027,
+        "conservative_probability": 0.677027,
+        "push_probability": 0.0,
+        "fair_odds": 1.3297,
+        "odds": null,
+        "reference_odds": 1.349,
+        "market_probability": 0.741193,
+        "edge": 0.010834,
+        "ev": null,
+        "reference_ev": 0.014617,
+        "price_source": "derived_no_vig_1x2_reference",
+        "price_executable": false,
+        "scope": "90分钟含伤停，不含加时与点球"
+      },
+      {
+        "contract_id": "btts.yes",
+        "family": "btts",
+        "selection": "yes",
+        "label": "双方进球：是",
+        "line": null,
+        "model_probability": 0.518954,
+        "conservative_probability": 0.443954,
+        "push_probability": 0.0,
+        "fair_odds": 1.927,
+        "odds": null,
+        "reference_odds": null,
+        "market_probability": null,
+        "edge": null,
+        "ev": null,
+        "reference_ev": null,
+        "price_source": null,
+        "price_executable": false,
+        "scope": "90分钟含伤停，不含加时与点球"
+      },
+      {
+        "contract_id": "btts.no",
+        "family": "btts",
+        "selection": "no",
+        "label": "双方进球：否",
+        "line": null,
+        "model_probability": 0.481046,
+        "conservative_probability": 0.406046,
+        "push_probability": 0.0,
+        "fair_odds": 2.0788,
+        "odds": null,
+        "reference_odds": null,
+        "market_probability": null,
+        "edge": null,
+        "ev": null,
+        "reference_ev": null,
+        "price_source": null,
+        "price_executable": false,
+        "scope": "90分钟含伤停，不含加时与点球"
+      },
+      {
+        "contract_id": "total.2.5.over",
+        "family": "total",
+        "selection": "over",
+        "label": "大小球：大2.5",
+        "line": 2.5,
+        "model_probability": 0.496527,
+        "conservative_probability": 0.421527,
+        "push_probability": 0.0,
+        "fair_odds": 2.014,
+        "odds": null,
+        "reference_odds": 1.93,
+        "market_probability": null,
+        "edge": null,
+        "ev": null,
+        "reference_ev": -0.041704,
+        "price_source": "asian_total_consensus_reference",
+        "price_executable": false,
+        "scope": "90分钟含伤停，不含加时与点球"
+      },
+      {
+        "contract_id": "total.2.5.under",
+        "family": "total",
+        "selection": "under",
+        "label": "大小球：小2.5",
+        "line": 2.5,
+        "model_probability": 0.503473,
+        "conservative_probability": 0.428473,
+        "push_probability": 0.0,
+        "fair_odds": 1.9862,
+        "odds": null,
+        "reference_odds": 1.92,
+        "market_probability": null,
+        "edge": null,
+        "ev": null,
+        "reference_ev": -0.033331,
+        "price_source": "asian_total_consensus_reference",
+        "price_executable": false,
+        "scope": "90分钟含伤停，不含加时与点球"
+      },
+      {
+        "contract_id": "asian_handicap.0.5.home",
+        "family": "asian_handicap",
+        "selection": "home",
+        "label": "亚洲让球：主队+0.5",
+        "line": 0.5,
+        "model_probability": 0.492367,
+        "conservative_probability": 0.417367,
+        "push_probability": 0.0,
+        "fair_odds": 2.031,
+        "odds": null,
+        "reference_odds": 2.04,
+        "market_probability": null,
+        "edge": null,
+        "ev": null,
+        "reference_ev": 0.004429,
+        "price_source": "asian_handicap_consensus_reference",
+        "price_executable": false,
+        "scope": "90分钟含伤停，不含加时与点球"
+      },
+      {
+        "contract_id": "asian_handicap.0.5.away",
+        "family": "asian_handicap",
+        "selection": "away",
+        "label": "亚洲让球：客队-0.5",
+        "line": 0.5,
+        "model_probability": 0.507633,
+        "conservative_probability": 0.432633,
+        "push_probability": 0.0,
+        "fair_odds": 1.9699,
+        "odds": null,
+        "reference_odds": 1.83,
+        "market_probability": null,
+        "edge": null,
+        "ev": null,
+        "reference_ev": -0.071032,
+        "price_source": "asian_handicap_consensus_reference",
+        "price_executable": false,
+        "scope": "90分钟含伤停，不含加时与点球"
+      },
+      {
+        "contract_id": "asian_handicap.0.75.home",
+        "family": "asian_handicap",
+        "selection": "home",
+        "label": "亚洲让球：主队+0.75",
+        "line": 0.75,
+        "model_probability": 0.559337,
+        "conservative_probability": 0.484337,
+        "push_probability": 0.119731,
+        "fair_odds": 1.7878,
+        "odds": null,
+        "reference_odds": 1.82,
+        "market_probability": null,
+        "edge": null,
+        "ev": null,
+        "reference_ev": 0.070755,
+        "price_source": "asian_handicap_consensus_reference",
+        "price_executable": false,
+        "scope": "90分钟含伤停，不含加时与点球"
+      },
+      {
+        "contract_id": "asian_handicap.0.75.away",
+        "family": "asian_handicap",
+        "selection": "away",
+        "label": "亚洲让球：客队-0.75",
+        "line": 0.75,
+        "model_probability": 0.440663,
+        "conservative_probability": 0.365663,
+        "push_probability": 0.119731,
+        "fair_odds": 2.2693,
+        "odds": null,
+        "reference_odds": 2.06,
+        "market_probability": null,
+        "edge": null,
+        "ev": null,
+        "reference_ev": -0.025265,
+        "price_source": "asian_handicap_consensus_reference",
+        "price_executable": false,
+        "scope": "90分钟含伤停，不含加时与点球"
+      },
+      {
+        "contract_id": "exact_total.2",
+        "family": "exact_total",
+        "selection": "2",
+        "label": "精确总进球：2",
+        "line": null,
+        "model_probability": 0.247463,
+        "conservative_probability": 0.172463,
+        "push_probability": 0.0,
+        "fair_odds": 4.041,
+        "odds": null,
+        "reference_odds": null,
+        "market_probability": null,
+        "edge": null,
+        "ev": null,
+        "reference_ev": null,
+        "price_source": null,
+        "price_executable": false,
+        "scope": "90分钟含伤停，不含加时与点球",
+        "goals": "2",
+        "consistency": {
+          "status": "aligned_with_total_dimension",
+          "total_contract_id": "total.2.5.under",
+          "total_selection": "under",
+          "total_line": 2.5,
+          "compatible_bucket_count": 3
+        }
+      },
+      {
+        "contract_id": "exact_score.1-1",
+        "family": "exact_score",
+        "selection": "1-1",
+        "label": "精确比分：1-1",
+        "line": null,
+        "model_probability": 0.117942,
+        "conservative_probability": 0.042942,
+        "push_probability": 0.0,
+        "fair_odds": 8.4787,
+        "odds": null,
+        "reference_odds": null,
+        "market_probability": null,
+        "edge": null,
+        "ev": null,
+        "reference_ev": null,
+        "price_source": null,
+        "price_executable": false,
+        "scope": "90分钟含伤停，不含加时与点球",
+        "score": "1-1"
+      }
+    ],
+    "dimension_predictions": {
+      "1x2": {
+        "contract_id": "1x2.away",
+        "family": "1x2",
+        "selection": "away",
+        "label": "胜平负：客胜",
+        "line": null,
+        "model_probability": 0.507633,
+        "conservative_probability": 0.432633,
+        "push_probability": 0.0,
+        "fair_odds": 1.9699,
+        "odds": null,
+        "reference_odds": 1.81,
+        "market_probability": 0.524181,
+        "edge": -0.016548,
+        "ev": null,
+        "reference_ev": -0.081185,
+        "price_source": "bookmaker_consensus_reference",
+        "price_executable": false,
+        "scope": "90分钟含伤停，不含加时与点球"
+      },
+      "double_chance": {
+        "contract_id": "double_chance.1x",
+        "family": "double_chance",
+        "selection": "1x",
+        "label": "主队不败（1X）",
+        "line": null,
+        "model_probability": 0.492367,
+        "conservative_probability": 0.417367,
+        "push_probability": 0.0,
+        "fair_odds": 2.031,
+        "odds": null,
+        "reference_odds": 2.102,
+        "market_probability": 0.475819,
+        "edge": 0.016548,
+        "ev": null,
+        "reference_ev": 0.034778,
+        "price_source": "derived_no_vig_1x2_reference",
+        "price_executable": false,
+        "scope": "90分钟含伤停，不含加时与点球"
+      },
+      "btts": {
+        "contract_id": "btts.yes",
+        "family": "btts",
+        "selection": "yes",
+        "label": "双方进球：是",
+        "line": null,
+        "model_probability": 0.518954,
+        "conservative_probability": 0.443954,
+        "push_probability": 0.0,
+        "fair_odds": 1.927,
+        "odds": null,
+        "reference_odds": null,
+        "market_probability": null,
+        "edge": null,
+        "ev": null,
+        "reference_ev": null,
+        "price_source": null,
+        "price_executable": false,
+        "scope": "90分钟含伤停，不含加时与点球"
+      },
+      "total": {
+        "contract_id": "total.2.5.under",
+        "family": "total",
+        "selection": "under",
+        "label": "大小球：小2.5",
+        "line": 2.5,
+        "model_probability": 0.503473,
+        "conservative_probability": 0.428473,
+        "push_probability": 0.0,
+        "fair_odds": 1.9862,
+        "odds": null,
+        "reference_odds": 1.92,
+        "market_probability": null,
+        "edge": null,
+        "ev": null,
+        "reference_ev": -0.033331,
+        "price_source": "asian_total_consensus_reference",
+        "price_executable": false,
+        "scope": "90分钟含伤停，不含加时与点球"
+      },
+      "asian_handicap": {
+        "contract_id": "asian_handicap.0.75.home",
+        "family": "asian_handicap",
+        "selection": "home",
+        "label": "亚洲让球：主队+0.75",
+        "line": 0.75,
+        "model_probability": 0.559337,
+        "conservative_probability": 0.484337,
+        "push_probability": 0.119731,
+        "fair_odds": 1.7878,
+        "odds": null,
+        "reference_odds": 1.82,
+        "market_probability": null,
+        "edge": null,
+        "ev": null,
+        "reference_ev": 0.070755,
+        "price_source": "asian_handicap_consensus_reference",
+        "price_executable": false,
+        "scope": "90分钟含伤停，不含加时与点球"
+      },
+      "exact_total": {
+        "contract_id": "exact_total.2",
+        "family": "exact_total",
+        "selection": "2",
+        "label": "精确总进球：2",
+        "line": null,
+        "model_probability": 0.247463,
+        "conservative_probability": 0.172463,
+        "push_probability": 0.0,
+        "fair_odds": 4.041,
+        "odds": null,
+        "reference_odds": null,
+        "market_probability": null,
+        "edge": null,
+        "ev": null,
+        "reference_ev": null,
+        "price_source": null,
+        "price_executable": false,
+        "scope": "90分钟含伤停，不含加时与点球",
+        "goals": "2",
+        "consistency": {
+          "status": "aligned_with_total_dimension",
+          "total_contract_id": "total.2.5.under",
+          "total_selection": "under",
+          "total_line": 2.5,
+          "compatible_bucket_count": 3
+        }
+      },
+      "exact_score": {
+        "contract_id": "exact_score.1-1",
+        "family": "exact_score",
+        "selection": "1-1",
+        "label": "精确比分：1-1",
+        "line": null,
+        "model_probability": 0.117942,
+        "conservative_probability": 0.042942,
+        "push_probability": 0.0,
+        "fair_odds": 8.4787,
+        "odds": null,
+        "reference_odds": null,
+        "market_probability": null,
+        "edge": null,
+        "ev": null,
+        "reference_ev": null,
+        "price_source": null,
+        "price_executable": false,
+        "scope": "90分钟含伤停，不含加时与点球",
+        "score": "1-1"
+      }
+    },
+    "total_line_analysis": [
+      {
+        "line": 2.5,
+        "over": {
+          "win_equivalent_probability": 0.496527,
+          "loss_equivalent_probability": 0.503473,
+          "push_equivalent_probability": 0.0,
+          "fair_odds": 2.014
+        },
+        "under": {
+          "win_equivalent_probability": 0.503473,
+          "loss_equivalent_probability": 0.496527,
+          "push_equivalent_probability": 0.0,
+          "fair_odds": 1.9862
+        }
+      },
+      {
+        "line": 2.75,
+        "over": {
+          "win_equivalent_probability": 0.386818,
+          "loss_equivalent_probability": 0.503473,
+          "push_equivalent_probability": 0.109709,
+          "fair_odds": 2.3016
+        },
+        "under": {
+          "win_equivalent_probability": 0.503473,
+          "loss_equivalent_probability": 0.386818,
+          "push_equivalent_probability": 0.109709,
+          "fair_odds": 1.7683
+        }
+      },
+      {
+        "line": 3.0,
+        "over": {
+          "win_equivalent_probability": 0.27711,
+          "loss_equivalent_probability": 0.503473,
+          "push_equivalent_probability": 0.219417,
+          "fair_odds": 2.8169
+        },
+        "under": {
+          "win_equivalent_probability": 0.503473,
+          "loss_equivalent_probability": 0.27711,
+          "push_equivalent_probability": 0.219417,
+          "fair_odds": 1.5504
+        }
+      },
+      {
+        "line": 3.25,
+        "over": {
+          "win_equivalent_probability": 0.27711,
+          "loss_equivalent_probability": 0.613182,
+          "push_equivalent_probability": 0.109709,
+          "fair_odds": 3.2128
+        },
+        "under": {
+          "win_equivalent_probability": 0.613182,
+          "loss_equivalent_probability": 0.27711,
+          "push_equivalent_probability": 0.109709,
+          "fair_odds": 1.4519
+        }
+      },
+      {
+        "line": 3.5,
+        "over": {
+          "win_equivalent_probability": 0.27711,
+          "loss_equivalent_probability": 0.72289,
+          "push_equivalent_probability": 0.0,
+          "fair_odds": 3.6087
+        },
+        "under": {
+          "win_equivalent_probability": 0.72289,
+          "loss_equivalent_probability": 0.27711,
+          "push_equivalent_probability": 0.0,
+          "fair_odds": 1.3833
+        }
+      }
+    ],
+    "calibration": {
+      "form_lambda_home": 1.116667,
+      "form_lambda_away": 1.65,
+      "market_total_line_median": 2.5,
+      "market_probabilities": {
+        "home": 0.2170123249081054,
+        "draw": 0.25880685713009416,
+        "away": 0.5241808179618005
+      },
+      "form_weight": 0.6,
+      "market_weight": 0.4,
+      "form_source": "500.com赛前数据快照",
+      "venue_proxy_used": false,
+      "closed_loop": {
+        "status": "no_artifact",
+        "active": false,
+        "strength": 0.0,
+        "direction_applied": false,
+        "total_goals_applied": false,
+        "dispersion_applied": false,
+        "sample": {}
+      },
+      "checkpoint_features": {
+        "snapshot_count": 3,
+        "state": "tracked",
+        "first_stage": "T-8H",
+        "latest_stage": "T-6H",
+        "first_captured_at": "2026-11-30T19:48:35.031865+08:00",
+        "latest_captured_at": "2026-11-30T21:50:29.453092+08:00",
+        "probability_delta": {
+          "home": 0.003425,
+          "draw": 0.001255,
+          "away": -0.00468
+        },
+        "asian_handicap_delta": 0.0,
+        "total_line_delta": 0.0,
+        "leader_reversals": 0,
+        "latest_leader": "away",
+        "latest_company_count": 17,
+        "latest_dispersion": 0.307168,
+        "points": [
+          {
+            "captured_at": "2026-11-30T19:48:35.031865+08:00",
+            "probabilities": {
+              "home": 0.213587,
+              "draw": 0.257552,
+              "away": 0.528861
+            },
+            "leader": "away",
+            "asian_handicap": 0.75,
+            "total_line": 2.5,
+            "company_count": 18,
+            "dispersion": 0.315275,
+            "stage": "T-8H"
+          },
+          {
+            "captured_at": "2026-11-30T21:50:29+08:00",
+            "probabilities": {
+              "home": 0.217012,
+              "draw": 0.258807,
+              "away": 0.524181
+            },
+            "leader": "away",
+            "asian_handicap": 0.75,
+            "total_line": 2.5,
+            "company_count": 17,
+            "dispersion": 0.307168,
+            "stage": "current"
+          },
+          {
+            "captured_at": "2026-11-30T21:50:29.453092+08:00",
+            "probabilities": {
+              "home": 0.217012,
+              "draw": 0.258807,
+              "away": 0.524181
+            },
+            "leader": "away",
+            "asian_handicap": 0.75,
+            "total_line": 2.5,
+            "company_count": 17,
+            "dispersion": 0.307168,
+            "stage": "T-6H"
+          }
+        ]
+      }
+    },
+    "limitations": [
+      "近期样本含不同赛事与对手强度，尚未完成逐队Elo/xG对手校正",
+      "确认首发、即时伤停、天气与临场战术需在开赛前另行修正",
+      "市场信息用于校准，因此该概率不是完全独立于赔率的纯基本面概率"
+    ]
+  },
+  "data_quality": {
+    "status": "模型已计算，临场信息待补",
+    "missing": [
+      "确认首发",
+      "即时伤停",
+      "用户渠道即时赔率"
+    ],
+    "notes": [
+      "近期攻防来源：500.com赛前数据快照。",
+      "模型数值由固定公式生成，DeepSeek不参与概率计算。"
+    ],
+    "overall": "FORM_AND_MARKET_MODEL"
+  },
+  "fundamentals": {
+    "status": "赛程、交锋、场地、首发发布状态、伤停发布状态与天气发布状态已联网核验",
+    "items": [
+      {
+        "label": "赛程交叉核验",
+        "value": "AC Milan at Cagliari",
+        "source_url": "https://www.espn.com/soccer/match/_/gameId/401875019"
+      },
+      {
+        "label": "主队 ESPN 近5场",
+        "value": "1胜0平4负，进4球/失10球；样本期2026-10-24至2026-11-21",
+        "source": "ESPN lastFiveGames",
+        "source_url": "https://www.espn.com/soccer/match/_/gameId/401875019"
+      },
+      {
+        "label": "客队 ESPN 近5场",
+        "value": "4胜0平1负，进14球/失7球；样本期2026-10-31至2026-11-26",
+        "source": "ESPN lastFiveGames",
+        "source_url": "https://www.espn.com/soccer/match/_/gameId/401875019"
+      },
+      {
+        "label": "比赛场地",
+        "value": "Unipol Domus · Cagliari · Italy",
+        "source_url": "https://www.espn.com/soccer/match/_/gameId/401875019"
+      },
+      {
+        "label": "确认首发",
+        "value": "尚未发布（已联网检查，临近开赛自动任务会重查）",
+        "source_url": "https://www.espn.com/soccer/match/_/gameId/401875019"
+      },
+      {
+        "label": "伤停核验",
+        "value": "赛前页未返回结构化伤停名单；不等同于无人伤停",
+        "source_url": "https://www.espn.com/soccer/match/_/gameId/401875019"
+      },
+      {
+        "label": "天气",
+        "value": "上游赛前页尚未发布（已联网检查）",
+        "source_url": "https://www.espn.com/soccer/match/_/gameId/401875019"
+      }
+    ],
+    "structured_form": {
+      "status": "Nowscore赛前背景已核验",
+      "checked_at": "2026-11-30T13:50:44+00:00",
+      "items": [
+        {
+          "label": "赛程交叉核验",
+          "value": "AC Milan at Cagliari",
+          "source_url": "https://www.espn.com/soccer/match/_/gameId/401875019"
+        },
+        {
+          "label": "主队 ESPN 近5场",
+          "value": "1胜0平4负，进4球/失10球；样本期2026-10-24至2026-11-21",
+          "source": "ESPN lastFiveGames",
+          "source_url": "https://www.espn.com/soccer/match/_/gameId/401875019"
+        },
+        {
+          "label": "客队 ESPN 近5场",
+          "value": "4胜0平1负，进14球/失7球；样本期2026-10-31至2026-11-26",
+          "source": "ESPN lastFiveGames",
+          "source_url": "https://www.espn.com/soccer/match/_/gameId/401875019"
+        },
+        {
+          "label": "比赛场地",
+          "value": "Unipol Domus · Cagliari · Italy",
+          "source_url": "https://www.espn.com/soccer/match/_/gameId/401875019"
+        },
+        {
+          "label": "确认首发",
+          "value": "尚未发布（已联网检查，临近开赛自动任务会重查）",
+          "source_url": "https://www.espn.com/soccer/match/_/gameId/401875019"
+        },
+        {
+          "label": "伤停核验",
+          "value": "赛前页未返回结构化伤停名单；不等同于无人伤停",
+          "source_url": "https://www.espn.com/soccer/match/_/gameId/401875019"
+        },
+        {
+          "label": "天气",
+          "value": "上游赛前页尚未发布（已联网检查）",
+          "source_url": "https://www.espn.com/soccer/match/_/gameId/401875019"
+        },
+        "教练：主队 比沙簡尼；客队 魯賓.阿莫廉。",
+        "裁判：M. 迪.比路；公开执法样本 228 场。",
+        "Nowscore盘路历史已读取 60 场，仅作风格与盘口复核，不直接改写概率。",
+        "教练剧本：客队教练的客场组织与拿分稳定性更强（主场PPG 1.53，客场PPG 2.09；样本 32/117 场），更支持其在僵持阶段掌控调整节奏。",
+        "裁判剧本：M. 迪.比路在228场公开样本中场均双方合计黄牌约4.38、红牌约0.20，比赛中断与红牌尾部风险偏高，领先方未必能平稳控场。"
+      ],
+      "sources": [
+        "https://www.espn.com/soccer/match/_/gameId/401875019",
+        "https://live.nowscore.com/info/coach/2993876.htm?l=1",
+        "https://live.nowscore.com/info/referee/2993876.htm?l=1",
+        "https://live.nowscore.com/panlu/2993876.html"
+      ],
+      "recent_form": {
+        "home_overall": {
+          "matches": 10,
+          "wins": 4,
+          "draws": 1,
+          "losses": 5,
+          "goals_for": 9,
+          "goals_against": 16
+        },
+        "home_home": {
+          "matches": 10,
+          "wins": 5,
+          "draws": 2,
+          "losses": 3,
+          "goals_for": 8,
+          "goals_against": 7
+        },
+        "away_overall": {
+          "matches": 10,
+          "wins": 7,
+          "draws": 0,
+          "losses": 3,
+          "goals_for": 25,
+          "goals_against": 16
+        },
+        "away_away": {
+          "matches": 10,
+          "wins": 6,
+          "draws": 3,
+          "losses": 1,
+          "goals_for": 22,
+          "goals_against": 13
+        }
+      },
+      "form_source": "ESPN近5场赛事样本（含可获得的同赛事历史，非完整联赛近况）",
+      "metric": "recent actual goals, not xG",
+      "nowscore_context": {
+        "coach": {
+          "home": {
+            "name": "比沙簡尼",
+            "birth_date": "1986-01-28",
+            "nationality": "意大利",
+            "coach_records": [
+              {
+                "competition_or_team": "意甲",
+                "matches": 26,
+                "wins": 7,
+                "draws": 6,
+                "losses": 13,
+                "goals_for": 25,
+                "goals_against": 43,
+                "points_per_match": 1.04,
+                "venue_flag": "0"
+              },
+              {
+                "competition_or_team": "意甲",
+                "matches": 24,
+                "wins": 9,
+                "draws": 5,
+                "losses": 10,
+                "goals_for": 25,
+                "goals_against": 27,
+                "points_per_match": 1.33,
+                "venue_flag": "1"
+              },
+              {
+                "competition_or_team": "球會友誼",
+                "matches": 4,
+                "wins": 3,
+                "draws": 1,
+                "losses": 0,
+                "goals_for": 5,
+                "goals_against": 1,
+                "points_per_match": 2.5,
+                "venue_flag": "1"
+              },
+              {
+                "competition_or_team": "球會友誼",
+                "matches": 6,
+                "wins": 0,
+                "draws": 4,
+                "losses": 2,
+                "goals_for": 4,
+                "goals_against": 8,
+                "points_per_match": 0.67,
+                "venue_flag": "0"
+              },
+              {
+                "competition_or_team": "意盃",
+                "matches": 4,
+                "wins": 2,
+                "draws": 1,
+                "losses": 1,
+                "goals_for": 7,
+                "goals_against": 4,
+                "points_per_match": 1.75,
+                "venue_flag": "1"
+              },
+              {
+                "competition_or_team": "意盃",
+                "matches": 1,
+                "wins": 0,
+                "draws": 1,
+                "losses": 0,
+                "goals_for": 1,
+                "goals_against": 1,
+                "points_per_match": 1.0,
+                "venue_flag": "0"
+              },
+              {
+                "competition_or_team": "意青聯",
+                "matches": 5,
+                "wins": 0,
+                "draws": 2,
+                "losses": 3,
+                "goals_for": 4,
+                "goals_against": 8,
+                "points_per_match": 0.4,
+                "venue_flag": "1"
+              },
+              {
+                "competition_or_team": "意青聯",
+                "matches": 4,
+                "wins": 0,
+                "draws": 1,
+                "losses": 3,
+                "goals_for": 3,
+                "goals_against": 7,
+                "points_per_match": 0.25,
+                "venue_flag": "0"
+              },
+              {
+                "competition_or_team": "意甲",
+                "matches": 50,
+                "wins": 16,
+                "draws": 11,
+                "losses": 23,
+                "goals_for": 50,
+                "goals_against": 70,
+                "points_per_match": 1.18,
+                "venue_flag": ""
+              },
+              {
+                "competition_or_team": "球會友誼",
+                "matches": 10,
+                "wins": 3,
+                "draws": 5,
+                "losses": 2,
+                "goals_for": 9,
+                "goals_against": 9,
+                "points_per_match": 1.4,
+                "venue_flag": ""
+              },
+              {
+                "competition_or_team": "意盃",
+                "matches": 5,
+                "wins": 2,
+                "draws": 2,
+                "losses": 1,
+                "goals_for": 8,
+                "goals_against": 5,
+                "points_per_match": 1.6,
+                "venue_flag": ""
+              },
+              {
+                "competition_or_team": "意青聯",
+                "matches": 9,
+                "wins": 0,
+                "draws": 3,
+                "losses": 6,
+                "goals_for": 7,
+                "goals_against": 15,
+                "points_per_match": 0.33,
+                "venue_flag": ""
+              },
+              {
+                "competition_or_team": "意甲",
+                "matches": 26,
+                "wins": 7,
+                "draws": 6,
+                "losses": 13,
+                "goals_for": 25,
+                "goals_against": 43,
+                "points_per_match": 1.04,
+                "venue_flag": "0"
+              },
+              {
+                "competition_or_team": "意甲",
+                "matches": 24,
+                "wins": 9,
+                "draws": 5,
+                "losses": 10,
+                "goals_for": 25,
+                "goals_against": 27,
+                "points_per_match": 1.33,
+                "venue_flag": "1"
+              },
+              {
+                "competition_or_team": "球會友誼",
+                "matches": 4,
+                "wins": 3,
+                "draws": 1,
+                "losses": 0,
+                "goals_for": 5,
+                "goals_against": 1,
+                "points_per_match": 2.5,
+                "venue_flag": "1"
+              },
+              {
+                "competition_or_team": "球會友誼",
+                "matches": 6,
+                "wins": 0,
+                "draws": 4,
+                "losses": 2,
+                "goals_for": 4,
+                "goals_against": 8,
+                "points_per_match": 0.67,
+                "venue_flag": "0"
+              },
+              {
+                "competition_or_team": "意盃",
+                "matches": 4,
+                "wins": 2,
+                "draws": 1,
+                "losses": 1,
+                "goals_for": 7,
+                "goals_against": 4,
+                "points_per_match": 1.75,
+                "venue_flag": "1"
+              },
+              {
+                "competition_or_team": "意盃",
+                "matches": 1,
+                "wins": 0,
+                "draws": 1,
+                "losses": 0,
+                "goals_for": 1,
+                "goals_against": 1,
+                "points_per_match": 1.0,
+                "venue_flag": "0"
+              },
+              {
+                "competition_or_team": "意青聯",
+                "matches": 5,
+                "wins": 0,
+                "draws": 2,
+                "losses": 3,
+                "goals_for": 4,
+                "goals_against": 8,
+                "points_per_match": 0.4,
+                "venue_flag": "1"
+              },
+              {
+                "competition_or_team": "意青聯",
+                "matches": 4,
+                "wins": 0,
+                "draws": 1,
+                "losses": 3,
+                "goals_for": 3,
+                "goals_against": 7,
+                "points_per_match": 0.25,
+                "venue_flag": "0"
+              },
+              {
+                "competition_or_team": "意甲",
+                "matches": 50,
+                "wins": 16,
+                "draws": 11,
+                "losses": 23,
+                "goals_for": 50,
+                "goals_against": 70,
+                "points_per_match": 1.18,
+                "venue_flag": ""
+              },
+              {
+                "competition_or_team": "球會友誼",
+                "matches": 10,
+                "wins": 3,
+                "draws": 5,
+                "losses": 2,
+                "goals_for": 9,
+                "goals_against": 9,
+                "points_per_match": 1.4,
+                "venue_flag": ""
+              },
+              {
+                "competition_or_team": "意盃",
+                "matches": 5,
+                "wins": 2,
+                "draws": 2,
+                "losses": 1,
+                "goals_for": 8,
+                "goals_against": 5,
+                "points_per_match": 1.6,
+                "venue_flag": ""
+              },
+              {
+                "competition_or_team": "意青聯",
+                "matches": 9,
+                "wins": 0,
+                "draws": 3,
+                "losses": 6,
+                "goals_for": 7,
+                "goals_against": 15,
+                "points_per_match": 0.33,
+                "venue_flag": ""
+              }
+            ],
+            "team_records": [
+              {
+                "competition_or_team": "卡利亞里",
+                "matches": 33,
+                "wins": 7,
+                "draws": 11,
+                "losses": 15,
+                "goals_for": 30,
+                "goals_against": 52,
+                "points_per_match": 0.97,
+                "venue_flag": "0"
+              },
+              {
+                "competition_or_team": "卡利亞里",
+                "matches": 32,
+                "wins": 14,
+                "draws": 7,
+                "losses": 11,
+                "goals_for": 37,
+                "goals_against": 32,
+                "points_per_match": 1.53,
+                "venue_flag": "1"
+              },
+              {
+                "competition_or_team": "卡利亞里青年隊",
+                "matches": 5,
+                "wins": 0,
+                "draws": 2,
+                "losses": 3,
+                "goals_for": 4,
+                "goals_against": 8,
+                "points_per_match": 0.4,
+                "venue_flag": "1"
+              },
+              {
+                "competition_or_team": "卡利亞里青年隊",
+                "matches": 4,
+                "wins": 0,
+                "draws": 1,
+                "losses": 3,
+                "goals_for": 3,
+                "goals_against": 7,
+                "points_per_match": 0.25,
+                "venue_flag": "0"
+              },
+              {
+                "competition_or_team": "卡利亞里",
+                "matches": 65,
+                "wins": 21,
+                "draws": 18,
+                "losses": 26,
+                "goals_for": 67,
+                "goals_against": 84,
+                "points_per_match": 1.25,
+                "venue_flag": ""
+              },
+              {
+                "competition_or_team": "卡利亞里青年隊",
+                "matches": 9,
+                "wins": 0,
+                "draws": 3,
+                "losses": 6,
+                "goals_for": 7,
+                "goals_against": 15,
+                "points_per_match": 0.33,
+                "venue_flag": ""
+              },
+              {
+                "competition_or_team": "卡利亞里",
+                "matches": 33,
+                "wins": 7,
+                "draws": 11,
+                "losses": 15,
+                "goals_for": 30,
+                "goals_against": 52,
+                "points_per_match": 0.97,
+                "venue_flag": "0"
+              },
+              {
+                "competition_or_team": "卡利亞里",
+                "matches": 32,
+                "wins": 14,
+                "draws": 7,
+                "losses": 11,
+                "goals_for": 37,
+                "goals_against": 32,
+                "points_per_match": 1.53,
+                "venue_flag": "1"
+              },
+              {
+                "competition_or_team": "卡利亞里青年隊",
+                "matches": 5,
+                "wins": 0,
+                "draws": 2,
+                "losses": 3,
+                "goals_for": 4,
+                "goals_against": 8,
+                "points_per_match": 0.4,
+                "venue_flag": "1"
+              },
+              {
+                "competition_or_team": "卡利亞里青年隊",
+                "matches": 4,
+                "wins": 0,
+                "draws": 1,
+                "losses": 3,
+                "goals_for": 3,
+                "goals_against": 7,
+                "points_per_match": 0.25,
+                "venue_flag": "0"
+              },
+              {
+                "competition_or_team": "卡利亞里",
+                "matches": 65,
+                "wins": 21,
+                "draws": 18,
+                "losses": 26,
+                "goals_for": 67,
+                "goals_against": 84,
+                "points_per_match": 1.25,
+                "venue_flag": ""
+              },
+              {
+                "competition_or_team": "卡利亞里青年隊",
+                "matches": 9,
+                "wins": 0,
+                "draws": 3,
+                "losses": 6,
+                "goals_for": 7,
+                "goals_against": 15,
+                "points_per_match": 0.33,
+                "venue_flag": ""
+              }
+            ]
+          },
+          "away": {
+            "name": "魯賓.阿莫廉",
+            "birth_date": "1985-01-27",
+            "nationality": "葡萄牙",
+            "coach_records": [
+              {
+                "competition_or_team": "葡超",
+                "matches": 5,
+                "wins": 5,
+                "draws": 0,
+                "losses": 0,
+                "goals_for": 14,
+                "goals_against": 4,
+                "points_per_match": 3.0,
+                "venue_flag": "0"
+              },
+              {
+                "competition_or_team": "葡超",
+                "matches": 4,
+                "wins": 3,
+                "draws": 1,
+                "losses": 0,
+                "goals_for": 8,
+                "goals_against": 4,
+                "points_per_match": 2.5,
+                "venue_flag": "1"
+              },
+              {
+                "competition_or_team": "葡超",
+                "matches": 79,
+                "wins": 67,
+                "draws": 8,
+                "losses": 4,
+                "goals_for": 190,
+                "goals_against": 44,
+                "points_per_match": 2.65,
+                "venue_flag": "1"
+              },
+              {
+                "competition_or_team": "葡超",
+                "matches": 78,
+                "wins": 54,
+                "draws": 14,
+                "losses": 10,
+                "goals_for": 164,
+                "goals_against": 71,
+                "points_per_match": 2.26,
+                "venue_flag": "0"
+              },
+              {
+                "competition_or_team": "意甲",
+                "matches": 6,
+                "wins": 5,
+                "draws": 0,
+                "losses": 1,
+                "goals_for": 18,
+                "goals_against": 8,
+                "points_per_match": 2.5,
+                "venue_flag": "1"
+              },
+              {
+                "competition_or_team": "意甲",
+                "matches": 6,
+                "wins": 3,
+                "draws": 3,
+                "losses": 0,
+                "goals_for": 10,
+                "goals_against": 6,
+                "points_per_match": 2.0,
+                "venue_flag": "0"
+              },
+              {
+                "competition_or_team": "英超",
+                "matches": 24,
+                "wins": 6,
+                "draws": 8,
+                "losses": 10,
+                "goals_for": 32,
+                "goals_against": 39,
+                "points_per_match": 1.08,
+                "venue_flag": "0"
+              },
+              {
+                "competition_or_team": "英超",
+                "matches": 23,
+                "wins": 9,
+                "draws": 5,
+                "losses": 9,
+                "goals_for": 34,
+                "goals_against": 33,
+                "points_per_match": 1.39,
+                "venue_flag": "1"
+              },
+              {
+                "competition_or_team": "球會友誼",
+                "matches": 20,
+                "wins": 12,
+                "draws": 8,
+                "losses": 0,
+                "goals_for": 41,
+                "goals_against": 19,
+                "points_per_match": 2.2,
+                "venue_flag": "1"
+              },
+              {
+                "competition_or_team": "球會友誼",
+                "matches": 4,
+                "wins": 2,
+                "draws": 0,
+                "losses": 2,
+                "goals_for": 4,
+                "goals_against": 5,
+                "points_per_match": 1.5,
+                "venue_flag": "0"
+              },
+              {
+                "competition_or_team": "球會友誼",
+                "matches": 5,
+                "wins": 2,
+                "draws": 3,
+                "losses": 0,
+                "goals_for": 9,
+                "goals_against": 5,
+                "points_per_match": 1.8,
+                "venue_flag": "1"
+              },
+              {
+                "competition_or_team": "球會友誼",
+                "matches": 1,
+                "wins": 0,
+                "draws": 0,
+                "losses": 1,
+                "goals_for": 0,
+                "goals_against": 1,
+                "points_per_match": 0.0,
+                "venue_flag": "0"
+              },
+              {
+                "competition_or_team": "球會友誼",
+                "matches": 3,
+                "wins": 1,
+                "draws": 1,
+                "losses": 1,
+                "goals_for": 6,
+                "goals_against": 7,
+                "points_per_match": 1.33,
+                "venue_flag": "0"
+              },
+              {
+                "competition_or_team": "球會友誼",
+                "matches": 1,
+                "wins": 0,
+                "draws": 1,
+                "losses": 0,
+                "goals_for": 1,
+                "goals_against": 1,
+                "points_per_match": 1.0,
+                "venue_flag": "1"
+              },
+              {
+                "competition_or_team": "葡超盃",
+                "matches": 2,
+                "wins": 1,
+                "draws": 1,
+                "losses": 0,
+                "goals_for": 5,
+                "goals_against": 4,
+                "points_per_match": 2.0,
+                "venue_flag": "1"
+              },
+              {
+                "competition_or_team": "葡盃",
+                "matches": 1,
+                "wins": 0,
+                "draws": 0,
+                "losses": 1,
+                "goals_for": 1,
+                "goals_against": 3,
+                "points_per_match": 0.0,
+                "venue_flag": "0"
+              },
+              {
+                "competition_or_team": "葡盃",
+                "matches": 2,
+                "wins": 2,
+                "draws": 0,
+                "losses": 0,
+                "goals_for": 4,
+                "goals_against": 1,
+                "points_per_match": 3.0,
+                "venue_flag": "1"
+              },
+              {
+                "competition_or_team": "葡盃",
+                "matches": 12,
+                "wins": 7,
+                "draws": 2,
+                "losses": 3,
+                "goals_for": 28,
+                "goals_against": 11,
+                "points_per_match": 1.92,
+                "venue_flag": "0"
+              },
+              {
+                "competition_or_team": "葡盃",
+                "matches": 6,
+                "wins": 5,
+                "draws": 0,
+                "losses": 1,
+                "goals_for": 20,
+                "goals_against": 4,
+                "points_per_match": 2.5,
+                "venue_flag": "1"
+              },
+              {
+                "competition_or_team": "英聯盃",
+                "matches": 2,
+                "wins": 0,
+                "draws": 1,
+                "losses": 1,
+                "goals_for": 5,
+                "goals_against": 6,
+                "points_per_match": 0.5,
+                "venue_flag": "0"
+              },
+              {
+                "competition_or_team": "英足總盃",
+                "matches": 2,
+                "wins": 1,
+                "draws": 1,
+                "losses": 0,
+                "goals_for": 3,
+                "goals_against": 2,
+                "points_per_match": 2.0,
+                "venue_flag": "1"
+              },
+              {
+                "competition_or_team": "英足總盃",
+                "matches": 1,
+                "wins": 0,
+                "draws": 1,
+                "losses": 0,
+                "goals_for": 1,
+                "goals_against": 1,
+                "points_per_match": 1.0,
+                "venue_flag": "0"
+              },
+              {
+                "competition_or_team": "歐冠盃",
+                "matches": 9,
+                "wins": 5,
+                "draws": 0,
+                "losses": 4,
+                "goals_for": 17,
+                "goals_against": 16,
+                "points_per_match": 1.67,
+                "venue_flag": "1"
+              },
+              {
+                "competition_or_team": "歐冠盃",
+                "matches": 9,
+                "wins": 3,
+                "draws": 3,
+                "losses": 3,
+                "goals_for": 14,
+                "goals_against": 12,
+                "points_per_match": 1.33,
+                "venue_flag": "0"
+              },
+              {
+                "competition_or_team": "歐霸盃",
+                "matches": 1,
+                "wins": 0,
+                "draws": 0,
+                "losses": 1,
+                "goals_for": 0,
+                "goals_against": 1,
+                "points_per_match": 0.0,
+                "venue_flag": "1"
+              },
+              {
+                "competition_or_team": "歐霸盃",
+                "matches": 1,
+                "wins": 0,
+                "draws": 0,
+                "losses": 1,
+                "goals_for": 2,
+                "goals_against": 3,
+                "points_per_match": 0.0,
+                "venue_flag": "0"
+              },
+              {
+                "competition_or_team": "歐霸盃",
+                "matches": 8,
+                "wins": 3,
+                "draws": 3,
+                "losses": 2,
+                "goals_for": 13,
+                "goals_against": 8,
+                "points_per_match": 1.5,
+                "venue_flag": "0"
+              },
+              {
+                "competition_or_team": "歐霸盃",
+                "matches": 10,
+                "wins": 3,
+                "draws": 5,
+                "losses": 2,
+                "goals_for": 14,
+                "goals_against": 13,
+                "points_per_match": 1.4,
+                "venue_flag": "1"
+              },
+              {
+                "competition_or_team": "歐霸盃",
+                "matches": 6,
+                "wins": 3,
+                "draws": 2,
+                "losses": 1,
+                "goals_for": 10,
+                "goals_against": 5,
+                "points_per_match": 1.83,
+                "venue_flag": "0"
+              },
+              {
+                "competition_or_team": "歐霸盃",
+                "matches": 5,
+                "wins": 4,
+                "draws": 1,
+                "losses": 0,
+                "goals_for": 15,
+                "goals_against": 7,
+                "points_per_match": 2.6,
+                "venue_flag": "1"
+              },
+              {
+                "competition_or_team": "歐霸盃",
+                "matches": 3,
+                "wins": 2,
+                "draws": 0,
+                "losses": 1,
+                "goals_for": 8,
+                "goals_against": 5,
+                "points_per_match": 2.0,
+                "venue_flag": "0"
+              },
+              {
+                "competition_or_team": "歐霸盃",
+                "matches": 2,
+                "wins": 0,
+                "draws": 0,
+                "losses": 2,
+                "goals_for": 0,
+                "goals_against": 4,
+                "points_per_match": 0.0,
+                "venue_flag": "1"
+              },
+              {
+                "competition_or_team": "葡聯盃",
+                "matches": 2,
+                "wins": 2,
+                "draws": 0,
+                "losses": 0,
+                "goals_for": 3,
+                "goals_against": 1,
+                "points_per_match": 3.0,
+                "venue_flag": "1"
+              },
+              {
+                "competition_or_team": "葡聯盃",
+                "matches": 1,
+                "wins": 1,
+                "draws": 0,
+                "losses": 0,
+                "goals_for": 4,
+                "goals_against": 1,
+                "points_per_match": 3.0,
+                "venue_flag": "0"
+              },
+              {
+                "competition_or_team": "葡聯盃",
+                "matches": 11,
+                "wins": 10,
+                "draws": 0,
+                "losses": 1,
+                "goals_for": 32,
+                "goals_against": 8,
+                "points_per_match": 2.73,
+                "venue_flag": "1"
+              },
+              {
+                "competition_or_team": "葡聯盃",
+                "matches": 6,
+                "wins": 5,
+                "draws": 0,
+                "losses": 1,
+                "goals_for": 9,
+                "goals_against": 4,
+                "points_per_match": 2.5,
+                "venue_flag": "0"
+              },
+              {
+                "competition_or_team": "國際友誼",
+                "matches": 1,
+                "wins": 1,
+                "draws": 0,
+                "losses": 0,
+                "goals_for": 3,
+                "goals_against": 1,
+                "points_per_match": 3.0,
+                "venue_flag": "0"
+              },
+              {
+                "competition_or_team": "葡錦標",
+                "matches": 4,
+                "wins": 2,
+                "draws": 0,
+                "losses": 2,
+                "goals_for": 9,
+                "goals_against": 4,
+                "points_per_match": 1.5,
+                "venue_flag": "0"
+              },
+              {
+                "competition_or_team": "葡錦標",
+                "matches": 7,
+                "wins": 6,
+                "draws": 0,
+                "losses": 1,
+                "goals_for": 17,
+                "goals_against": 4,
+                "points_per_match": 2.57,
+                "venue_flag": "1"
+              },
+              {
+                "competition_or_team": "葡錦標",
+                "matches": 4,
+                "wins": 3,
+                "draws": 0,
+                "losses": 1,
+                "goals_for": 9,
+                "goals_against": 3,
+                "points_per_match": 2.25,
+                "venue_flag": "0"
+              },
+              {
+                "competition_or_team": "葡錦標",
+                "matches": 3,
+                "wins": 2,
+                "draws": 1,
+                "losses": 0,
+                "goals_for": 4,
+                "goals_against": 1,
+                "points_per_match": 2.33,
+                "venue_flag": "1"
+              },
+              {
+                "competition_or_team": "葡超",
+                "matches": 9,
+                "wins": 8,
+                "draws": 1,
+                "losses": 0,
+                "goals_for": 22,
+                "goals_against": 8,
+                "points_per_match": 2.78,
+                "venue_flag": ""
+              },
+              {
+                "competition_or_team": "葡超",
+                "matches": 157,
+                "wins": 121,
+                "draws": 22,
+                "losses": 14,
+                "goals_for": 354,
+                "goals_against": 115,
+                "points_per_match": 2.45,
+                "venue_flag": ""
+              },
+              {
+                "competition_or_team": "意甲",
+                "matches": 12,
+                "wins": 8,
+                "draws": 3,
+                "losses": 1,
+                "goals_for": 28,
+                "goals_against": 14,
+                "points_per_match": 2.25,
+                "venue_flag": ""
+              },
+              {
+                "competition_or_team": "英超",
+                "matches": 47,
+                "wins": 15,
+                "draws": 13,
+                "losses": 19,
+                "goals_for": 66,
+                "goals_against": 72,
+                "points_per_match": 1.23,
+                "venue_flag": ""
+              },
+              {
+                "competition_or_team": "球會友誼",
+                "matches": 24,
+                "wins": 14,
+                "draws": 8,
+                "losses": 2,
+                "goals_for": 45,
+                "goals_against": 24,
+                "points_per_match": 2.08,
+                "venue_flag": ""
+              },
+              {
+                "competition_or_team": "球會友誼",
+                "matches": 6,
+                "wins": 2,
+                "draws": 3,
+                "losses": 1,
+                "goals_for": 9,
+                "goals_against": 6,
+                "points_per_match": 1.5,
+                "venue_flag": ""
+              },
+              {
+                "competition_or_team": "球會友誼",
+                "matches": 4,
+                "wins": 1,
+                "draws": 2,
+                "losses": 1,
+                "goals_for": 7,
+                "goals_against": 8,
+                "points_per_match": 1.25,
+                "venue_flag": ""
+              },
+              {
+                "competition_or_team": "葡超盃",
+                "matches": 2,
+                "wins": 1,
+                "draws": 1,
+                "losses": 0,
+                "goals_for": 5,
+                "goals_against": 4,
+                "points_per_match": 2.0,
+                "venue_flag": ""
+              },
+              {
+                "competition_or_team": "葡盃",
+                "matches": 3,
+                "wins": 2,
+                "draws": 0,
+                "losses": 1,
+                "goals_for": 5,
+                "goals_against": 4,
+                "points_per_match": 2.0,
+                "venue_flag": ""
+              }
+            ],
+            "team_records": [
+              {
+                "competition_or_team": "布拉加",
+                "matches": 7,
+                "wins": 6,
+                "draws": 0,
+                "losses": 1,
+                "goals_for": 20,
+                "goals_against": 8,
+                "points_per_match": 2.57,
+                "venue_flag": "0"
+              },
+              {
+                "competition_or_team": "布拉加",
+                "matches": 7,
+                "wins": 5,
+                "draws": 1,
+                "losses": 1,
+                "goals_for": 11,
+                "goals_against": 6,
+                "points_per_match": 2.29,
+                "venue_flag": "1"
+              },
+              {
+                "competition_or_team": "士砵亭",
+                "matches": 137,
+                "wins": 103,
+                "draws": 22,
+                "losses": 12,
+                "goals_for": 319,
+                "goals_against": 108,
+                "points_per_match": 2.42,
+                "venue_flag": "1"
+              },
+              {
+                "competition_or_team": "士砵亭",
+                "matches": 117,
+                "wins": 74,
+                "draws": 22,
+                "losses": 21,
+                "goals_for": 232,
+                "goals_against": 111,
+                "points_per_match": 2.09,
+                "venue_flag": "0"
+              },
+              {
+                "competition_or_team": "AC米蘭",
+                "matches": 9,
+                "wins": 5,
+                "draws": 1,
+                "losses": 3,
+                "goals_for": 19,
+                "goals_against": 13,
+                "points_per_match": 1.78,
+                "venue_flag": "1"
+              },
+              {
+                "competition_or_team": "AC米蘭",
+                "matches": 12,
+                "wins": 6,
+                "draws": 4,
+                "losses": 2,
+                "goals_for": 24,
+                "goals_against": 18,
+                "points_per_match": 1.83,
+                "venue_flag": "0"
+              },
+              {
+                "competition_or_team": "曼聯",
+                "matches": 35,
+                "wins": 10,
+                "draws": 12,
+                "losses": 13,
+                "goals_for": 51,
+                "goals_against": 53,
+                "points_per_match": 1.2,
+                "venue_flag": "0"
+              },
+              {
+                "competition_or_team": "曼聯",
+                "matches": 35,
+                "wins": 16,
+                "draws": 10,
+                "losses": 9,
+                "goals_for": 61,
+                "goals_against": 47,
+                "points_per_match": 1.66,
+                "venue_flag": "1"
+              },
+              {
+                "competition_or_team": "卡薩比亞",
+                "matches": 5,
+                "wins": 2,
+                "draws": 0,
+                "losses": 3,
+                "goals_for": 10,
+                "goals_against": 7,
+                "points_per_match": 1.2,
+                "venue_flag": "0"
+              },
+              {
+                "competition_or_team": "卡薩比亞",
+                "matches": 9,
+                "wins": 8,
+                "draws": 0,
+                "losses": 1,
+                "goals_for": 21,
+                "goals_against": 5,
+                "points_per_match": 2.67,
+                "venue_flag": "1"
+              },
+              {
+                "competition_or_team": "布拉加B隊",
+                "matches": 4,
+                "wins": 3,
+                "draws": 0,
+                "losses": 1,
+                "goals_for": 9,
+                "goals_against": 3,
+                "points_per_match": 2.25,
+                "venue_flag": "0"
+              },
+              {
+                "competition_or_team": "布拉加B隊",
+                "matches": 3,
+                "wins": 2,
+                "draws": 1,
+                "losses": 0,
+                "goals_for": 4,
+                "goals_against": 1,
+                "points_per_match": 2.33,
+                "venue_flag": "1"
+              },
+              {
+                "competition_or_team": "布拉加",
+                "matches": 14,
+                "wins": 11,
+                "draws": 1,
+                "losses": 2,
+                "goals_for": 31,
+                "goals_against": 14,
+                "points_per_match": 2.43,
+                "venue_flag": ""
+              },
+              {
+                "competition_or_team": "士砵亭",
+                "matches": 254,
+                "wins": 177,
+                "draws": 44,
+                "losses": 33,
+                "goals_for": 551,
+                "goals_against": 219,
+                "points_per_match": 2.26,
+                "venue_flag": ""
+              },
+              {
+                "competition_or_team": "AC米蘭",
+                "matches": 21,
+                "wins": 11,
+                "draws": 5,
+                "losses": 5,
+                "goals_for": 43,
+                "goals_against": 31,
+                "points_per_match": 1.81,
+                "venue_flag": ""
+              },
+              {
+                "competition_or_team": "曼聯",
+                "matches": 70,
+                "wins": 26,
+                "draws": 22,
+                "losses": 22,
+                "goals_for": 112,
+                "goals_against": 100,
+                "points_per_match": 1.43,
+                "venue_flag": ""
+              },
+              {
+                "competition_or_team": "卡薩比亞",
+                "matches": 14,
+                "wins": 10,
+                "draws": 0,
+                "losses": 4,
+                "goals_for": 31,
+                "goals_against": 12,
+                "points_per_match": 2.14,
+                "venue_flag": ""
+              },
+              {
+                "competition_or_team": "布拉加B隊",
+                "matches": 7,
+                "wins": 5,
+                "draws": 1,
+                "losses": 1,
+                "goals_for": 13,
+                "goals_against": 4,
+                "points_per_match": 2.29,
+                "venue_flag": ""
+              },
+              {
+                "competition_or_team": "布拉加",
+                "matches": 7,
+                "wins": 6,
+                "draws": 0,
+                "losses": 1,
+                "goals_for": 20,
+                "goals_against": 8,
+                "points_per_match": 2.57,
+                "venue_flag": "0"
+              },
+              {
+                "competition_or_team": "布拉加",
+                "matches": 7,
+                "wins": 5,
+                "draws": 1,
+                "losses": 1,
+                "goals_for": 11,
+                "goals_against": 6,
+                "points_per_match": 2.29,
+                "venue_flag": "1"
+              },
+              {
+                "competition_or_team": "士砵亭",
+                "matches": 137,
+                "wins": 103,
+                "draws": 22,
+                "losses": 12,
+                "goals_for": 319,
+                "goals_against": 108,
+                "points_per_match": 2.42,
+                "venue_flag": "1"
+              },
+              {
+                "competition_or_team": "士砵亭",
+                "matches": 117,
+                "wins": 74,
+                "draws": 22,
+                "losses": 21,
+                "goals_for": 232,
+                "goals_against": 111,
+                "points_per_match": 2.09,
+                "venue_flag": "0"
+              },
+              {
+                "competition_or_team": "AC米蘭",
+                "matches": 9,
+                "wins": 5,
+                "draws": 1,
+                "losses": 3,
+                "goals_for": 19,
+                "goals_against": 13,
+                "points_per_match": 1.78,
+                "venue_flag": "1"
+              },
+              {
+                "competition_or_team": "AC米蘭",
+                "matches": 12,
+                "wins": 6,
+                "draws": 4,
+                "losses": 2,
+                "goals_for": 24,
+                "goals_against": 18,
+                "points_per_match": 1.83,
+                "venue_flag": "0"
+              },
+              {
+                "competition_or_team": "曼聯",
+                "matches": 35,
+                "wins": 10,
+                "draws": 12,
+                "losses": 13,
+                "goals_for": 51,
+                "goals_against": 53,
+                "points_per_match": 1.2,
+                "venue_flag": "0"
+              },
+              {
+                "competition_or_team": "曼聯",
+                "matches": 35,
+                "wins": 16,
+                "draws": 10,
+                "losses": 9,
+                "goals_for": 61,
+                "goals_against": 47,
+                "points_per_match": 1.66,
+                "venue_flag": "1"
+              },
+              {
+                "competition_or_team": "卡薩比亞",
+                "matches": 5,
+                "wins": 2,
+                "draws": 0,
+                "losses": 3,
+                "goals_for": 10,
+                "goals_against": 7,
+                "points_per_match": 1.2,
+                "venue_flag": "0"
+              },
+              {
+                "competition_or_team": "卡薩比亞",
+                "matches": 9,
+                "wins": 8,
+                "draws": 0,
+                "losses": 1,
+                "goals_for": 21,
+                "goals_against": 5,
+                "points_per_match": 2.67,
+                "venue_flag": "1"
+              },
+              {
+                "competition_or_team": "布拉加B隊",
+                "matches": 4,
+                "wins": 3,
+                "draws": 0,
+                "losses": 1,
+                "goals_for": 9,
+                "goals_against": 3,
+                "points_per_match": 2.25,
+                "venue_flag": "0"
+              },
+              {
+                "competition_or_team": "布拉加B隊",
+                "matches": 3,
+                "wins": 2,
+                "draws": 1,
+                "losses": 0,
+                "goals_for": 4,
+                "goals_against": 1,
+                "points_per_match": 2.33,
+                "venue_flag": "1"
+              },
+              {
+                "competition_or_team": "布拉加",
+                "matches": 14,
+                "wins": 11,
+                "draws": 1,
+                "losses": 2,
+                "goals_for": 31,
+                "goals_against": 14,
+                "points_per_match": 2.43,
+                "venue_flag": ""
+              },
+              {
+                "competition_or_team": "士砵亭",
+                "matches": 254,
+                "wins": 177,
+                "draws": 44,
+                "losses": 33,
+                "goals_for": 551,
+                "goals_against": 219,
+                "points_per_match": 2.26,
+                "venue_flag": ""
+              },
+              {
+                "competition_or_team": "AC米蘭",
+                "matches": 21,
+                "wins": 11,
+                "draws": 5,
+                "losses": 5,
+                "goals_for": 43,
+                "goals_against": 31,
+                "points_per_match": 1.81,
+                "venue_flag": ""
+              },
+              {
+                "competition_or_team": "曼聯",
+                "matches": 70,
+                "wins": 26,
+                "draws": 22,
+                "losses": 22,
+                "goals_for": 112,
+                "goals_against": 100,
+                "points_per_match": 1.43,
+                "venue_flag": ""
+              },
+              {
+                "competition_or_team": "卡薩比亞",
+                "matches": 14,
+                "wins": 10,
+                "draws": 0,
+                "losses": 4,
+                "goals_for": 31,
+                "goals_against": 12,
+                "points_per_match": 2.14,
+                "venue_flag": ""
+              },
+              {
+                "competition_or_team": "布拉加B隊",
+                "matches": 7,
+                "wins": 5,
+                "draws": 1,
+                "losses": 1,
+                "goals_for": 13,
+                "goals_against": 4,
+                "points_per_match": 2.29,
+                "venue_flag": ""
+              }
+            ]
+          }
+        },
+        "referee": {
+          "name": "M. 迪.比路",
+          "birth_date": "1981-07-17",
+          "nationality": "意大利",
+          "summaries": [
+            {
+              "competition": "所有赛事",
+              "matches": 228,
+              "home": {
+                "side": "home",
+                "wins": 95,
+                "draws": 49,
+                "losses": 84,
+                "avg_fouls": 12.59,
+                "avg_yellow": 2.05,
+                "avg_red": 0.09,
+                "win_rate": "42%"
+              },
+              "away": {
+                "side": "away",
+                "wins": 84,
+                "draws": 49,
+                "losses": 95,
+                "avg_fouls": 13.05,
+                "avg_yellow": 2.33,
+                "avg_red": 0.11,
+                "win_rate": "37%"
+              }
+            }
+          ],
+          "home_team_history_count": 17,
+          "away_team_history_count": 14
+        },
+        "panlu": {
+          "matches": [
+            {
+              "match_id": 3073725,
+              "competition": "歐霸盃",
+              "kickoff": "26-11-27 01:45",
+              "home_team": "奧林比亞高斯",
+              "away_team": "AC米蘭",
+              "home_team_id": 568,
+              "away_team_id": 150,
+              "full_time": {
+                "home": 2,
+                "away": 4
+              },
+              "half_time": {
+                "home": 1,
+                "away": 0
+              },
+              "asian_line": 0.25,
+              "total_line": 2.5,
+              "provider_flags": [
+                0,
+                0
+              ]
+            },
+            {
+              "match_id": 2993865,
+              "competition": "意甲",
+              "kickoff": "26-11-23 01:00",
+              "home_team": "AC米蘭",
+              "away_team": "費辛隆尼",
+              "home_team_id": 150,
+              "away_team_id": 1359,
+              "full_time": {
+                "home": 5,
+                "away": 1
+              },
+              "half_time": {
+                "home": 2,
+                "away": 1
+              },
+              "asian_line": 1,
+              "total_line": 3.5,
+              "provider_flags": [
+                0,
+                0
+              ]
+            },
+            {
+              "match_id": 2993868,
+              "competition": "意甲",
+              "kickoff": "26-11-21 22:00",
+              "home_team": "科木",
+              "away_team": "卡利亞里",
+              "home_team_id": 1397,
+              "away_team_id": 183,
+              "full_time": {
+                "home": 2,
+                "away": 0
+              },
+              "half_time": {
+                "home": 1,
+                "away": 0
+              },
+              "asian_line": 1.5,
+              "total_line": 3,
+              "provider_flags": [
+                0,
+                0
+              ]
+            },
+            {
+              "match_id": 2993858,
+              "competition": "意甲",
+              "kickoff": "26-11-08 22:00",
+              "home_team": "熱拿亞",
+              "away_team": "AC米蘭",
+              "home_team_id": 552,
+              "away_team_id": 150,
+              "full_time": {
+                "home": 1,
+                "away": 2
+              },
+              "half_time": {
+                "home": 0,
+                "away": 2
+              },
+              "asian_line": -0.75,
+              "total_line": 2.5,
+              "provider_flags": [
+                0,
+                0
+              ]
+            },
+            {
+              "match_id": 2993856,
+              "competition": "意甲",
+              "kickoff": "26-11-07 22:00",
+              "home_team": "卡利亞里",
+              "away_team": "費辛隆尼",
+              "home_team_id": 183,
+              "away_team_id": 1359,
+              "full_time": {
+                "home": 1,
+                "away": 0
+              },
+              "half_time": {
+                "home": 1,
+                "away": 0
+              },
+              "asian_line": 0,
+              "total_line": 3,
+              "provider_flags": [
+                0,
+                0
+              ]
+            },
+            {
+              "match_id": 3073749,
+              "competition": "歐霸盃",
+              "kickoff": "26-11-06 01:45",
+              "home_team": "AC米蘭",
+              "away_team": "費倫斯華路士",
+              "home_team_id": 150,
+              "away_team_id": 726,
+              "full_time": {
+                "home": 0,
+                "away": 2
+              },
+              "half_time": {
+                "home": 0,
+                "away": 0
+              },
+              "asian_line": 1.5,
+              "total_line": 3,
+              "provider_flags": [
+                0,
+                1
+              ]
+            },
+            {
+              "match_id": 2993851,
+              "competition": "意甲",
+              "kickoff": "26-11-01 22:00",
+              "home_team": "拉素",
+              "away_team": "卡利亞里",
+              "home_team_id": 182,
+              "away_team_id": 183,
+              "full_time": {
+                "home": 2,
+                "away": 1
+              },
+              "half_time": {
+                "home": 1,
+                "away": 1
+              },
+              "asian_line": 1,
+              "total_line": 2.5,
+              "provider_flags": [
+                0,
+                1
+              ]
+            },
+            {
+              "match_id": 2993845,
+              "competition": "意甲",
+              "kickoff": "26-11-01 03:45",
+              "home_team": "AC米蘭",
+              "away_team": "國際米蘭",
+              "home_team_id": 150,
+              "away_team_id": 152,
+              "full_time": {
+                "home": 3,
+                "away": 1
+              },
+              "half_time": {
+                "home": 3,
+                "away": 1
+              },
+              "asian_line": -0.25,
+              "total_line": 2.75,
+              "provider_flags": [
+                0,
+                0
+              ]
+            },
+            {
+              "match_id": 2993835,
+              "competition": "意甲",
+              "kickoff": "26-10-29 01:30",
+              "home_team": "AC米蘭",
+              "away_team": "博洛尼亞",
+              "home_team_id": 150,
+              "away_team_id": 185,
+              "full_time": {
+                "home": 2,
+                "away": 4
+              },
+              "half_time": {
+                "home": 2,
+                "away": 1
+              },
+              "asian_line": 1,
+              "total_line": 2.5,
+              "provider_flags": [
+                0,
+                0
+              ]
+            },
+            {
+              "match_id": 2993836,
+              "competition": "意甲",
+              "kickoff": "26-10-28 03:45",
+              "home_team": "羅馬",
+              "away_team": "卡利亞里",
+              "home_team_id": 174,
+              "away_team_id": 183,
+              "full_time": {
+                "home": 4,
+                "away": 2
+              },
+              "half_time": {
+                "home": 2,
+                "away": 1
+              },
+              "asian_line": 1.5,
+              "total_line": 2.75,
+              "provider_flags": [
+                0,
+                0
+              ]
+            },
+            {
+              "match_id": 2993834,
+              "competition": "意甲",
+              "kickoff": "26-10-26 03:45",
+              "home_team": "烏甸尼斯",
+              "away_team": "AC米蘭",
+              "home_team_id": 187,
+              "away_team_id": 150,
+              "full_time": {
+                "home": 0,
+                "away": 2
+              },
+              "half_time": {
+                "home": 0,
+                "away": 1
+              },
+              "asian_line": -0.5,
+              "total_line": 2.5,
+              "provider_flags": [
+                0,
+                0
+              ]
+            },
+            {
+              "match_id": 2993826,
+              "competition": "意甲",
+              "kickoff": "26-10-24 21:00",
+              "home_team": "卡利亞里",
+              "away_team": "博洛尼亞",
+              "home_team_id": 183,
+              "away_team_id": 185,
+              "full_time": {
+                "home": 0,
+                "away": 2
+              },
+              "half_time": {
+                "home": 0,
+                "away": 0
+              },
+              "asian_line": -0.25,
+              "total_line": 2.25,
+              "provider_flags": [
+                0,
+                0
+              ]
+            },
+            {
+              "match_id": 3073752,
+              "competition": "歐霸盃",
+              "kickoff": "26-10-23 03:00",
+              "home_team": "般尼茅夫",
+              "away_team": "AC米蘭",
+              "home_team_id": 348,
+              "away_team_id": 150,
+              "full_time": {
+                "home": 3,
+                "away": 0
+              },
+              "half_time": {
+                "home": 2,
+                "away": 0
+              },
+              "asian_line": 0.25,
+              "total_line": 2.75,
+              "provider_flags": [
+                0,
+                1
+              ]
+            },
+            {
+              "match_id": 2993820,
+              "competition": "意甲",
+              "kickoff": "26-10-20 00:30",
+              "home_team": "莫沙",
+              "away_team": "卡利亞里",
+              "home_team_id": 2667,
+              "away_team_id": 183,
+              "full_time": {
+                "home": 4,
+                "away": 0
+              },
+              "half_time": {
+                "home": 1,
+                "away": 0
+              },
+              "asian_line": 0.25,
+              "total_line": 2.25,
+              "provider_flags": [
+                0,
+                0
+              ]
+            },
+            {
+              "match_id": 2993824,
+              "competition": "意甲",
+              "kickoff": "26-10-19 00:00",
+              "home_team": "AC米蘭",
+              "away_team": "阿特蘭大",
+              "home_team_id": 150,
+              "away_team_id": 154,
+              "full_time": {
+                "home": 3,
+                "away": 2
+              },
+              "half_time": {
+                "home": 2,
+                "away": 0
+              },
+              "asian_line": 0.5,
+              "total_line": 2.5,
+              "provider_flags": [
+                0,
+                0
+              ]
+            },
+            {
+              "match_id": 3073750,
+              "competition": "歐霸盃",
+              "kickoff": "26-10-16 00:45",
+              "home_team": "薩爾斯堡",
+              "away_team": "AC米蘭",
+              "home_team_id": 9,
+              "away_team_id": 150,
+              "full_time": {
+                "home": 0,
+                "away": 4
+              },
+              "half_time": {
+                "home": 0,
+                "away": 2
+              },
+              "asian_line": -0.5,
+              "total_line": 2.75,
+              "provider_flags": [
+                0,
+                1
+              ]
+            },
+            {
+              "match_id": 2993806,
+              "competition": "意甲",
+              "kickoff": "26-10-12 02:45",
+              "home_team": "卡利亞里",
+              "away_team": "祖雲達斯",
+              "home_team_id": 183,
+              "away_team_id": 166,
+              "full_time": {
+                "home": 1,
+                "away": 1
+              },
+              "half_time": {
+                "home": 1,
+                "away": 0
+              },
+              "asian_line": -1,
+              "total_line": 2.5,
+              "provider_flags": [
+                0,
+                0
+              ]
+            },
+            {
+              "match_id": 2993813,
+              "competition": "意甲",
+              "kickoff": "26-10-12 00:00",
+              "home_team": "莎索羅",
+              "away_team": "AC米蘭",
+              "home_team_id": 2960,
+              "away_team_id": 150,
+              "full_time": {
+                "home": 1,
+                "away": 1
+              },
+              "half_time": {
+                "home": 0,
+                "away": 0
+              },
+              "asian_line": -0.75,
+              "total_line": 2.5,
+              "provider_flags": [
+                0,
+                0
+              ]
+            },
+            {
+              "match_id": 2993795,
+              "competition": "意甲",
+              "kickoff": "26-09-21 02:45",
+              "home_team": "AC米蘭",
+              "away_team": "萊切",
+              "home_team_id": 150,
+              "away_team_id": 158,
+              "full_time": {
+                "home": 3,
+                "away": 0
+              },
+              "half_time": {
+                "home": 1,
+                "away": 0
+              },
+              "asian_line": 1.25,
+              "total_line": 2.5,
+              "provider_flags": [
+                0,
+                0
+              ]
+            },
+            {
+              "match_id": 2993803,
+              "competition": "意甲",
+              "kickoff": "26-09-19 21:00",
+              "home_team": "烏甸尼斯",
+              "away_team": "卡利亞里",
+              "home_team_id": 187,
+              "away_team_id": 183,
+              "full_time": {
+                "home": 0,
+                "away": 1
+              },
+              "half_time": {
+                "home": 0,
+                "away": 0
+              },
+              "asian_line": 0.5,
+              "total_line": 2.25,
+              "provider_flags": [
+                0,
+                0
+              ]
+            },
+            {
+              "match_id": 3073716,
+              "competition": "歐霸盃",
+              "kickoff": "26-09-17 03:00",
+              "home_team": "AC米蘭",
+              "away_team": "賓菲加",
+              "home_team_id": 150,
+              "away_team_id": 463,
+              "full_time": {
+                "home": 0,
+                "away": 2
+              },
+              "half_time": {
+                "home": 0,
+                "away": 1
+              },
+              "asian_line": 0.5,
+              "total_line": 2.75,
+              "provider_flags": [
+                0,
+                0
+              ]
+            },
+            {
+              "match_id": 2993785,
+              "competition": "意甲",
+              "kickoff": "26-09-13 02:45",
+              "home_team": "阿特蘭大",
+              "away_team": "卡利亞里",
+              "home_team_id": 154,
+              "away_team_id": 183,
+              "full_time": {
+                "home": 1,
+                "away": 2
+              },
+              "half_time": {
+                "home": 1,
+                "away": 1
+              },
+              "asian_line": 1,
+              "total_line": 2.5,
+              "provider_flags": [
+                0,
+                0
+              ]
+            },
+            {
+              "match_id": 2993789,
+              "competition": "意甲",
+              "kickoff": "26-09-13 00:00",
+              "home_team": "拉素",
+              "away_team": "AC米蘭",
+              "home_team_id": 182,
+              "away_team_id": 150,
+              "full_time": {
+                "home": 2,
+                "away": 2
+              },
+              "half_time": {
+                "home": 2,
+                "away": 0
+              },
+              "asian_line": -0.25,
+              "total_line": 2.25,
+              "provider_flags": [
+                0,
+                0
+              ]
+            },
+            {
+              "match_id": 2993777,
+              "competition": "意甲",
+              "kickoff": "26-09-08 00:30",
+              "home_team": "卡利亞里",
+              "away_team": "萊切",
+              "home_team_id": 183,
+              "away_team_id": 158,
+              "full_time": {
+                "home": 1,
+                "away": 0
+              },
+              "half_time": {
+                "home": 1,
+                "away": 0
+              },
+              "asian_line": 0.25,
+              "total_line": 2,
+              "provider_flags": [
+                0,
+                0
+              ]
+            },
+            {
+              "match_id": 2993782,
+              "competition": "意甲",
+              "kickoff": "26-09-07 02:45",
+              "home_team": "祖雲達斯",
+              "away_team": "AC米蘭",
+              "home_team_id": 166,
+              "away_team_id": 150,
+              "full_time": {
+                "home": 1,
+                "away": 1
+              },
+              "half_time": {
+                "home": 0,
+                "away": 0
+              },
+              "asian_line": 0.5,
+              "total_line": 2.25,
+              "provider_flags": [
+                0,
+                0
+              ]
+            },
+            {
+              "match_id": 3072751,
+              "competition": "意盃",
+              "kickoff": "26-09-04 03:00",
+              "home_team": "卡利亞里",
+              "away_team": "維羅納",
+              "home_team_id": 183,
+              "away_team_id": 559,
+              "full_time": {
+                "home": 1,
+                "away": 2
+              },
+              "half_time": {
+                "home": 0,
+                "away": 1
+              },
+              "asian_line": 0.5,
+              "total_line": 2.25,
+              "provider_flags": [
+                0,
+                0
+              ]
+            },
+            {
+              "match_id": 2993767,
+              "competition": "意甲",
+              "kickoff": "26-08-31 02:45",
+              "home_team": "卡利亞里",
+              "away_team": "國際米蘭",
+              "home_team_id": 183,
+              "away_team_id": 152,
+              "full_time": {
+                "home": 0,
+                "away": 1
+              },
+              "half_time": {
+                "home": 0,
+                "away": 1
+              },
+              "asian_line": -1,
+              "total_line": 2.5,
+              "provider_flags": [
+                0,
+                0
+              ]
+            },
+            {
+              "match_id": 2993765,
+              "competition": "意甲",
+              "kickoff": "26-08-29 02:45",
+              "home_team": "AC米蘭",
+              "away_team": "威尼斯",
+              "home_team_id": 150,
+              "away_team_id": 557,
+              "full_time": {
+                "home": 2,
+                "away": 0
+              },
+              "half_time": {
+                "home": 0,
+                "away": 0
+              },
+              "asian_line": 1.25,
+              "total_line": 2.5,
+              "provider_flags": [
+                0,
+                0
+              ]
+            },
+            {
+              "match_id": 2993762,
+              "competition": "意甲",
+              "kickoff": "26-08-24 02:45",
+              "home_team": "拖連奴",
+              "away_team": "AC米蘭",
+              "home_team_id": 558,
+              "away_team_id": 150,
+              "full_time": {
+                "home": 1,
+                "away": 2
+              },
+              "half_time": {
+                "home": 0,
+                "away": 0
+              },
+              "asian_line": -0.75,
+              "total_line": 2.5,
+              "provider_flags": [
+                0,
+                0
+              ]
+            },
+            {
+              "match_id": 2993761,
+              "competition": "意甲",
+              "kickoff": "26-08-23 02:45",
+              "home_team": "帕爾馬",
+              "away_team": "卡利亞里",
+              "home_team_id": 189,
+              "away_team_id": 183,
+              "full_time": {
+                "home": 0,
+                "away": 1
+              },
+              "half_time": {
+                "home": 0,
+                "away": 0
+              },
+              "asian_line": 0,
+              "total_line": 2.25,
+              "provider_flags": [
+                0,
+                0
+              ]
+            },
+            {
+              "match_id": 3062225,
+              "competition": "球會友誼",
+              "kickoff": "26-08-15 22:45",
+              "home_team": "曼聯",
+              "away_team": "AC米蘭",
+              "home_team_id": 27,
+              "away_team_id": 150,
+              "full_time": {
+                "home": 2,
+                "away": 4
+              },
+              "half_time": {
+                "home": 1,
+                "away": 1
+              },
+              "asian_line": 0.5,
+              "total_line": 3,
+              "provider_flags": [
+                0,
+                0
+              ]
+            },
+            {
+              "match_id": 3061587,
+              "competition": "意盃",
+              "kickoff": "26-08-15 00:30",
+              "home_team": "卡利亞里",
+              "away_team": "阿雷素",
+              "home_team_id": 183,
+              "away_team_id": 502,
+              "full_time": {
+                "home": 1,
+                "away": 0
+              },
+              "half_time": {
+                "home": 1,
+                "away": 0
+              },
+              "asian_line": 1.25,
+              "total_line": 2.75,
+              "provider_flags": [
+                0,
+                0
+              ]
+            },
+            {
+              "match_id": 3057040,
+              "competition": "球會友誼",
+              "kickoff": "26-08-09 02:30",
+              "home_team": "卡利亞里",
+              "away_team": "奈斯",
+              "home_team_id": 183,
+              "away_team_id": 259,
+              "full_time": {
+                "home": 0,
+                "away": 0
+              },
+              "half_time": {
+                "home": 0,
+                "away": 0
+              },
+              "asian_line": -0.25,
+              "total_line": 2.75,
+              "provider_flags": [
+                0,
+                0
+              ]
+            },
+            {
+              "match_id": 3055828,
+              "competition": "球會友誼",
+              "kickoff": "26-08-08 20:00",
+              "home_team": "車路士",
+              "away_team": "AC米蘭",
+              "home_team_id": 24,
+              "away_team_id": 150,
+              "full_time": {
+                "home": 3,
+                "away": 0
+              },
+              "half_time": {
+                "home": 1,
+                "away": 0
+              },
+              "asian_line": 0.25,
+              "total_line": 3.25,
+              "provider_flags": [
+                0,
+                0
+              ]
+            },
+            {
+              "match_id": 3054173,
+              "competition": "球會友誼",
+              "kickoff": "26-08-05 19:10",
+              "home_team": "AC米蘭",
+              "away_team": "國際米蘭",
+              "home_team_id": 150,
+              "away_team_id": 152,
+              "full_time": {
+                "home": 1,
+                "away": 1
+              },
+              "half_time": {
+                "home": 0,
+                "away": 0
+              },
+              "asian_line": -0.25,
+              "total_line": 2.75,
+              "provider_flags": [
+                0,
+                0
+              ]
+            },
+            {
+              "match_id": 3049642,
+              "competition": "球會友誼",
+              "kickoff": "26-08-02 20:00",
+              "home_team": "柏林聯",
+              "away_team": "卡利亞里",
+              "home_team_id": 1087,
+              "away_team_id": 183,
+              "full_time": {
+                "home": 2,
+                "away": 2
+              },
+              "half_time": {
+                "home": 0,
+                "away": 0
+              },
+              "asian_line": 0,
+              "total_line": 2.5,
+              "provider_flags": [
+                0,
+                0
+              ]
+            },
+            {
+              "match_id": 3042877,
+              "competition": "球會友誼",
+              "kickoff": "26-07-28 23:00",
+              "home_team": "卡利亞里",
+              "away_team": "摩德納",
+              "home_team_id": 183,
+              "away_team_id": 551,
+              "full_time": {
+                "home": 1,
+                "away": 0
+              },
+              "half_time": {
+                "home": 0,
+                "away": 0
+              },
+              "asian_line": 0.5,
+              "total_line": 2.25,
+              "provider_flags": [
+                0,
+                0
+              ]
+            },
+            {
+              "match_id": 3039608,
+              "competition": "球會友誼",
+              "kickoff": "26-07-25 22:00",
+              "home_team": "些路迪",
+              "away_team": "AC米蘭",
+              "home_team_id": 70,
+              "away_team_id": 150,
+              "full_time": {
+                "home": 2,
+                "away": 2
+              },
+              "half_time": {
+                "home": 2,
+                "away": 0
+              },
+              "asian_line": 0,
+              "total_line": 3,
+              "provider_flags": [
+                0,
+                0
+              ]
+            },
+            {
+              "match_id": 3037034,
+              "competition": "球會友誼",
+              "kickoff": "26-07-23 23:00",
+              "home_team": "森多利亞",
+              "away_team": "卡利亞里",
+              "home_team_id": 179,
+              "away_team_id": 183,
+              "full_time": {
+                "home": 0,
+                "away": 0
+              },
+              "half_time": {
+                "home": 0,
+                "away": 0
+              },
+              "asian_line": -1,
+              "total_line": 2.75,
+              "provider_flags": [
+                0,
+                0
+              ]
+            },
+            {
+              "match_id": 2784858,
+              "competition": "意甲",
+              "kickoff": "26-05-25 02:45",
+              "home_team": "AC米蘭",
+              "away_team": "卡利亞里",
+              "home_team_id": 150,
+              "away_team_id": 183,
+              "full_time": {
+                "home": 1,
+                "away": 2
+              },
+              "half_time": {
+                "home": 1,
+                "away": 1
+              },
+              "asian_line": 1.5,
+              "total_line": 2.75,
+              "provider_flags": [
+                0,
+                0
+              ]
+            },
+            {
+              "match_id": 2784844,
+              "competition": "意甲",
+              "kickoff": "26-05-18 02:45",
+              "home_team": "卡利亞里",
+              "away_team": "拖連奴",
+              "home_team_id": 183,
+              "away_team_id": 558,
+              "full_time": {
+                "home": 2,
+                "away": 1
+              },
+              "half_time": {
+                "home": 2,
+                "away": 1
+              },
+              "asian_line": 0.25,
+              "total_line": 2.25,
+              "provider_flags": [
+                0,
+                0
+              ]
+            },
+            {
+              "match_id": 2784846,
+              "competition": "意甲",
+              "kickoff": "26-05-17 18:00",
+              "home_team": "熱拿亞",
+              "away_team": "AC米蘭",
+              "home_team_id": 552,
+              "away_team_id": 150,
+              "full_time": {
+                "home": 1,
+                "away": 2
+              },
+              "half_time": {
+                "home": 0,
+                "away": 0
+              },
+              "asian_line": -0.75,
+              "total_line": 2.5,
+              "provider_flags": [
+                0,
+                0
+              ]
+            },
+            {
+              "match_id": 2784838,
+              "competition": "意甲",
+              "kickoff": "26-05-11 02:45",
+              "home_team": "AC米蘭",
+              "away_team": "阿特蘭大",
+              "home_team_id": 150,
+              "away_team_id": 154,
+              "full_time": {
+                "home": 2,
+                "away": 3
+              },
+              "half_time": {
+                "home": 0,
+                "away": 2
+              },
+              "asian_line": 0.5,
+              "total_line": 2.5,
+              "provider_flags": [
+                0,
+                0
+              ]
+            },
+            {
+              "match_id": 2784833,
+              "competition": "意甲",
+              "kickoff": "26-05-09 21:00",
+              "home_team": "卡利亞里",
+              "away_team": "烏甸尼斯",
+              "home_team_id": 183,
+              "away_team_id": 187,
+              "full_time": {
+                "home": 0,
+                "away": 2
+              },
+              "half_time": {
+                "home": 0,
+                "away": 0
+              },
+              "asian_line": 0,
+              "total_line": 2.25,
+              "provider_flags": [
+                0,
+                0
+              ]
+            },
+            {
+              "match_id": 2784831,
+              "competition": "意甲",
+              "kickoff": "26-05-03 21:00",
+              "home_team": "莎索羅",
+              "away_team": "AC米蘭",
+              "home_team_id": 2960,
+              "away_team_id": 150,
+              "full_time": {
+                "home": 2,
+                "away": 0
+              },
+              "half_time": {
+                "home": 1,
+                "away": 0
+              },
+              "asian_line": -0.75,
+              "total_line": 2.75,
+              "provider_flags": [
+                0,
+                1
+              ]
+            },
+            {
+              "match_id": 2784824,
+              "competition": "意甲",
+              "kickoff": "26-05-03 18:30",
+              "home_team": "博洛尼亞",
+              "away_team": "卡利亞里",
+              "home_team_id": 185,
+              "away_team_id": 183,
+              "full_time": {
+                "home": 0,
+                "away": 0
+              },
+              "half_time": {
+                "home": 0,
+                "away": 0
+              },
+              "asian_line": 0.75,
+              "total_line": 2.5,
+              "provider_flags": [
+                0,
+                0
+              ]
+            },
+            {
+              "match_id": 2784814,
+              "competition": "意甲",
+              "kickoff": "26-04-28 00:30",
+              "home_team": "卡利亞里",
+              "away_team": "阿特蘭大",
+              "home_team_id": 183,
+              "away_team_id": 154,
+              "full_time": {
+                "home": 3,
+                "away": 2
+              },
+              "half_time": {
+                "home": 2,
+                "away": 2
+              },
+              "asian_line": -0.75,
+              "total_line": 2.5,
+              "provider_flags": [
+                0,
+                0
+              ]
+            },
+            {
+              "match_id": 2784818,
+              "competition": "意甲",
+              "kickoff": "26-04-27 02:45",
+              "home_team": "AC米蘭",
+              "away_team": "祖雲達斯",
+              "home_team_id": 150,
+              "away_team_id": 166,
+              "full_time": {
+                "home": 0,
+                "away": 0
+              },
+              "half_time": {
+                "home": 0,
+                "away": 0
+              },
+              "asian_line": 0,
+              "total_line": 2.5,
+              "provider_flags": [
+                0,
+                0
+              ]
+            },
+            {
+              "match_id": 2784812,
+              "competition": "意甲",
+              "kickoff": "26-04-19 21:00",
+              "home_team": "維羅納",
+              "away_team": "AC米蘭",
+              "home_team_id": 559,
+              "away_team_id": 150,
+              "full_time": {
+                "home": 0,
+                "away": 1
+              },
+              "half_time": {
+                "home": 0,
+                "away": 1
+              },
+              "asian_line": -0.75,
+              "total_line": 2.25,
+              "provider_flags": [
+                0,
+                0
+              ]
+            },
+            {
+              "match_id": 2784804,
+              "competition": "意甲",
+              "kickoff": "26-04-18 02:45",
+              "home_team": "國際米蘭",
+              "away_team": "卡利亞里",
+              "home_team_id": 152,
+              "away_team_id": 183,
+              "full_time": {
+                "home": 3,
+                "away": 0
+              },
+              "half_time": {
+                "home": 0,
+                "away": 0
+              },
+              "asian_line": 1.75,
+              "total_line": 3,
+              "provider_flags": [
+                0,
+                0
+              ]
+            }
+          ],
+          "count": 60
+        },
+        "script_context": {
+          "coach": {
+            "home_record": {
+              "competition_or_team": "卡利亞里",
+              "matches": 32,
+              "wins": 14,
+              "draws": 7,
+              "losses": 11,
+              "goals_for": 37,
+              "goals_against": 32,
+              "points_per_match": 1.53,
+              "venue_flag": "1"
+            },
+            "away_record": {
+              "competition_or_team": "士砵亭",
+              "matches": 117,
+              "wins": 74,
+              "draws": 22,
+              "losses": 21,
+              "goals_for": 232,
+              "goals_against": 111,
+              "points_per_match": 2.09,
+              "venue_flag": "0"
+            }
+          },
+          "referee": {
+            "name": "M. 迪.比路",
+            "sample": 228,
+            "combined_yellow": 4.38,
+            "combined_red": 0.2
+          },
+          "effects": [
+            "教练剧本：客队教练的客场组织与拿分稳定性更强（主场PPG 1.53，客场PPG 2.09；样本 32/117 场），更支持其在僵持阶段掌控调整节奏。",
+            "裁判剧本：M. 迪.比路在228场公开样本中场均双方合计黄牌约4.38、红牌约0.20，比赛中断与红牌尾部风险偏高，领先方未必能平稳控场。"
+          ],
+          "risks": [
+            "裁判公开样本的牌数与红牌率偏高，比分右尾和比赛状态突变风险高于基础泊松假设"
+          ],
+          "model_usage": "match_script_and_uncertainty_only_not_probability_override"
+        },
+        "items": [
+          "教练：主队 比沙簡尼；客队 魯賓.阿莫廉。",
+          "裁判：M. 迪.比路；公开执法样本 228 场。",
+          "Nowscore盘路历史已读取 60 场，仅作风格与盘口复核，不直接改写概率。",
+          "教练剧本：客队教练的客场组织与拿分稳定性更强（主场PPG 1.53，客场PPG 2.09；样本 32/117 场），更支持其在僵持阶段掌控调整节奏。",
+          "裁判剧本：M. 迪.比路在228场公开样本中场均双方合计黄牌约4.38、红牌约0.20，比赛中断与红牌尾部风险偏高，领先方未必能平稳控场。"
+        ],
+        "status": "Nowscore赛前背景已核验",
+        "sources": [
+          "https://live.nowscore.com/info/coach/2993876.htm?l=1",
+          "https://live.nowscore.com/info/referee/2993876.htm?l=1",
+          "https://live.nowscore.com/panlu/2993876.html"
+        ]
+      }
+    },
+    "sources": [
+      "https://www.espn.com/soccer/match/_/gameId/401875019"
+    ],
+    "recent_form": {
+      "home_overall": {
+        "matches": 5,
+        "wins": 1,
+        "draws": 0,
+        "losses": 4,
+        "goals_for": 4,
+        "goals_against": 10,
+        "sample_start": "2026-10-24",
+        "sample_end": "2026-11-21",
+        "source": "ESPN lastFiveGames"
+      },
+      "home_home": {
+        "matches": 2,
+        "wins": 1,
+        "draws": 0,
+        "losses": 1,
+        "goals_for": 1,
+        "goals_against": 2,
+        "sample_start": "2026-10-24",
+        "sample_end": "2026-11-07",
+        "source": "ESPN lastFiveGames"
+      },
+      "away_overall": {
+        "matches": 5,
+        "wins": 4,
+        "draws": 0,
+        "losses": 1,
+        "goals_for": 14,
+        "goals_against": 7,
+        "sample_start": "2026-10-31",
+        "sample_end": "2026-11-26",
+        "source": "ESPN lastFiveGames"
+      },
+      "away_away": {
+        "matches": 2,
+        "wins": 2,
+        "draws": 0,
+        "losses": 0,
+        "goals_for": 6,
+        "goals_against": 3,
+        "sample_start": "2026-11-08",
+        "sample_end": "2026-11-26",
+        "source": "ESPN lastFiveGames"
+      }
+    },
+    "form_source": "ESPN近5场赛事样本（含可获得的同赛事历史，非完整联赛近况）",
+    "checked_at": "2026-11-30T13:50:44+00:00"
+  },
+  "evidence_chain": [
+    {
+      "title": "足球维度",
+      "items": [
+        "卡利亚里近10个主场5胜2平3负，AC米兰近10个客场6胜3平1负",
+        "近期主客场攻防推导λ：卡利亚里1.12，AC米兰1.65",
+        "AC米兰的进攻期望更高，卡利亚里需要依靠主场开局和转换效率保持平衡；总进球中枢处于常规区间，2至3球是主要密集带；教练剧本：客队教练的客场组织与拿分稳定性更强（主场PPG 1.53，客场PPG 2.09；样本 32/117 场），更支持其在僵持阶段掌控调整节奏；裁判剧本：M. 迪.比路在228场公开样本中场均双方合计黄牌约4.38、红牌约0.20，比赛中断与红牌尾部风险偏高，领先方未必能平稳控场。"
+      ]
+    },
+    {
+      "title": "教练、裁判与历史盘路",
+      "items": [
+        "教练：主队 比沙簡尼；客队 魯賓.阿莫廉。",
+        "裁判：M. 迪.比路；公开执法样本 228 场。",
+        "Nowscore盘路历史已读取 60 场，仅作风格与盘口复核，不直接改写概率。",
+        "教练剧本：客队教练的客场组织与拿分稳定性更强（主场PPG 1.53，客场PPG 2.09；样本 32/117 场），更支持其在僵持阶段掌控调整节奏。",
+        "裁判剧本：M. 迪.比路在228场公开样本中场均双方合计黄牌约4.38、红牌约0.20，比赛中断与红牌尾部风险偏高，领先方未必能平稳控场。",
+        "这些信息用于解释比赛脚本与风险点；在完成历史校准前，不直接机械增减胜平负概率。"
+      ]
+    },
+    {
+      "title": "市场维度",
+      "items": [
+        "去水共识：主胜21.7%、平局25.9%、客胜52.4%",
+        "大小球中轴：2.5；市场占40%校准权重，不替代模型。",
+        "多公司市场对客胜的定价比模型更强1.7%，不能把市场热度直接当成模型优势"
+      ]
+    },
+    {
+      "title": "执行维度",
+      "items": [
+        "每个玩法分别展示当前价、模型概率、EV与最低可接受赔率；低于门槛一律不过线。",
+        "执行价额外要求8%安全边际；模型包含市场校准，因此正EV只是价格复核信号。",
+        "唯一比分1-1只是单个比分格的最高点；胜平负主线客胜是多个比分格合计，二者不要求同方向。"
+      ]
+    },
+    {
+      "title": "模型与临场核验",
+      "items": [
+        "公开事实核验状态：Nowscore赛前背景已核验。",
+        "确认首发、关键伤停、天气或盘口换线与假设冲突时，必须重算而非沿用旧报告。"
+      ]
+    }
+  ],
+  "betting": {
+    "candidates": [],
+    "state": "空仓｜未锁单",
+    "execution_authorized": false,
+    "lock_state_changed": false,
+    "bankroll_state_changed": false,
+    "price_audit": [
+      {
+        "market": "SPF主胜",
+        "model_probability": 0.244394,
+        "conservative_probability": 0.169394,
+        "minimum_acceptable_decimal_odds": 6.376,
+        "odds": null,
+        "ev": null,
+        "audit_role": "模型价格门槛，不是投注指令"
+      },
+      {
+        "market": "SPF平局",
+        "model_probability": 0.247973,
+        "conservative_probability": 0.172973,
+        "minimum_acceptable_decimal_odds": 6.244,
+        "odds": null,
+        "ev": null,
+        "audit_role": "模型价格门槛，不是投注指令"
+      },
+      {
+        "market": "SPF客胜",
+        "model_probability": 0.507633,
+        "conservative_probability": 0.432633,
+        "minimum_acceptable_decimal_odds": 2.496,
+        "odds": null,
+        "ev": null,
+        "audit_role": "模型价格门槛，不是投注指令"
+      },
+      {
+        "market": "澳门 大2.5",
+        "model_probability": 0.496527,
+        "push_probability": 0.0,
+        "odds": 1.93,
+        "ev": -0.041704,
+        "minimum_acceptable_decimal_odds": 2.175,
+        "audit_role": "市场校准模型的价格复核，非独立套利信号"
+      },
+      {
+        "market": "澳门 小2.5",
+        "model_probability": 0.503473,
+        "push_probability": 0.0,
+        "odds": 1.87,
+        "ev": -0.058505,
+        "minimum_acceptable_decimal_odds": 2.145,
+        "audit_role": "市场校准模型的价格复核，非独立套利信号"
+      },
+      {
+        "market": "皇冠 大2.5",
+        "model_probability": 0.496527,
+        "push_probability": 0.0,
+        "odds": 1.98,
+        "ev": -0.016877,
+        "minimum_acceptable_decimal_odds": 2.175,
+        "audit_role": "市场校准模型的价格复核，非独立套利信号"
+      },
+      {
+        "market": "皇冠 小2.5",
+        "model_probability": 0.503473,
+        "push_probability": 0.0,
+        "odds": 1.91,
+        "ev": -0.038366,
+        "minimum_acceptable_decimal_odds": 2.145,
+        "audit_role": "市场校准模型的价格复核，非独立套利信号"
+      },
+      {
+        "market": "立博 大2.5",
+        "model_probability": 0.496527,
+        "push_probability": 0.0,
+        "odds": 1.85,
+        "ev": -0.081426,
+        "minimum_acceptable_decimal_odds": 2.175,
+        "audit_role": "市场校准模型的价格复核，非独立套利信号"
+      },
+      {
+        "market": "立博 小2.5",
+        "model_probability": 0.503473,
+        "push_probability": 0.0,
+        "odds": 1.83,
+        "ev": -0.078644,
+        "minimum_acceptable_decimal_odds": 2.145,
+        "audit_role": "市场校准模型的价格复核，非独立套利信号"
+      },
+      {
+        "market": "bet365 大2.5",
+        "model_probability": 0.496527,
+        "push_probability": 0.0,
+        "odds": 1.93,
+        "ev": -0.041704,
+        "minimum_acceptable_decimal_odds": 2.175,
+        "audit_role": "市场校准模型的价格复核，非独立套利信号"
+      },
+      {
+        "market": "bet365 小2.5",
+        "model_probability": 0.503473,
+        "push_probability": 0.0,
+        "odds": 1.93,
+        "ev": -0.028296,
+        "minimum_acceptable_decimal_odds": 2.145,
+        "audit_role": "市场校准模型的价格复核，非独立套利信号"
+      },
+      {
+        "market": "威廉希尔 大2.5",
+        "model_probability": 0.496527,
+        "push_probability": 0.0,
+        "odds": 1.91,
+        "ev": -0.051634,
+        "minimum_acceptable_decimal_odds": 2.175,
+        "audit_role": "市场校准模型的价格复核，非独立套利信号"
+      },
+      {
+        "market": "威廉希尔 小2.5",
+        "model_probability": 0.503473,
+        "push_probability": 0.0,
+        "odds": 1.91,
+        "ev": -0.038366,
+        "minimum_acceptable_decimal_odds": 2.145,
+        "audit_role": "市场校准模型的价格复核，非独立套利信号"
+      },
+      {
+        "market": "易胜博 大2.5",
+        "model_probability": 0.496527,
+        "push_probability": 0.0,
+        "odds": 1.97,
+        "ev": -0.021842,
+        "minimum_acceptable_decimal_odds": 2.175,
+        "audit_role": "市场校准模型的价格复核，非独立套利信号"
+      },
+      {
+        "market": "易胜博 小2.5",
+        "model_probability": 0.503473,
+        "push_probability": 0.0,
+        "odds": 1.95,
+        "ev": -0.018227,
+        "minimum_acceptable_decimal_odds": 2.145,
+        "audit_role": "市场校准模型的价格复核，非独立套利信号"
+      },
+      {
+        "market": "澳门 主+0.5",
+        "model_probability": 0.492367,
+        "push_probability": 0.0,
+        "odds": 2.04,
+        "ev": 0.004429,
+        "minimum_acceptable_decimal_odds": 2.193,
+        "audit_role": "市场校准模型的价格复核，非独立套利信号"
+      },
+      {
+        "market": "澳门 客-0.5",
+        "model_probability": 0.507633,
+        "push_probability": 0.0,
+        "odds": 1.8,
+        "ev": -0.086261,
+        "minimum_acceptable_decimal_odds": 2.128,
+        "audit_role": "市场校准模型的价格复核，非独立套利信号"
+      },
+      {
+        "market": "皇冠 主+0.75",
+        "model_probability": 0.492367,
+        "push_probability": 0.119731,
+        "odds": 1.83,
+        "ev": 0.020763,
+        "minimum_acceptable_decimal_odds": 1.931,
+        "audit_role": "市场校准模型的价格复核，非独立套利信号"
+      },
+      {
+        "market": "皇冠 客-0.75",
+        "model_probability": 0.387902,
+        "push_probability": 0.119731,
+        "odds": 2.06,
+        "ev": -0.081191,
+        "minimum_acceptable_decimal_odds": 2.451,
+        "audit_role": "市场校准模型的价格复核，非独立套利信号"
+      },
+      {
+        "market": "bet365 主+0.75",
+        "model_probability": 0.492367,
+        "push_probability": 0.119731,
+        "odds": 1.8,
+        "ev": 0.005992,
+        "minimum_acceptable_decimal_odds": 1.931,
+        "audit_role": "市场校准模型的价格复核，非独立套利信号"
+      },
+      {
+        "market": "bet365 客-0.75",
+        "model_probability": 0.387902,
+        "push_probability": 0.119731,
+        "odds": 2.05,
+        "ev": -0.08507,
+        "minimum_acceptable_decimal_odds": 2.451,
+        "audit_role": "市场校准模型的价格复核，非独立套利信号"
+      },
+      {
+        "market": "威廉希尔 主+0.5",
+        "model_probability": 0.492367,
+        "push_probability": 0.0,
+        "odds": 2.0,
+        "ev": -0.015266,
+        "minimum_acceptable_decimal_odds": 2.193,
+        "audit_role": "市场校准模型的价格复核，非独立套利信号"
+      },
+      {
+        "market": "威廉希尔 客-0.5",
+        "model_probability": 0.507633,
+        "push_probability": 0.0,
+        "odds": 1.73,
+        "ev": -0.121795,
+        "minimum_acceptable_decimal_odds": 2.128,
+        "audit_role": "市场校准模型的价格复核，非独立套利信号"
+      },
+      {
+        "market": "易胜博 主+0.5",
+        "model_probability": 0.492367,
+        "push_probability": 0.0,
+        "odds": 2.11,
+        "ev": 0.038895,
+        "minimum_acceptable_decimal_odds": 2.193,
+        "audit_role": "市场校准模型的价格复核，非独立套利信号"
+      },
+      {
+        "market": "易胜博 客-0.5",
+        "model_probability": 0.507633,
+        "push_probability": 0.0,
+        "odds": 1.84,
+        "ev": -0.065956,
+        "minimum_acceptable_decimal_odds": 2.128,
+        "audit_role": "市场校准模型的价格复核，非独立套利信号"
+      },
+      {
+        "market": "伟德 主+0.75",
+        "model_probability": 0.492367,
+        "push_probability": 0.119731,
+        "odds": 1.78,
+        "ev": -0.003855,
+        "minimum_acceptable_decimal_odds": 1.931,
+        "audit_role": "市场校准模型的价格复核，非独立套利信号"
+      },
+      {
+        "market": "伟德 客-0.75",
+        "model_probability": 0.387902,
+        "push_probability": 0.119731,
+        "odds": 2.02,
+        "ev": -0.096707,
+        "minimum_acceptable_decimal_odds": 2.451,
+        "audit_role": "市场校准模型的价格复核，非独立套利信号"
+      }
+    ]
+  },
+  "automation": {
+    "provider": "fixed-python-core",
+    "generated_at": "2026-11-30T13:50:44+00:00",
+    "owner_authorized_request": true,
+    "llm_used": false,
+    "prompt_version": "fixed-python-core.none",
+    "market_refresh": {
+      "stage": "T-6H",
+      "scheduled_at": "2026-11-30T21:45:00+08:00",
+      "captured_at": "2026-11-30T21:50:29.453092+08:00",
+      "target_minutes_before": 360,
+      "actual_minutes_before": 354.51,
+      "lateness_minutes": 5.49,
+      "exact": false,
+      "capture_quality": "historical_recovery",
+      "historical_recovery": {
+        "status": "recovered",
+        "files": [
+          {
+            "file": "data/fetch_runs/20261130_215029_checkpoint_T_6H/20261130_215029_nowscore.json",
+            "status": "recovered",
+            "recovered_companies": 17,
+            "recovered_quotes": 48
+          }
+        ],
+        "recovered_quotes": 48
+      },
+      "model_recalculated": true,
+      "execution_authorized": false,
+      "lock_state_changed": false,
+      "bankroll_state_changed": false
+    }
+  },
+  "_prediction_time_exact_distribution_state": {
+    "effective_matrix": [
+      {
+        "home_goals": 0,
+        "away_goals": 0,
+        "probability": 0.06994822305936566
+      },
+      {
+        "home_goals": 0,
+        "away_goals": 1,
+        "probability": 0.11315388361615838
+      },
+      {
+        "home_goals": 0,
+        "away_goals": 2,
+        "probability": 0.09152342130658861
+      },
+      {
+        "home_goals": 0,
+        "away_goals": 3,
+        "probability": 0.04935188777127782
+      },
+      {
+        "home_goals": 0,
+        "away_goals": 4,
+        "probability": 0.019958897884973393
+      },
+      {
+        "home_goals": 0,
+        "away_goals": 5,
+        "probability": 0.006457424390799244
+      },
+      {
+        "home_goals": 0,
+        "away_goals": 6,
+        "probability": 0.0017410083630871357
+      },
+      {
+        "home_goals": 0,
+        "away_goals": 7,
+        "probability": 0.00040234220822843095
+      },
+      {
+        "home_goals": 0,
+        "away_goals": 8,
+        "probability": 8.135764822272406e-05
+      },
+      {
+        "home_goals": 0,
+        "away_goals": 9,
+        "probability": 1.4623409931951965e-05
+      },
+      {
+        "home_goals": 0,
+        "away_goals": 10,
+        "probability": 2.365600658800315e-06
+      },
+      {
+        "home_goals": 0,
+        "away_goals": 11,
+        "probability": 3.478896635262483e-07
+      },
+      {
+        "home_goals": 0,
+        "away_goals": 12,
+        "probability": 4.689786337210233e-08
+      },
+      {
+        "home_goals": 1,
+        "away_goals": 0,
+        "probability": 0.07290838972175424
+      },
+      {
+        "home_goals": 1,
+        "away_goals": 1,
+        "probability": 0.11794248780580407
+      },
+      {
+        "home_goals": 1,
+        "away_goals": 2,
+        "probability": 0.09539663736169231
+      },
+      {
+        "home_goals": 1,
+        "away_goals": 3,
+        "probability": 0.051440429931705424
+      },
+      {
+        "home_goals": 1,
+        "away_goals": 4,
+        "probability": 0.020803546420033008
+      },
+      {
+        "home_goals": 1,
+        "away_goals": 5,
+        "probability": 0.006730698701003176
+      },
+      {
+        "home_goals": 1,
+        "away_goals": 6,
+        "probability": 0.0018146867882127648
+      },
+      {
+        "home_goals": 1,
+        "away_goals": 7,
+        "probability": 0.00041936908810583394
+      },
+      {
+        "home_goals": 1,
+        "away_goals": 8,
+        "probability": 8.480065488487829e-05
+      },
+      {
+        "home_goals": 1,
+        "away_goals": 9,
+        "probability": 1.5242263830989081e-05
+      },
+      {
+        "home_goals": 1,
+        "away_goals": 10,
+        "probability": 2.4657114536201068e-06
+      },
+      {
+        "home_goals": 1,
+        "away_goals": 11,
+        "probability": 3.6261214451459267e-07
+      },
+      {
+        "home_goals": 1,
+        "away_goals": 12,
+        "probability": 4.888255269828478e-08
+      },
+      {
+        "home_goals": 2,
+        "away_goals": 0,
+        "probability": 0.0379969144270311
+      },
+      {
+        "home_goals": 2,
+        "away_goals": 1,
+        "probability": 0.06146687142002714
+      },
+      {
+        "home_goals": 2,
+        "away_goals": 2,
+        "probability": 0.049716882793492644
+      },
+      {
+        "home_goals": 2,
+        "away_goals": 3,
+        "probability": 0.0268086789691022
+      },
+      {
+        "home_goals": 2,
+        "away_goals": 4,
+        "probability": 0.010841969986135963
+      },
+      {
+        "home_goals": 2,
+        "away_goals": 5,
+        "probability": 0.00350776890769593
+      },
+      {
+        "home_goals": 2,
+        "away_goals": 6,
+        "probability": 0.0009457416199525585
+      },
+      {
+        "home_goals": 2,
+        "away_goals": 7,
+        "probability": 0.00021855826764124604
+      },
+      {
+        "home_goals": 2,
+        "away_goals": 8,
+        "probability": 4.4194683757437243e-05
+      },
+      {
+        "home_goals": 2,
+        "away_goals": 9,
+        "probability": 7.943653627114949e-06
+      },
+      {
+        "home_goals": 2,
+        "away_goals": 10,
+        "probability": 1.2850294384844821e-06
+      },
+      {
+        "home_goals": 2,
+        "away_goals": 11,
+        "probability": 1.889788360146997e-07
+      },
+      {
+        "home_goals": 2,
+        "away_goals": 12,
+        "probability": 2.547561644057765e-08
+      },
+      {
+        "home_goals": 3,
+        "away_goals": 0,
+        "probability": 0.013201640318625188
+      },
+      {
+        "home_goals": 3,
+        "away_goals": 1,
+        "probability": 0.021356037463428967
+      },
+      {
+        "home_goals": 3,
+        "away_goals": 2,
+        "probability": 0.01727362377446129
+      },
+      {
+        "home_goals": 3,
+        "away_goals": 3,
+        "probability": 0.009314402037756
+      },
+      {
+        "home_goals": 3,
+        "away_goals": 4,
+        "probability": 0.0037669318748806725
+      },
+      {
+        "home_goals": 3,
+        "away_goals": 5,
+        "probability": 0.0012187385249186073
+      },
+      {
+        "home_goals": 3,
+        "away_goals": 6,
+        "probability": 0.0003285882785283612
+      },
+      {
+        "home_goals": 3,
+        "away_goals": 7,
+        "probability": 7.593584062207219e-05
+      },
+      {
+        "home_goals": 3,
+        "away_goals": 8,
+        "probability": 1.5354992050249507e-05
+      },
+      {
+        "home_goals": 3,
+        "away_goals": 9,
+        "probability": 2.759941421093648e-06
+      },
+      {
+        "home_goals": 3,
+        "away_goals": 10,
+        "probability": 4.464703700690087e-07
+      },
+      {
+        "home_goals": 3,
+        "away_goals": 11,
+        "probability": 6.565876883738983e-08
+      },
+      {
+        "home_goals": 3,
+        "away_goals": 12,
+        "probability": 8.851243060528667e-09
+      },
+      {
+        "home_goals": 4,
+        "away_goals": 0,
+        "probability": 0.003440081446028508
+      },
+      {
+        "home_goals": 4,
+        "away_goals": 1,
+        "probability": 0.005564953025949618
+      },
+      {
+        "home_goals": 4,
+        "away_goals": 2,
+        "probability": 0.004501158281699759
+      },
+      {
+        "home_goals": 4,
+        "away_goals": 3,
+        "probability": 0.0024271454802270672
+      },
+      {
+        "home_goals": 4,
+        "away_goals": 4,
+        "probability": 0.0009815865406473884
+      },
+      {
+        "home_goals": 4,
+        "away_goals": 5,
+        "probability": 0.0003175787012783321
+      },
+      {
+        "home_goals": 4,
+        "away_goals": 6,
+        "probability": 8.562348413273382e-05
+      },
+      {
+        "home_goals": 4,
+        "away_goals": 7,
+        "probability": 1.9787349913179e-05
+      },
+      {
+        "home_goals": 4,
+        "away_goals": 8,
+        "probability": 4.001201515955214e-06
+      },
+      {
+        "home_goals": 4,
+        "away_goals": 9,
+        "probability": 7.191851198547543e-07
+      },
+      {
+        "home_goals": 4,
+        "away_goals": 10,
+        "probability": 1.1634118179306873e-07
+      },
+      {
+        "home_goals": 4,
+        "away_goals": 11,
+        "probability": 1.710935209527824e-08
+      },
+      {
+        "home_goals": 4,
+        "away_goals": 12,
+        "probability": 2.3064555836940274e-09
+      },
+      {
+        "home_goals": 5,
+        "away_goals": 0,
+        "probability": 0.0007171327240972429
+      },
+      {
+        "home_goals": 5,
+        "away_goals": 1,
+        "probability": 0.001160091697125293
+      },
+      {
+        "home_goals": 5,
+        "away_goals": 2,
+        "probability": 0.0009383289177280319
+      },
+      {
+        "home_goals": 5,
+        "away_goals": 3,
+        "probability": 0.0005059721629628891
+      },
+      {
+        "home_goals": 5,
+        "away_goals": 4,
+        "probability": 0.00020462533834607853
+      },
+      {
+        "home_goals": 5,
+        "away_goals": 5,
+        "probability": 6.620368812079211e-05
+      },
+      {
+        "home_goals": 5,
+        "away_goals": 6,
+        "probability": 1.78494036801638e-05
+      },
+      {
+        "home_goals": 5,
+        "away_goals": 7,
+        "probability": 4.124947728282885e-06
+      },
+      {
+        "home_goals": 5,
+        "away_goals": 8,
+        "probability": 8.34105990749616e-07
+      },
+      {
+        "home_goals": 5,
+        "away_goals": 9,
+        "probability": 1.499241201765919e-07
+      },
+      {
+        "home_goals": 5,
+        "away_goals": 10,
+        "probability": 2.4252934104300425e-08
+      },
+      {
+        "home_goals": 5,
+        "away_goals": 11,
+        "probability": 3.5666819138223615e-09
+      },
+      {
+        "home_goals": 5,
+        "away_goals": 12,
+        "probability": 4.808126789129768e-10
+      },
+      {
+        "home_goals": 6,
+        "away_goals": 0,
+        "probability": 0.00012458022482889552
+      },
+      {
+        "home_goals": 6,
+        "away_goals": 1,
+        "probability": 0.00020153101314953592
+      },
+      {
+        "home_goals": 6,
+        "away_goals": 2,
+        "probability": 0.00016300640537798302
+      },
+      {
+        "home_goals": 6,
+        "away_goals": 3,
+        "probability": 8.789743334949514e-05
+      },
+      {
+        "home_goals": 6,
+        "away_goals": 4,
+        "probability": 3.554749323276808e-05
+      },
+      {
+        "home_goals": 6,
+        "away_goals": 5,
+        "probability": 1.1500898053387365e-05
+      },
+      {
+        "home_goals": 6,
+        "away_goals": 6,
+        "probability": 3.1007966152092524e-06
+      },
+      {
+        "home_goals": 6,
+        "away_goals": 7,
+        "probability": 7.165855052059245e-07
+      },
+      {
+        "home_goals": 6,
+        "away_goals": 8,
+        "probability": 1.4490080896744188e-07
+      },
+      {
+        "home_goals": 6,
+        "away_goals": 9,
+        "probability": 2.604480310445504e-08
+      },
+      {
+        "home_goals": 6,
+        "away_goals": 10,
+        "probability": 4.213217277565526e-09
+      },
+      {
+        "home_goals": 6,
+        "away_goals": 11,
+        "probability": 6.196036239686269e-10
+      },
+      {
+        "home_goals": 6,
+        "away_goals": 12,
+        "probability": 8.352673030639699e-11
+      },
+      {
+        "home_goals": 7,
+        "away_goals": 0,
+        "probability": 1.8550340699332313e-05
+      },
+      {
+        "home_goals": 7,
+        "away_goals": 1,
+        "probability": 3.0008526317399932e-05
+      },
+      {
+        "home_goals": 7,
+        "away_goals": 2,
+        "probability": 2.4272105465278506e-05
+      },
+      {
+        "home_goals": 7,
+        "away_goals": 3,
+        "probability": 1.3088171396940676e-05
+      },
+      {
+        "home_goals": 7,
+        "away_goals": 4,
+        "probability": 5.2931202474608965e-06
+      },
+      {
+        "home_goals": 7,
+        "away_goals": 5,
+        "probability": 1.7125155901078401e-06
+      },
+      {
+        "home_goals": 7,
+        "away_goals": 6,
+        "probability": 4.6171720857359135e-07
+      },
+      {
+        "home_goals": 7,
+        "away_goals": 7,
+        "probability": 1.0670156744403201e-07
+      },
+      {
+        "home_goals": 7,
+        "away_goals": 8,
+        "probability": 2.15761319876143e-08
+      },
+      {
+        "home_goals": 7,
+        "away_goals": 9,
+        "probability": 3.878143354599307e-09
+      },
+      {
+        "home_goals": 7,
+        "away_goals": 10,
+        "probability": 6.273597278099146e-10
+      },
+      {
+        "home_goals": 7,
+        "away_goals": 11,
+        "probability": 9.22606965828263e-11
+      },
+      {
+        "home_goals": 7,
+        "away_goals": 12,
+        "probability": 1.2437361602236614e-11
+      },
+      {
+        "home_goals": 8,
+        "away_goals": 0,
+        "probability": 2.416922492853003e-06
+      },
+      {
+        "home_goals": 8,
+        "away_goals": 1,
+        "probability": 3.909808634215851e-06
+      },
+      {
+        "home_goals": 8,
+        "away_goals": 2,
+        "probability": 3.1624107933523514e-06
+      },
+      {
+        "home_goals": 8,
+        "away_goals": 3,
+        "probability": 1.7052568657523255e-06
+      },
+      {
+        "home_goals": 8,
+        "away_goals": 4,
+        "probability": 6.896402384633485e-07
+      },
+      {
+        "home_goals": 8,
+        "away_goals": 5,
+        "probability": 2.231235272806633e-07
+      },
+      {
+        "home_goals": 8,
+        "away_goals": 6,
+        "probability": 6.015710033719114e-08
+      },
+      {
+        "home_goals": 8,
+        "away_goals": 7,
+        "probability": 1.3902139187526347e-08
+      },
+      {
+        "home_goals": 8,
+        "away_goals": 8,
+        "probability": 2.8111526119575333e-09
+      },
+      {
+        "home_goals": 8,
+        "away_goals": 9,
+        "probability": 5.052830056418767e-10
+      },
+      {
+        "home_goals": 8,
+        "away_goals": 10,
+        "probability": 8.17386516954104e-11
+      },
+      {
+        "home_goals": 8,
+        "away_goals": 11,
+        "probability": 1.2020639210434828e-11
+      },
+      {
+        "home_goals": 8,
+        "away_goals": 12,
+        "probability": 1.6204629066070952e-12
+      },
+      {
+        "home_goals": 9,
+        "away_goals": 0,
+        "probability": 2.799116885303485e-07
+      },
+      {
+        "home_goals": 9,
+        "away_goals": 1,
+        "probability": 4.528077089232733e-07
+      },
+      {
+        "home_goals": 9,
+        "away_goals": 2,
+        "probability": 3.6624912367336455e-07
+      },
+      {
+        "home_goals": 9,
+        "away_goals": 3,
+        "probability": 1.9749136767197693e-07
+      },
+      {
+        "home_goals": 9,
+        "away_goals": 4,
+        "probability": 7.986948865657674e-08
+      },
+      {
+        "home_goals": 9,
+        "away_goals": 5,
+        "probability": 2.5840664504824177e-08
+      },
+      {
+        "home_goals": 9,
+        "away_goals": 6,
+        "probability": 6.966990287138222e-09
+      },
+      {
+        "home_goals": 9,
+        "away_goals": 7,
+        "probability": 1.6100521492399801e-09
+      },
+      {
+        "home_goals": 9,
+        "away_goals": 8,
+        "probability": 3.255687663366831e-10
+      },
+      {
+        "home_goals": 9,
+        "away_goals": 9,
+        "probability": 5.851847533925426e-11
+      },
+      {
+        "home_goals": 9,
+        "away_goals": 10,
+        "probability": 9.46642024388984e-12
+      },
+      {
+        "home_goals": 9,
+        "away_goals": 11,
+        "probability": 1.3921494911635013e-12
+      },
+      {
+        "home_goals": 9,
+        "away_goals": 12,
+        "probability": 1.8767110229247043e-13
+      },
+      {
+        "home_goals": 10,
+        "away_goals": 0,
+        "probability": 2.9175738256745376e-08
+      },
+      {
+        "home_goals": 10,
+        "away_goals": 1,
+        "probability": 4.7197025838917796e-08
+      },
+      {
+        "home_goals": 10,
+        "away_goals": 2,
+        "probability": 3.817485659552191e-08
+      },
+      {
+        "home_goals": 10,
+        "away_goals": 3,
+        "probability": 2.0584908338115157e-08
+      },
+      {
+        "home_goals": 10,
+        "away_goals": 4,
+        "probability": 8.324951730237329e-09
+      },
+      {
+        "home_goals": 10,
+        "away_goals": 5,
+        "probability": 2.693422586000297e-09
+      },
+      {
+        "home_goals": 10,
+        "away_goals": 6,
+        "probability": 7.261829119107811e-10
+      },
+      {
+        "home_goals": 10,
+        "away_goals": 7,
+        "probability": 1.6781885862848826e-10
+      },
+      {
+        "home_goals": 10,
+        "away_goals": 8,
+        "probability": 3.393466404022886e-11
+      },
+      {
+        "home_goals": 10,
+        "away_goals": 9,
+        "probability": 6.099494196351791e-12
+      },
+      {
+        "home_goals": 10,
+        "away_goals": 10,
+        "probability": 9.86703344594846e-13
+      },
+      {
+        "home_goals": 10,
+        "away_goals": 11,
+        "probability": 1.4510644189852689e-13
+      },
+      {
+        "home_goals": 10,
+        "away_goals": 12,
+        "probability": 1.956132302866069e-14
+      },
+      {
+        "home_goals": 11,
+        "away_goals": 0,
+        "probability": 2.7645852658204467e-09
+      },
+      {
+        "home_goals": 11,
+        "away_goals": 1,
+        "probability": 4.4722159582252305e-09
+      },
+      {
+        "home_goals": 11,
+        "away_goals": 2,
+        "probability": 3.6173085027038947e-09
+      },
+      {
+        "home_goals": 11,
+        "away_goals": 3,
+        "probability": 1.950549932585182e-09
+      },
+      {
+        "home_goals": 11,
+        "away_goals": 4,
+        "probability": 7.888416974936191e-10
+      },
+      {
+        "home_goals": 11,
+        "away_goals": 5,
+        "probability": 2.55218782481464e-10
+      },
+      {
+        "home_goals": 11,
+        "away_goals": 6,
+        "probability": 6.88104122984782e-11
+      },
+      {
+        "home_goals": 11,
+        "away_goals": 7,
+        "probability": 1.5901895602722542e-11
+      },
+      {
+        "home_goals": 11,
+        "away_goals": 8,
+        "probability": 3.2155235072584235e-12
+      },
+      {
+        "home_goals": 11,
+        "away_goals": 9,
+        "probability": 5.779655560315733e-13
+      },
+      {
+        "home_goals": 11,
+        "away_goals": 10,
+        "probability": 9.349636688531773e-14
+      },
+      {
+        "home_goals": 11,
+        "away_goals": 11,
+        "probability": 1.3749750827832124e-14
+      },
+      {
+        "home_goals": 11,
+        "away_goals": 12,
+        "probability": 1.8535587668458256e-15
+      },
+      {
+        "home_goals": 12,
+        "away_goals": 0,
+        "probability": 2.4013173740476304e-10
+      },
+      {
+        "home_goals": 12,
+        "away_goals": 1,
+        "probability": 3.884564536226102e-10
+      },
+      {
+        "home_goals": 12,
+        "away_goals": 2,
+        "probability": 3.1419923495306796e-10
+      },
+      {
+        "home_goals": 12,
+        "away_goals": 3,
+        "probability": 1.6942466922517557e-10
+      },
+      {
+        "home_goals": 12,
+        "away_goals": 4,
+        "probability": 6.851875024380893e-11
+      },
+      {
+        "home_goals": 12,
+        "away_goals": 5,
+        "probability": 2.2168290634152082e-11
+      },
+      {
+        "home_goals": 12,
+        "away_goals": 6,
+        "probability": 5.976868957907849e-12
+      },
+      {
+        "home_goals": 12,
+        "away_goals": 7,
+        "probability": 1.381237853764548e-12
+      },
+      {
+        "home_goals": 12,
+        "away_goals": 8,
+        "probability": 2.793002104186038e-13
+      },
+      {
+        "home_goals": 12,
+        "away_goals": 9,
+        "probability": 5.02020591825673e-14
+      },
+      {
+        "home_goals": 12,
+        "away_goals": 10,
+        "probability": 8.121089734065982e-15
+      },
+      {
+        "home_goals": 12,
+        "away_goals": 11,
+        "probability": 1.1943026666569627e-15
+      },
+      {
+        "home_goals": 12,
+        "away_goals": 12,
+        "probability": 1.6100002143808946e-16
+      }
+    ],
+    "probability_state": {
+      "lambda_home": 1.0423193975903615,
+      "lambda_away": 1.6176806024096386,
+      "rho": 0.0
+    },
+    "production_path": {
+      "base_matrix": "risk_engine.dixon_coles_score_matrix(max_goals=12)",
+      "effective_stage": "after_approved_calibration_before_top_score_rows",
+      "top_score_projection": "automatic_model_core._model_rows(matrix)",
+      "calibration": {
+        "compatible": false,
+        "strength": 0.0,
+        "total_goals_applied": false,
+        "dispersion_applied": false,
+        "direction_applied": false
+      }
+    }
+  },
+  "live_ev_profiles": {
+    "active": true,
+    "overlay_primary": false,
+    "contract": {
+      "match_id": "2993876",
+      "market_code": "1",
+      "market_name": "全场独赢",
+      "handicap_line": "",
+      "selection_code": "2",
+      "selection_name": "AC米兰",
+      "contract_type": "three_way_selection"
+    },
+    "probability": {
+      "point": 0.507633,
+      "conservative": 0.432633,
+      "confirmed_model_output": true,
+      "source": "recent_form_market_calibrated_poisson_v2",
+      "calibration_status": "market_calibrated_with_uncertainty_haircut_not_holdout_calibrated"
+    },
+    "price": {
+      "max_quote_age_ms": 15000
+    },
+    "execution": {
+      "minimum_conservative_ev": 0.08
+    }
+  },
+  "market": {
+    "official_spf": null,
+    "official_rqspf": null,
+    "official_market_baseline": null,
+    "interpretation": {
+      "money_flow": "没有可核验的交易所成交量；当前只能确认报价形成的两侧未拉开价格压力，不能称为真实资金流。",
+      "bookmaker_behaviour": "Sharp层方向不足；目的推断：当前更像分散调价和平衡风险，尚没有足够证据说明机构在主动表达单边方向。可信度：低。",
+      "market_pressure": "0家公司、0条轨迹：主胜降赔0家/升赔0家，亚洲盘主队加强0家/减弱0家，大小球升盘0家/降盘0家。综合价格压力偏向两侧未拉开。",
+      "model_impact": "市场方向尚未拉开，不改变模型主线，只保留观察。",
+      "purpose": "当前更像分散调价和平衡风险，尚没有足够证据说明机构在主动表达单边方向。",
+      "confidence": "低",
+      "late_market_weight": "normal",
+      "actual_volume_available": false
+    }
+  },
+  "decision_evolution": {
+    "latest": {
+      "kind": "micro_adjustment",
+      "headline": "概率微调：客胜下调0.8个百分点",
+      "summary": "模型已按新盘口重算；最大概率变化为0.8个百分点，未达到1.5个百分点的显著调整阈值，主方向、主维度与唯一比分维持不变。",
+      "changed": false,
+      "probability_delta": {
+        "home": 0.006703,
+        "draw": 0.001466,
+        "away": -0.008169
+      }
+    },
+    "history": [
+      {
+        "captured_at": "2026-11-30T02:45:09.401278+00:00",
+        "headline": "初始判断：客胜；首推比分1-1",
+        "summary": "模型建立初始比赛剧本，主维度为亚洲让球：主队+0.75（模型55.1%）。0家公司、0条轨迹：主胜降赔0家/升赔0家，亚洲盘主队加强0家/减弱0家，大小球升盘0家/降盘0家。综合价格压力偏向两侧未拉开。；没有可核验的交易所成交量；当前只能确认报价形成的两侧未拉开价格压力，不能称为真实资金流。；Sharp层方向不足；目的推断：当前更像分散调价和平衡风险，尚没有足够证据说明机构在主动表达单边方向。可信度：低。；市场方向尚未拉开，不改变模型主线，只保留观察。",
+        "changed": true,
+        "score": "1-1",
+        "score_reasoning": "正式唯一比分采用比分矩阵峰值（单格概率11.7%；符合平局主剧本、落在总进球众数2、符合双方进球倾向、净胜球接近亚洲让球中枢+0.75）。情景选择器建议1-2，当前仅作影子候选，待样本外验证后再决定是否覆盖。",
+        "score_selection_trace": {
+          "method": "matrix_map_with_scenario_challenger_v1",
+          "selected_score": "1-1",
+          "selected_probability": 0.117248,
+          "mathematical_first_score": "1-1",
+          "scenario_selected_score": "1-2",
+          "scenario_selected_probability": 0.095818,
+          "model_outcome_leader": "away",
+          "market_outcome_leader": "away",
+          "total_goal_centre": 2.5,
+          "asian_handicap_median": 0.75,
+          "btts_yes": true,
+          "confidence": "高",
+          "utility_gap_to_second": 0.183179,
+          "main_risk": "裁判公开样本的牌数与红牌率偏高，比分右尾和比赛状态突变风险高于基础泊松假设",
+          "selected_factors": [
+            "符合平局主剧本",
+            "落在总进球众数2",
+            "符合双方进球倾向",
+            "净胜球接近亚洲让球中枢+0.75"
+          ],
+          "candidates": [
+            {
+              "rank": 1,
+              "score": "1-2",
+              "matrix_probability": 0.095818,
+              "scenario_score": 1.035185,
+              "factor_contributions": {
+                "比分矩阵": 0.4495,
+                "模型方向": 0.18,
+                "总进球中枢": 0.1,
+                "双方进球": 0.08,
+                "市场方向": 0.1,
+                "亚洲让球": 0.0857,
+                "比赛剧本": 0.04
+              },
+              "decision": "challenger_selected",
+              "rejection_reason": null
+            },
+            {
+              "rank": 2,
+              "score": "0-1",
+              "matrix_probability": 0.114326,
+              "scenario_score": 0.852006,
+              "factor_contributions": {
+                "比分矩阵": 0.5363,
+                "模型方向": 0.18,
+                "总进球中枢": 0.02,
+                "双方进球": -0.04,
+                "市场方向": 0.1,
+                "亚洲让球": 0.0857,
+                "比赛剧本": -0.03
+              },
+              "decision": "rejected",
+              "rejection_reason": "综合情景分低于候选，不按相邻比分算命中"
+            },
+            {
+              "rank": 3,
+              "score": "0-2",
+              "matrix_probability": 0.093429,
+              "scenario_score": 0.806839,
+              "factor_contributions": {
+                "比分矩阵": 0.4383,
+                "模型方向": 0.18,
+                "总进球中枢": 0.1,
+                "双方进球": -0.04,
+                "市场方向": 0.1,
+                "亚洲让球": 0.0286,
+                "比赛剧本": 0.0
+              },
+              "decision": "rejected",
+              "rejection_reason": "综合情景分低于候选，不按相邻比分算命中"
+            },
+            {
+              "rank": 4,
+              "score": "1-3",
+              "matrix_probability": 0.052203,
+              "scenario_score": 0.693449,
+              "factor_contributions": {
+                "比分矩阵": 0.2449,
+                "模型方向": 0.18,
+                "总进球中枢": 0.02,
+                "双方进球": 0.08,
+                "市场方向": 0.1,
+                "亚洲让球": 0.0286,
+                "比赛剧本": 0.04
+              },
+              "decision": "rejected",
+              "rejection_reason": "综合情景分低于候选，不按相邻比分算命中"
+            },
+            {
+              "rank": 5,
+              "score": "0-3",
+              "matrix_probability": 0.050902,
+              "scenario_score": 0.618774,
+              "factor_contributions": {
+                "比分矩阵": 0.2388,
+                "模型方向": 0.18,
+                "总进球中枢": 0.1,
+                "双方进球": -0.04,
+                "市场方向": 0.1,
+                "亚洲让球": 0.0,
+                "比赛剧本": 0.04
+              },
+              "decision": "rejected",
+              "rejection_reason": "综合情景分低于候选，不按相邻比分算命中"
+            },
+            {
+              "rank": 6,
+              "score": "1-1",
+              "matrix_probability": 0.117248,
+              "scenario_score": 0.617143,
+              "factor_contributions": {
+                "比分矩阵": 0.55,
+                "模型方向": -0.12,
+                "总进球中枢": 0.1,
+                "双方进球": 0.08,
+                "市场方向": -0.05,
+                "亚洲让球": 0.0571,
+                "比赛剧本": 0.0
+              },
+              "decision": "matrix_selected",
+              "rejection_reason": null
+            },
+            {
+              "rank": 7,
+              "score": "2-1",
+              "matrix_probability": 0.060123,
+              "scenario_score": 0.332029,
+              "factor_contributions": {
+                "比分矩阵": 0.282,
+                "模型方向": -0.12,
+                "总进球中枢": 0.1,
+                "双方进球": 0.08,
+                "市场方向": -0.05,
+                "亚洲让球": 0.0,
+                "比赛剧本": 0.04
+              },
+              "decision": "rejected",
+              "rejection_reason": "综合情景分低于候选，不按相邻比分算命中"
+            },
+            {
+              "rank": 8,
+              "score": "0-0",
+              "matrix_probability": 0.069948,
+              "scenario_score": 0.145263,
+              "factor_contributions": {
+                "比分矩阵": 0.3281,
+                "模型方向": -0.12,
+                "总进球中枢": 0.0,
+                "双方进球": -0.04,
+                "市场方向": -0.05,
+                "亚洲让球": 0.0571,
+                "比赛剧本": -0.03
+              },
+              "decision": "rejected",
+              "rejection_reason": "综合情景分低于候选，不按相邻比分算命中"
+            }
+          ],
+          "rule": "比分预测与比分投注分离；只有取得可成交赔率且EV通过，才生成模拟注单。"
+        }
+      },
+      {
+        "captured_at": "2026-11-30T21:50:29.453092+08:00",
+        "headline": "概率微调：客胜下调0.8个百分点",
+        "summary": "模型已按新盘口重算；最大概率变化为0.8个百分点，未达到1.5个百分点的显著调整阈值，主方向、主维度与唯一比分维持不变。",
+        "changed": false,
+        "score": "1-1",
+        "score_reasoning": "正式唯一比分采用比分矩阵峰值（单格概率11.8%；符合平局主剧本、落在总进球众数2、符合双方进球倾向、净胜球接近亚洲让球中枢+0.75）。情景选择器建议1-2，当前仅作影子候选，待样本外验证后再决定是否覆盖。",
+        "score_selection_trace": {
+          "method": "matrix_map_with_scenario_challenger_v1",
+          "selected_score": "1-1",
+          "selected_probability": 0.117942,
+          "mathematical_first_score": "1-1",
+          "scenario_selected_score": "1-2",
+          "scenario_selected_probability": 0.095397,
+          "model_outcome_leader": "away",
+          "market_outcome_leader": "away",
+          "total_goal_centre": 2.5,
+          "asian_handicap_median": 0.75,
+          "btts_yes": true,
+          "confidence": "高",
+          "utility_gap_to_second": 0.187193,
+          "main_risk": "裁判公开样本的牌数与红牌率偏高，比分右尾和比赛状态突变风险高于基础泊松假设",
+          "selected_factors": [
+            "符合平局主剧本",
+            "落在总进球众数2",
+            "符合双方进球倾向",
+            "净胜球接近亚洲让球中枢+0.75"
+          ],
+          "candidates": [
+            {
+              "rank": 1,
+              "score": "1-2",
+              "matrix_probability": 0.095397,
+              "scenario_score": 1.030576,
+              "factor_contributions": {
+                "比分矩阵": 0.4449,
+                "模型方向": 0.18,
+                "总进球中枢": 0.1,
+                "双方进球": 0.08,
+                "市场方向": 0.1,
+                "亚洲让球": 0.0857,
+                "比赛剧本": 0.04
+              },
+              "decision": "challenger_selected",
+              "rejection_reason": null
+            },
+            {
+              "rank": 2,
+              "score": "0-1",
+              "matrix_probability": 0.113154,
+              "scenario_score": 0.843384,
+              "factor_contributions": {
+                "比分矩阵": 0.5277,
+                "模型方向": 0.18,
+                "总进球中枢": 0.02,
+                "双方进球": -0.04,
+                "市场方向": 0.1,
+                "亚洲让球": 0.0857,
+                "比赛剧本": -0.03
+              },
+              "decision": "rejected",
+              "rejection_reason": "综合情景分低于候选，不按相邻比分算命中"
+            },
+            {
+              "rank": 3,
+              "score": "0-2",
+              "matrix_probability": 0.091523,
+              "scenario_score": 0.795372,
+              "factor_contributions": {
+                "比分矩阵": 0.4268,
+                "模型方向": 0.18,
+                "总进球中枢": 0.1,
+                "双方进球": -0.04,
+                "市场方向": 0.1,
+                "亚洲让球": 0.0286,
+                "比赛剧本": 0.0
+              },
+              "decision": "rejected",
+              "rejection_reason": "综合情景分低于候选，不按相邻比分算命中"
+            },
+            {
+              "rank": 4,
+              "score": "1-3",
+              "matrix_probability": 0.05144,
+              "scenario_score": 0.688453,
+              "factor_contributions": {
+                "比分矩阵": 0.2399,
+                "模型方向": 0.18,
+                "总进球中枢": 0.02,
+                "双方进球": 0.08,
+                "市场方向": 0.1,
+                "亚洲让球": 0.0286,
+                "比赛剧本": 0.04
+              },
+              "decision": "rejected",
+              "rejection_reason": "综合情景分低于候选，不按相邻比分算命中"
+            },
+            {
+              "rank": 5,
+              "score": "1-1",
+              "matrix_probability": 0.117942,
+              "scenario_score": 0.617143,
+              "factor_contributions": {
+                "比分矩阵": 0.55,
+                "模型方向": -0.12,
+                "总进球中枢": 0.1,
+                "双方进球": 0.08,
+                "市场方向": -0.05,
+                "亚洲让球": 0.0571,
+                "比赛剧本": 0.0
+              },
+              "decision": "matrix_selected",
+              "rejection_reason": null
+            },
+            {
+              "rank": 6,
+              "score": "2-1",
+              "matrix_probability": 0.061467,
+              "scenario_score": 0.336638,
+              "factor_contributions": {
+                "比分矩阵": 0.2866,
+                "模型方向": -0.12,
+                "总进球中枢": 0.1,
+                "双方进球": 0.08,
+                "市场方向": -0.05,
+                "亚洲让球": 0.0,
+                "比赛剧本": 0.04
+              },
+              "decision": "rejected",
+              "rejection_reason": "综合情景分低于候选，不按相邻比分算命中"
+            },
+            {
+              "rank": 7,
+              "score": "2-2",
+              "matrix_probability": 0.049717,
+              "scenario_score": 0.258987,
+              "factor_contributions": {
+                "比分矩阵": 0.2318,
+                "模型方向": -0.12,
+                "总进球中枢": 0.02,
+                "双方进球": 0.08,
+                "市场方向": -0.05,
+                "亚洲让球": 0.0571,
+                "比赛剧本": 0.04
+              },
+              "decision": "rejected",
+              "rejection_reason": "综合情景分低于候选，不按相邻比分算命中"
+            },
+            {
+              "rank": 8,
+              "score": "0-0",
+              "matrix_probability": 0.069948,
+              "scenario_score": 0.143332,
+              "factor_contributions": {
+                "比分矩阵": 0.3262,
+                "模型方向": -0.12,
+                "总进球中枢": 0.0,
+                "双方进球": -0.04,
+                "市场方向": -0.05,
+                "亚洲让球": 0.0571,
+                "比赛剧本": -0.03
+              },
+              "decision": "rejected",
+              "rejection_reason": "综合情景分低于候选，不按相邻比分算命中"
+            }
+          ],
+          "rule": "比分预测与比分投注分离；只有取得可成交赔率且EV通过，才生成模拟注单。"
+        }
+      }
+    ],
+    "internal_checkpoints_hidden": true
+  }
+}
