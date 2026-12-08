@@ -1,9 +1,9 @@
 # Current Champion trust projection
 
-- Status: `AVAILABLE`; generated at `2026-12-08T07:50:45.320353+00:00`.
+- Status: `AVAILABLE`; generated at `2026-12-08T19:56:38.621215+00:00`.
 - Current model run: `RESOLVED`.
-- Denominator: `916` unique matches; settled `811`; pending `105`; unresolved `0`.
-- FT1X2: Top1 `0.564735`; log loss `0.958388`; Brier `0.567482`; RPS `0.206489`.
-- Exact: Top1 `0.133169`; Top3 `0.31566`; Top5 `0.466091`; formal NLL n=`811`.
-- Market comparison: paired `709`; unpaired `36`; promotion authorized `False`.
+- Denominator: `916` unique matches; settled `813`; pending `103`; unresolved `0`.
+- FT1X2: Top1 `0.565806`; log loss `0.957604`; Brier `0.566915`; RPS `0.206344`.
+- Exact: Top1 `0.132841`; Top3 `0.314883`; Top5 `0.464945`; formal NLL n=`813`.
+- Market comparison: paired `711`; unpaired `36`; promotion authorized `False`.
 - Selection is read-only; frozen predictions, settlement truth, Champion, Serving, and providers are unchanged.
