@@ -1,10 +1,10 @@
 {
   "schema_version": "1.0",
-  "started_at": "2026-12-13T23:02:39.099484+08:00",
-  "finished_at": "2026-12-13T23:16:43.802443+08:00",
-  "business_date": "2026-12-13",
+  "started_at": "2026-12-14T13:41:29.594924+08:00",
+  "finished_at": "2026-12-14T13:53:11.295034+08:00",
+  "business_date": "2026-12-14",
   "carryover_business_dates": [
-    "2026-12-12"
+    "2026-12-13"
   ],
   "steps": {
     "carryover_base_jobs": {
@@ -19,17 +19,17 @@
         "/opt/hostedtoolcache/Python/3.12.16/x64/bin/python",
         "scripts/base_prediction_jobs.py",
         "--date",
-        "2026-12-12"
+        "2026-12-13"
       ]
     },
     "carryover_base_prediction": {
       "status": "SUCCESS",
       "returncode": 0,
       "summary": {
-        "frozen": 17,
+        "frozen": 20,
         "insufficient_data": 0,
         "prediction_failed": 0,
-        "missed_prematch": 3,
+        "missed_prematch": 0,
         "pending": 0,
         "failure_reasons": {},
         "input_provenance_failure_stages": {},
@@ -43,7 +43,7 @@
         "/opt/hostedtoolcache/Python/3.12.16/x64/bin/python",
         "scripts/base_prediction_runner.py",
         "--date",
-        "2026-12-12"
+        "2026-12-13"
       ]
     },
     "carryover_result_schedule": {
@@ -54,7 +54,7 @@
         "/opt/hostedtoolcache/Python/3.12.16/x64/bin/python",
         "scripts/sync_result_schedules.py",
         "--date",
-        "2026-12-12"
+        "2026-12-13"
       ]
     },
     "universe": {
@@ -62,62 +62,16 @@
       "returncode": 0,
       "summary": {
         "business_dates": [
-          "2026-12-13",
-          "2026-12-14"
+          "2026-12-14",
+          "2026-12-15"
         ],
         "source_states": [
-          {
-            "business_date": "2026-12-13",
-            "source": "nowscore_public_jc",
-            "status": "BUSINESS_DATE_CONTRACT_REJECTED",
-            "success": false,
-            "fetched_at": "2026-12-13T23:02:39+08:00",
-            "error": null,
-            "business_date_contract": {
-              "surface": "nowscore_public_jc_sales",
-              "date_anchor": "SelDate + niDate header date",
-              "sales_window": "11:00--次日11:00",
-              "match_number": "niDate group name + row number cell",
-              "selected_date": "2026-12-13",
-              "requested_date": "2026-12-13",
-              "date_selector_present": true,
-              "headers": [
-                {
-                  "group": "周日",
-                  "date": "2026-12-13",
-                  "sales_window": "11:00--次日11:00"
-                },
-                {
-                  "group": "周一",
-                  "date": "2026-12-14",
-                  "sales_window": "11:00--次日11:00"
-                },
-                {
-                  "group": "周六",
-                  "date": "2026-12-12",
-                  "sales_window": "11:00--次日11:00"
-                },
-                {
-                  "group": "周日",
-                  "date": "2026-12-13",
-                  "sales_window": "11:00--次日11:00"
-                }
-              ],
-              "requested_header": null,
-              "requested_group": "周日",
-              "conflicting_groups": {},
-              "valid": false
-            },
-            "diagnostics": {
-              "business_date_page_status": "FAIL"
-            }
-          },
           {
             "business_date": "2026-12-14",
             "source": "nowscore_public_jc",
             "status": "OK",
             "success": true,
-            "fetched_at": "2026-12-13T23:02:40+08:00",
+            "fetched_at": "2026-12-14T13:41:29+08:00",
             "error": null,
             "business_date_contract": {
               "surface": "nowscore_public_jc_sales",
@@ -129,18 +83,13 @@
               "date_selector_present": true,
               "headers": [
                 {
-                  "group": "周日",
-                  "date": "2026-12-13",
-                  "sales_window": "11:00--次日11:00"
-                },
-                {
                   "group": "周一",
                   "date": "2026-12-14",
                   "sales_window": "11:00--次日11:00"
                 },
                 {
-                  "group": "周六",
-                  "date": "2026-12-12",
+                  "group": "周二",
+                  "date": "2026-12-15",
                   "sales_window": "11:00--次日11:00"
                 },
                 {
@@ -164,10 +113,10 @@
                 "filter_function": "SetLevel(3)",
                 "predicate": "A[j][32] == 1",
                 "surfaces": {
-                  "sc2": {
-                    "surface": "sc2",
-                    "source_url": "https://live.nowscore.com/schedule.aspx?f=sc2",
-                    "backing_data_url": "https://live.nowscore.com/data/sc2.js",
+                  "sc1": {
+                    "surface": "sc1",
+                    "source_url": "https://live.nowscore.com/schedule.aspx?f=sc1",
+                    "backing_data_url": "https://live.nowscore.com/data/sc1.js",
                     "calendar_dates": [
                       "2026-12-15"
                     ],
@@ -183,9 +132,9 @@
                       }
                     ],
                     "contract": {
-                      "surface": "sc2",
-                      "expected_filename": "sc2.js",
-                      "filename2": "sc2.js",
+                      "surface": "sc1",
+                      "expected_filename": "sc1.js",
+                      "filename2": "sc1.js",
                       "jc_filter_link_present": true,
                       "jc_filter_label": "竞足",
                       "function_present": true,
@@ -196,7 +145,96 @@
                       "predicate_contract_present": true,
                       "valid": true
                     },
-                    "data_url": "https://live.nowscore.com/data/sc2.js?1797174170000"
+                    "data_url": "https://live.nowscore.com/data/sc1.js?1797226894000"
+                  }
+                },
+                "skipped": [],
+                "flagged_row_count": 1,
+                "duplicate_nowscore_id_count": 0,
+                "ambiguous_nowscore_id_count": 0
+              }
+            }
+          },
+          {
+            "business_date": "2026-12-15",
+            "source": "nowscore_public_jc",
+            "status": "OK",
+            "success": true,
+            "fetched_at": "2026-12-14T13:41:36+08:00",
+            "error": null,
+            "business_date_contract": {
+              "surface": "nowscore_public_jc_sales",
+              "date_anchor": "SelDate + niDate header date",
+              "sales_window": "11:00--次日11:00",
+              "match_number": "niDate group name + row number cell",
+              "selected_date": "2026-12-15",
+              "requested_date": "2026-12-15",
+              "date_selector_present": true,
+              "headers": [
+                {
+                  "group": "周一",
+                  "date": "2026-12-14",
+                  "sales_window": "11:00--次日11:00"
+                },
+                {
+                  "group": "周二",
+                  "date": "2026-12-15",
+                  "sales_window": "11:00--次日11:00"
+                },
+                {
+                  "group": "周日",
+                  "date": "2026-12-13",
+                  "sales_window": "11:00--次日11:00"
+                }
+              ],
+              "requested_header": {
+                "group": "周二",
+                "date": "2026-12-15",
+                "sales_window": "11:00--次日11:00"
+              },
+              "requested_group": "周二",
+              "conflicting_groups": {},
+              "valid": true
+            },
+            "diagnostics": {
+              "business_date_page_status": "PASS",
+              "optional_a32_corroboration": {
+                "filter_function": "SetLevel(3)",
+                "predicate": "A[j][32] == 1",
+                "surfaces": {
+                  "sc1": {
+                    "surface": "sc1",
+                    "source_url": "https://live.nowscore.com/schedule.aspx?f=sc1",
+                    "backing_data_url": "https://live.nowscore.com/data/sc1.js",
+                    "calendar_dates": [
+                      "2026-12-15"
+                    ],
+                    "status": "OK",
+                    "parsed": [
+                      {
+                        "calendar_date": "2026-12-15",
+                        "status": "PASS",
+                        "target_row_count": 80,
+                        "jc_flagged_row_count": 1,
+                        "duplicate_nowscore_id_count": 0,
+                        "ambiguous_nowscore_id_count": 0
+                      }
+                    ],
+                    "contract": {
+                      "surface": "sc1",
+                      "expected_filename": "sc1.js",
+                      "filename2": "sc1.js",
+                      "jc_filter_link_present": true,
+                      "jc_filter_label": "竞足",
+                      "function_present": true,
+                      "row_index": 32,
+                      "filter_function": "SetLevel(3)",
+                      "predicate": "A[j][32] == 1",
+                      "row_index_contract_present": true,
+                      "predicate_contract_present": true,
+                      "valid": true
+                    },
+                    "data_url": "https://live.nowscore.com/data/sc1.js?1797226900000"
                   }
                 },
                 "skipped": [],
@@ -207,14 +245,14 @@
             }
           }
         ],
-        "match_count": 5,
-        "refresh_status": "partial_success"
+        "match_count": 7,
+        "refresh_status": "success"
       },
       "command": [
         "/opt/hostedtoolcache/Python/3.12.16/x64/bin/python",
         "scripts/daily_schedule_workspace.py",
         "--date",
-        "2026-12-13",
+        "2026-12-14",
         "--no-cache",
         "--fetch-only"
       ]
@@ -224,29 +262,29 @@
       "returncode": 0,
       "summary": {
         "status": "READY",
-        "fixture_count": 20,
-        "job_count": 20
+        "fixture_count": 6,
+        "job_count": 6
       },
       "command": [
         "/opt/hostedtoolcache/Python/3.12.16/x64/bin/python",
         "scripts/base_prediction_jobs.py",
         "--date",
-        "2026-12-13"
+        "2026-12-14"
       ]
     },
     "base_prediction": {
       "status": "SUCCESS",
       "returncode": 0,
       "summary": {
-        "frozen": 20,
+        "frozen": 6,
         "insufficient_data": 0,
         "prediction_failed": 0,
         "missed_prematch": 0,
         "pending": 0,
         "failure_reasons": {},
         "input_provenance_failure_stages": {},
-        "shadow_attempted": 9,
-        "shadow_created": 9,
+        "shadow_attempted": 6,
+        "shadow_created": 6,
         "shadow_existing": 0,
         "shadow_failed": 0,
         "shadow_failure_reasons": {}
@@ -255,7 +293,7 @@
         "/opt/hostedtoolcache/Python/3.12.16/x64/bin/python",
         "scripts/base_prediction_runner.py",
         "--date",
-        "2026-12-13"
+        "2026-12-14"
       ]
     },
     "postmatch": {
@@ -287,7 +325,7 @@
         "/opt/hostedtoolcache/Python/3.12.16/x64/bin/python",
         "scripts/sync_result_schedules.py",
         "--date",
-        "2026-12-13",
+        "2026-12-14",
         "/opt/hostedtoolcache/Python/3.12.16/x64/bin/python",
         "scripts/sync_result_schedules.py",
         "--recover-overdue",
@@ -305,20 +343,20 @@
       "summary": {
         "failure_reasons": {},
         "formal_prospective_total": 7907,
-        "formal_samples_added": 12,
-        "pending_results": 37,
+        "formal_samples_added": 0,
+        "pending_results": 11,
         "pilot_excluded_settled": 0,
-        "results_found": 12,
+        "results_found": 0,
         "shadow_failure_reasons": {},
         "shadow_settlement_failures": 0,
-        "shadow_settlements_added": 12,
+        "shadow_settlements_added": 0,
         "shadow_settlements_existing": 0
       },
       "command": [
         "/opt/hostedtoolcache/Python/3.12.16/x64/bin/python",
         "scripts/prospective_settlement.py",
         "--date",
-        "2026-12-13"
+        "2026-12-14"
       ]
     },
     "market_side_shadow_evaluation": {
@@ -330,25 +368,25 @@
         "checkpoint_status": "PROMOTION_REVIEW_READY",
         "early_stop_status": "WINDOW_CLOSED",
         "excluded_non_promotion_pair_count": 1,
-        "extra_version_rows": 6622,
+        "extra_version_rows": 6645,
         "latest_status": "REPLACED",
         "market_side_shadow_status": "REFRESHED",
-        "paired_count": 8216,
-        "promotion_eligible_pair_version_rows": 8215,
-        "promotion_eligible_pairs": 8215,
-        "promotion_eligible_unique_matches": 1132,
-        "result_files_accepted": 1468,
+        "paired_count": 8227,
+        "promotion_eligible_pair_version_rows": 8226,
+        "promotion_eligible_pairs": 8226,
+        "promotion_eligible_unique_matches": 1138,
+        "result_files_accepted": 1482,
         "result_files_rejected": 0,
-        "result_files_scanned": 1468,
+        "result_files_scanned": 1482,
         "result_identity_conflicts": 0,
         "result_identity_mismatches": 0,
         "status": "SUCCESS",
-        "total_pair_version_rows": 8216,
-        "unmatched_pair_count": 561,
-        "verified_pair_version_rows": 7663,
-        "verified_paired_count": 7663,
-        "verified_unique_matches": 1041,
-        "version_history_match_groups": 1000
+        "total_pair_version_rows": 8227,
+        "unmatched_pair_count": 535,
+        "verified_pair_version_rows": 7700,
+        "verified_paired_count": 7700,
+        "verified_unique_matches": 1055,
+        "version_history_match_groups": 1014
       },
       "command": [
         "/opt/hostedtoolcache/Python/3.12.16/x64/bin/python",
@@ -360,16 +398,16 @@
       "returncode": 0,
       "summary": {
         "status": "AVAILABLE",
-        "locked_unique_matches": 974,
-        "settled_unique_matches": 867,
-        "pending_unique_matches": 107,
-        "paired_unique_matches": 756
+        "locked_unique_matches": 981,
+        "settled_unique_matches": 881,
+        "pending_unique_matches": 100,
+        "paired_unique_matches": 762
       },
       "command": [
         "/opt/hostedtoolcache/Python/3.12.16/x64/bin/python",
         "scripts/prediction_trust_projection.py",
         "--business-date",
-        "2026-12-13"
+        "2026-12-14"
       ]
     },
     "next_universe": {
@@ -377,39 +415,34 @@
       "returncode": 0,
       "summary": {
         "business_dates": [
-          "2026-12-14",
-          "2026-12-15"
+          "2026-12-15",
+          "2026-12-16"
         ],
         "source_states": [
           {
-            "business_date": "2026-12-14",
+            "business_date": "2026-12-15",
             "source": "nowscore_public_jc",
             "status": "OK",
             "success": true,
-            "fetched_at": "2026-12-13T23:10:34+08:00",
+            "fetched_at": "2026-12-14T13:48:34+08:00",
             "error": null,
             "business_date_contract": {
               "surface": "nowscore_public_jc_sales",
               "date_anchor": "SelDate + niDate header date",
               "sales_window": "11:00--次日11:00",
               "match_number": "niDate group name + row number cell",
-              "selected_date": "2026-12-14",
-              "requested_date": "2026-12-14",
+              "selected_date": "2026-12-15",
+              "requested_date": "2026-12-15",
               "date_selector_present": true,
               "headers": [
-                {
-                  "group": "周日",
-                  "date": "2026-12-13",
-                  "sales_window": "11:00--次日11:00"
-                },
                 {
                   "group": "周一",
                   "date": "2026-12-14",
                   "sales_window": "11:00--次日11:00"
                 },
                 {
-                  "group": "周六",
-                  "date": "2026-12-12",
+                  "group": "周二",
+                  "date": "2026-12-15",
                   "sales_window": "11:00--次日11:00"
                 },
                 {
@@ -419,11 +452,11 @@
                 }
               ],
               "requested_header": {
-                "group": "周一",
-                "date": "2026-12-14",
+                "group": "周二",
+                "date": "2026-12-15",
                 "sales_window": "11:00--次日11:00"
               },
-              "requested_group": "周一",
+              "requested_group": "周二",
               "conflicting_groups": {},
               "valid": true
             },
@@ -433,10 +466,10 @@
                 "filter_function": "SetLevel(3)",
                 "predicate": "A[j][32] == 1",
                 "surfaces": {
-                  "sc2": {
-                    "surface": "sc2",
-                    "source_url": "https://live.nowscore.com/schedule.aspx?f=sc2",
-                    "backing_data_url": "https://live.nowscore.com/data/sc2.js",
+                  "sc1": {
+                    "surface": "sc1",
+                    "source_url": "https://live.nowscore.com/schedule.aspx?f=sc1",
+                    "backing_data_url": "https://live.nowscore.com/data/sc1.js",
                     "calendar_dates": [
                       "2026-12-15"
                     ],
@@ -452,9 +485,9 @@
                       }
                     ],
                     "contract": {
-                      "surface": "sc2",
-                      "expected_filename": "sc2.js",
-                      "filename2": "sc2.js",
+                      "surface": "sc1",
+                      "expected_filename": "sc1.js",
+                      "filename2": "sc1.js",
                       "jc_filter_link_present": true,
                       "jc_filter_label": "竞足",
                       "function_present": true,
@@ -465,7 +498,7 @@
                       "predicate_contract_present": true,
                       "valid": true
                     },
-                    "data_url": "https://live.nowscore.com/data/sc2.js?1797174641000"
+                    "data_url": "https://live.nowscore.com/data/sc1.js?1797227317000"
                   }
                 },
                 "skipped": [],
@@ -476,34 +509,29 @@
             }
           },
           {
-            "business_date": "2026-12-15",
+            "business_date": "2026-12-16",
             "source": "nowscore_public_jc",
             "status": "NOT_YET_PUBLISHED",
             "success": false,
-            "fetched_at": "2026-12-13T23:10:42+08:00",
+            "fetched_at": "2026-12-14T13:48:38+08:00",
             "error": null,
             "business_date_contract": {
               "surface": "nowscore_public_jc_sales",
               "date_anchor": "SelDate + niDate header date",
               "sales_window": "11:00--次日11:00",
               "match_number": "niDate group name + row number cell",
-              "selected_date": "2026-12-15",
-              "requested_date": "2026-12-15",
+              "selected_date": "2026-12-16",
+              "requested_date": "2026-12-16",
               "date_selector_present": true,
               "headers": [
-                {
-                  "group": "周日",
-                  "date": "2026-12-13",
-                  "sales_window": "11:00--次日11:00"
-                },
                 {
                   "group": "周一",
                   "date": "2026-12-14",
                   "sales_window": "11:00--次日11:00"
                 },
                 {
-                  "group": "周六",
-                  "date": "2026-12-12",
+                  "group": "周二",
+                  "date": "2026-12-15",
                   "sales_window": "11:00--次日11:00"
                 },
                 {
@@ -523,14 +551,14 @@
             }
           }
         ],
-        "match_count": 5,
+        "match_count": 1,
         "refresh_status": "partial_success"
       },
       "command": [
         "/opt/hostedtoolcache/Python/3.12.16/x64/bin/python",
         "scripts/daily_schedule_workspace.py",
         "--date",
-        "2026-12-14",
+        "2026-12-15",
         "--no-cache",
         "--fetch-only"
       ]
@@ -540,29 +568,29 @@
       "returncode": 0,
       "summary": {
         "status": "READY",
-        "fixture_count": 5,
-        "job_count": 5
+        "fixture_count": 1,
+        "job_count": 1
       },
       "command": [
         "/opt/hostedtoolcache/Python/3.12.16/x64/bin/python",
         "scripts/base_prediction_jobs.py",
         "--date",
-        "2026-12-14"
+        "2026-12-15"
       ]
     },
     "next_base_prediction": {
       "status": "SUCCESS",
       "returncode": 0,
       "summary": {
-        "frozen": 5,
+        "frozen": 1,
         "insufficient_data": 0,
         "prediction_failed": 0,
         "missed_prematch": 0,
         "pending": 0,
         "failure_reasons": {},
         "input_provenance_failure_stages": {},
-        "shadow_attempted": 5,
-        "shadow_created": 5,
+        "shadow_attempted": 1,
+        "shadow_created": 1,
         "shadow_existing": 0,
         "shadow_failed": 0,
         "shadow_failure_reasons": {}
@@ -571,7 +599,7 @@
         "/opt/hostedtoolcache/Python/3.12.16/x64/bin/python",
         "scripts/base_prediction_runner.py",
         "--date",
-        "2026-12-14"
+        "2026-12-15"
       ]
     },
     "carryover_prospective": {
@@ -579,29 +607,31 @@
       "returncode": 0,
       "summary": {
         "failure_reasons": {},
-        "formal_prospective_total": 7907,
-        "formal_samples_added": 0,
-        "pending_results": 4,
+        "formal_prospective_total": 7944,
+        "formal_samples_added": 37,
+        "pending_results": 0,
         "pilot_excluded_settled": 0,
-        "results_found": 26,
-        "shadow_failure_reasons": {},
-        "shadow_settlement_failures": 0,
-        "shadow_settlements_added": 0,
-        "shadow_settlements_existing": 26
+        "results_found": 49,
+        "shadow_failure_reasons": {
+          "shadow_settlement_exception:BenchmarkConflictError": 2
+        },
+        "shadow_settlement_failures": 2,
+        "shadow_settlements_added": 37,
+        "shadow_settlements_existing": 10
       },
       "command": [
         "/opt/hostedtoolcache/Python/3.12.16/x64/bin/python",
         "scripts/prospective_settlement.py",
         "--date",
-        "2026-12-12"
+        "2026-12-13"
       ]
     },
     "workspace": {
       "status": "SUCCESS",
       "returncode": 0,
       "summary": {
-        "target_date": "2026-12-13",
-        "match_count": 39,
+        "target_date": "2026-12-14",
+        "match_count": 27,
         "completed_count": 20,
         "published_as_latest": true,
         "latest_only": true
@@ -610,7 +640,7 @@
         "/opt/hostedtoolcache/Python/3.12.16/x64/bin/python",
         "scripts/match_workspace.py",
         "--date",
-        "2026-12-13",
+        "2026-12-14",
         "--latest-only"
       ]
     },
@@ -618,17 +648,17 @@
       "status": "SUCCESS",
       "returncode": 0,
       "summary": {
-        "fixture_count": 25,
-        "frozen": 25,
+        "fixture_count": 7,
+        "frozen": 7,
         "pending": 0,
         "insufficient_data": 0,
-        "formal_prospective_total": 7907
+        "formal_prospective_total": 7944
       },
       "command": [
         "/opt/hostedtoolcache/Python/3.12.16/x64/bin/python",
         "scripts/prediction_dashboard.py",
         "--date",
-        "2026-12-13"
+        "2026-12-14"
       ]
     },
     "site": {
