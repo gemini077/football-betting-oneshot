@@ -1,10 +1,10 @@
 {
   "schema_version": "1.0",
-  "started_at": "2026-12-21T09:40:15.863222+08:00",
-  "finished_at": "2026-12-21T09:45:57.722290+08:00",
-  "business_date": "2026-12-20",
+  "started_at": "2026-12-21T15:56:39.206357+08:00",
+  "finished_at": "2026-12-21T16:02:33.930338+08:00",
+  "business_date": "2026-12-21",
   "carryover_business_dates": [
-    "2026-12-19"
+    "2026-12-20"
   ],
   "steps": {
     "carryover_base_jobs": {
@@ -12,14 +12,14 @@
       "returncode": 0,
       "summary": {
         "status": "READY",
-        "fixture_count": 19,
-        "job_count": 19
+        "fixture_count": 15,
+        "job_count": 15
       },
       "command": [
         "/opt/hostedtoolcache/Python/3.12.16/x64/bin/python",
         "scripts/base_prediction_jobs.py",
         "--date",
-        "2026-12-19"
+        "2026-12-20"
       ]
     },
     "carryover_base_prediction": {
@@ -29,7 +29,7 @@
         "frozen": 0,
         "insufficient_data": 0,
         "prediction_failed": 0,
-        "missed_prematch": 19,
+        "missed_prematch": 15,
         "pending": 0,
         "failure_reasons": {},
         "input_provenance_failure_stages": {},
@@ -43,7 +43,7 @@
         "/opt/hostedtoolcache/Python/3.12.16/x64/bin/python",
         "scripts/base_prediction_runner.py",
         "--date",
-        "2026-12-19"
+        "2026-12-20"
       ]
     },
     "carryover_result_schedule": {
@@ -54,7 +54,7 @@
         "/opt/hostedtoolcache/Python/3.12.16/x64/bin/python",
         "scripts/sync_result_schedules.py",
         "--date",
-        "2026-12-19"
+        "2026-12-20"
       ]
     },
     "universe": {
@@ -62,173 +62,16 @@
       "returncode": 0,
       "summary": {
         "business_dates": [
-          "2026-12-20",
-          "2026-12-21"
+          "2026-12-21",
+          "2026-12-22"
         ],
         "source_states": [
-          {
-            "business_date": "2026-12-20",
-            "source": "nowscore_public_jc",
-            "status": "OK",
-            "success": true,
-            "fetched_at": "2026-12-21T09:40:16+08:00",
-            "error": null,
-            "business_date_contract": {
-              "surface": "nowscore_public_jc_sales",
-              "date_anchor": "SelDate + niDate header date",
-              "sales_window": "11:00--次日11:00",
-              "match_number": "niDate group name + row number cell",
-              "selected_date": "2026-12-20",
-              "requested_date": "2026-12-20",
-              "date_selector_present": true,
-              "headers": [
-                {
-                  "group": "周日",
-                  "date": "2026-12-20",
-                  "sales_window": "11:00--次日11:00"
-                }
-              ],
-              "requested_header": {
-                "group": "周日",
-                "date": "2026-12-20",
-                "sales_window": "11:00--次日11:00"
-              },
-              "requested_group": "周日",
-              "conflicting_groups": {},
-              "valid": true
-            },
-            "diagnostics": {
-              "business_date_page_status": "PASS",
-              "optional_a32_corroboration": {
-                "filter_function": "SetLevel(3)",
-                "predicate": "A[j][32] == 1",
-                "surfaces": {
-                  "ft1": {
-                    "surface": "ft1",
-                    "source_url": "https://live.nowscore.com/schedule.aspx?f=ft1",
-                    "backing_data_url": "https://live.nowscore.com/data/ft1.js",
-                    "calendar_dates": [
-                      "2026-12-21"
-                    ],
-                    "status": "OK",
-                    "parsed": [
-                      {
-                        "calendar_date": "2026-12-21",
-                        "status": "PASS",
-                        "target_row_count": 0,
-                        "jc_flagged_row_count": 0,
-                        "duplicate_nowscore_id_count": 0,
-                        "ambiguous_nowscore_id_count": 0
-                      }
-                    ],
-                    "contract": {
-                      "surface": "ft1",
-                      "expected_filename": "ft1.js",
-                      "filename2": "ft1.js",
-                      "jc_filter_link_present": true,
-                      "jc_filter_label": "竞足",
-                      "function_present": true,
-                      "row_index": 32,
-                      "filter_function": "SetLevel(3)",
-                      "predicate": "A[j][32] == 1",
-                      "row_index_contract_present": true,
-                      "predicate_contract_present": true,
-                      "valid": true
-                    },
-                    "data_url": "https://live.nowscore.com/data/ft1.js?1797817218000"
-                  }
-                },
-                "skipped": [
-                  {
-                    "nowscore_id": 3041417,
-                    "calendar_date": "2026-12-20",
-                    "offset": -1,
-                    "status": "SKIPPED",
-                    "error": "OPTIONAL_CORROBORATION_OUTSIDE_BOUNDED_SURFACE"
-                  },
-                  {
-                    "nowscore_id": 2996246,
-                    "calendar_date": "2026-12-20",
-                    "offset": -1,
-                    "status": "SKIPPED",
-                    "error": "OPTIONAL_CORROBORATION_OUTSIDE_BOUNDED_SURFACE"
-                  },
-                  {
-                    "nowscore_id": 2993908,
-                    "calendar_date": "2026-12-20",
-                    "offset": -1,
-                    "status": "SKIPPED",
-                    "error": "OPTIONAL_CORROBORATION_OUTSIDE_BOUNDED_SURFACE"
-                  },
-                  {
-                    "nowscore_id": 3013809,
-                    "calendar_date": "2026-12-20",
-                    "offset": -1,
-                    "status": "SKIPPED",
-                    "error": "OPTIONAL_CORROBORATION_OUTSIDE_BOUNDED_SURFACE"
-                  },
-                  {
-                    "nowscore_id": 3119727,
-                    "calendar_date": "2026-12-20",
-                    "offset": -1,
-                    "status": "SKIPPED",
-                    "error": "OPTIONAL_CORROBORATION_OUTSIDE_BOUNDED_SURFACE"
-                  },
-                  {
-                    "nowscore_id": 3004008,
-                    "calendar_date": "2026-12-20",
-                    "offset": -1,
-                    "status": "SKIPPED",
-                    "error": "OPTIONAL_CORROBORATION_OUTSIDE_BOUNDED_SURFACE"
-                  },
-                  {
-                    "nowscore_id": 3004007,
-                    "calendar_date": "2026-12-20",
-                    "offset": -1,
-                    "status": "SKIPPED",
-                    "error": "OPTIONAL_CORROBORATION_OUTSIDE_BOUNDED_SURFACE"
-                  },
-                  {
-                    "nowscore_id": 2993914,
-                    "calendar_date": "2026-12-20",
-                    "offset": -1,
-                    "status": "SKIPPED",
-                    "error": "OPTIONAL_CORROBORATION_OUTSIDE_BOUNDED_SURFACE"
-                  },
-                  {
-                    "nowscore_id": 2993913,
-                    "calendar_date": "2026-12-20",
-                    "offset": -1,
-                    "status": "SKIPPED",
-                    "error": "OPTIONAL_CORROBORATION_OUTSIDE_BOUNDED_SURFACE"
-                  },
-                  {
-                    "nowscore_id": 3018907,
-                    "calendar_date": "2026-12-20",
-                    "offset": -1,
-                    "status": "SKIPPED",
-                    "error": "OPTIONAL_CORROBORATION_OUTSIDE_BOUNDED_SURFACE"
-                  },
-                  {
-                    "nowscore_id": 3013804,
-                    "calendar_date": "2026-12-20",
-                    "offset": -1,
-                    "status": "SKIPPED",
-                    "error": "OPTIONAL_CORROBORATION_OUTSIDE_BOUNDED_SURFACE"
-                  }
-                ],
-                "flagged_row_count": 0,
-                "duplicate_nowscore_id_count": 0,
-                "ambiguous_nowscore_id_count": 0
-              }
-            }
-          },
           {
             "business_date": "2026-12-21",
             "source": "nowscore_public_jc",
             "status": "OK",
             "success": true,
-            "fetched_at": "2026-12-21T09:40:19+08:00",
+            "fetched_at": "2026-12-21T15:56:39+08:00",
             "error": null,
             "business_date_contract": {
               "surface": "nowscore_public_jc_sales",
@@ -277,8 +120,8 @@
                       {
                         "calendar_date": "2026-12-21",
                         "status": "PASS",
-                        "target_row_count": 0,
-                        "jc_flagged_row_count": 0,
+                        "target_row_count": 139,
+                        "jc_flagged_row_count": 4,
                         "duplicate_nowscore_id_count": 0,
                         "ambiguous_nowscore_id_count": 0
                       }
@@ -297,7 +140,7 @@
                       "predicate_contract_present": true,
                       "valid": true
                     },
-                    "data_url": "https://live.nowscore.com/data/ft1.js?1797817221000"
+                    "data_url": "https://live.nowscore.com/data/ft1.js?1797839801000"
                   },
                   "sc1": {
                     "surface": "sc1",
@@ -311,8 +154,8 @@
                       {
                         "calendar_date": "2026-12-22",
                         "status": "PASS",
-                        "target_row_count": 45,
-                        "jc_flagged_row_count": 4,
+                        "target_row_count": 64,
+                        "jc_flagged_row_count": 0,
                         "duplicate_nowscore_id_count": 0,
                         "ambiguous_nowscore_id_count": 0
                       }
@@ -331,7 +174,7 @@
                       "predicate_contract_present": true,
                       "valid": true
                     },
-                    "data_url": "https://live.nowscore.com/data/sc1.js?1797817224000"
+                    "data_url": "https://live.nowscore.com/data/sc1.js?1797839804000"
                   }
                 },
                 "skipped": [],
@@ -340,16 +183,53 @@
                 "ambiguous_nowscore_id_count": 0
               }
             }
+          },
+          {
+            "business_date": "2026-12-22",
+            "source": "nowscore_public_jc",
+            "status": "NOT_YET_PUBLISHED",
+            "success": false,
+            "fetched_at": "2026-12-21T15:56:46+08:00",
+            "error": null,
+            "business_date_contract": {
+              "surface": "nowscore_public_jc_sales",
+              "date_anchor": "SelDate + niDate header date",
+              "sales_window": "11:00--次日11:00",
+              "match_number": "niDate group name + row number cell",
+              "selected_date": "2026-12-22",
+              "requested_date": "2026-12-22",
+              "date_selector_present": true,
+              "headers": [
+                {
+                  "group": "周一",
+                  "date": "2026-12-21",
+                  "sales_window": "11:00--次日11:00"
+                },
+                {
+                  "group": "周日",
+                  "date": "2026-12-20",
+                  "sales_window": "11:00--次日11:00"
+                }
+              ],
+              "requested_header": null,
+              "requested_group": null,
+              "conflicting_groups": {},
+              "valid": false,
+              "publication_status": "NOT_YET_PUBLISHED"
+            },
+            "diagnostics": {
+              "business_date_page_status": "NOT_YET_PUBLISHED"
+            }
           }
         ],
-        "match_count": 20,
-        "refresh_status": "success"
+        "match_count": 5,
+        "refresh_status": "partial_success"
       },
       "command": [
         "/opt/hostedtoolcache/Python/3.12.16/x64/bin/python",
         "scripts/daily_schedule_workspace.py",
         "--date",
-        "2026-12-20",
+        "2026-12-21",
         "--no-cache",
         "--fetch-only"
       ]
@@ -359,38 +239,27 @@
       "returncode": 0,
       "summary": {
         "status": "READY",
-        "fixture_count": 15,
-        "job_count": 15
+        "fixture_count": 5,
+        "job_count": 5
       },
       "command": [
         "/opt/hostedtoolcache/Python/3.12.16/x64/bin/python",
         "scripts/base_prediction_jobs.py",
         "--date",
-        "2026-12-20"
+        "2026-12-21"
       ]
     },
     "base_prediction": {
       "status": "SUCCESS",
       "returncode": 0,
       "summary": {
-        "frozen": 0,
-        "insufficient_data": 0,
-        "prediction_failed": 0,
-        "missed_prematch": 15,
-        "pending": 0,
-        "failure_reasons": {},
-        "input_provenance_failure_stages": {},
-        "shadow_attempted": 0,
-        "shadow_created": 0,
-        "shadow_existing": 0,
-        "shadow_failed": 0,
-        "shadow_failure_reasons": {}
+        "output": ": [Errno 111] Connection refused\n  [FETCH] ouzhi ... FAILED: URL Error: [Errno 111] Connection refused\n  [FETCH] yazhi ... FAILED: URL Error: [Errno 111] Connection refused\n  [FETCH] rangqiu ... FAILED: URL Error: [Errno 111] Connection refused\n  [FETCH] daxiao ... FAILED: URL Error: [Errno 111] Connection refused\n  [FETCH] shuju ... FAILED: URL Error: [Errno 111] Connection refused\n  [FETCH] touzhu ... FAILED: URL Error: [Errno 111] Connection refused\n  [FETCH] ouzhi ... FAILED: URL Error: [Errno 111] Connection refused\n  [FETCH] yazhi ... FAILED: URL Error: [Errno 111] Connection refused\n  [FETCH] rangqiu ... FAILED: URL Error: [Errno 111] Connection refused\n  [FETCH] daxiao ... FAILED: URL Error: [Errno 111] Connection refused\n  [FETCH] shuju ... FAILED: URL Error: [Errno 111] Connection refused\n  [FETCH] touzhu ... FAILED: URL Error: [Errno 111] Connection refused\n  [FETCH] ouzhi ... FAILED: URL Error: [Errno 111] Connection refused\n  [FETCH] yazhi ... FAILED: URL Error: [Errno 111] Connection refused\n  [FETCH] rangqiu ... FAILED: URL Error: [Errno 111] Connection refused\n  [FETCH] daxiao ... FAILED: URL Error: [Errno 111] Connection refused\n  [FETCH] shuju ... FAILED: URL Error: [Errno 111] Connection refused\n  [FETCH] touzhu ... FAILED: URL Error: [Errno 111] Connection refused\n{\n  \"business_date\": \"2026-12-21\",\n  \"universe\": 5,\n  \"jobs\": 5,\n  \"attempted\": 5,\n  \"frozen\": 0,\n  \"predicted\": 0,\n  \"insufficient_data\": 5,\n  \"prediction_failed\": 0,\n  \"missed_prematch\": 0,\n  \"pending\": 0,\n  \"failure_reasons\": {\n    \"MISSING_MARKET_INTELLIGENCE\": 5\n  },\n  \"input_provenance_failure_stages\": {},\n  \"shadow_attempted\": 0,\n  \"shadow_created\": 0,\n  \"shadow_existing\": 0,\n  \"shadow_failed\": 0,\n  \"shadow_failure_reasons\": {},\n  \"market_side_shadow_attempted\": 0,\n  \"market_side_shadow_created\": 0,\n  \"market_side_shadow_existing\": 0,\n  \"market_side_shadow_paired\": 0,\n  \"market_side_shadow_abstain\": 0,\n  \"market_side_shadow_failed\": 0,\n  \"market_side_shadow_failure_reasons\": {}\n}"
       },
       "command": [
         "/opt/hostedtoolcache/Python/3.12.16/x64/bin/python",
         "scripts/base_prediction_runner.py",
         "--date",
-        "2026-12-20"
+        "2026-12-21"
       ]
     },
     "postmatch": {
@@ -422,7 +291,7 @@
         "/opt/hostedtoolcache/Python/3.12.16/x64/bin/python",
         "scripts/sync_result_schedules.py",
         "--date",
-        "2026-12-20",
+        "2026-12-21",
         "/opt/hostedtoolcache/Python/3.12.16/x64/bin/python",
         "scripts/sync_result_schedules.py",
         "--recover-overdue",
@@ -453,7 +322,7 @@
         "/opt/hostedtoolcache/Python/3.12.16/x64/bin/python",
         "scripts/prospective_settlement.py",
         "--date",
-        "2026-12-20"
+        "2026-12-21"
       ]
     },
     "market_side_shadow_evaluation": {
@@ -504,142 +373,25 @@
         "/opt/hostedtoolcache/Python/3.12.16/x64/bin/python",
         "scripts/prediction_trust_projection.py",
         "--business-date",
-        "2026-12-20"
+        "2026-12-21"
       ]
     },
     "next_universe": {
-      "status": "SUCCESS",
+      "status": "SKIPPED",
       "returncode": 0,
       "summary": {
+        "status": "NOT_YET_PUBLISHED",
         "business_dates": [
-          "2026-12-21",
-          "2026-12-22"
+          "2026-12-22",
+          "2026-12-23"
         ],
         "source_states": [
-          {
-            "business_date": "2026-12-21",
-            "source": "nowscore_public_jc",
-            "status": "OK",
-            "success": true,
-            "fetched_at": "2026-12-21T09:41:41+08:00",
-            "error": null,
-            "business_date_contract": {
-              "surface": "nowscore_public_jc_sales",
-              "date_anchor": "SelDate + niDate header date",
-              "sales_window": "11:00--次日11:00",
-              "match_number": "niDate group name + row number cell",
-              "selected_date": "2026-12-21",
-              "requested_date": "2026-12-21",
-              "date_selector_present": true,
-              "headers": [
-                {
-                  "group": "周一",
-                  "date": "2026-12-21",
-                  "sales_window": "11:00--次日11:00"
-                },
-                {
-                  "group": "周日",
-                  "date": "2026-12-20",
-                  "sales_window": "11:00--次日11:00"
-                }
-              ],
-              "requested_header": {
-                "group": "周一",
-                "date": "2026-12-21",
-                "sales_window": "11:00--次日11:00"
-              },
-              "requested_group": "周一",
-              "conflicting_groups": {},
-              "valid": true
-            },
-            "diagnostics": {
-              "business_date_page_status": "PASS",
-              "optional_a32_corroboration": {
-                "filter_function": "SetLevel(3)",
-                "predicate": "A[j][32] == 1",
-                "surfaces": {
-                  "ft1": {
-                    "surface": "ft1",
-                    "source_url": "https://live.nowscore.com/schedule.aspx?f=ft1",
-                    "backing_data_url": "https://live.nowscore.com/data/ft1.js",
-                    "calendar_dates": [
-                      "2026-12-21"
-                    ],
-                    "status": "OK",
-                    "parsed": [
-                      {
-                        "calendar_date": "2026-12-21",
-                        "status": "PASS",
-                        "target_row_count": 0,
-                        "jc_flagged_row_count": 0,
-                        "duplicate_nowscore_id_count": 0,
-                        "ambiguous_nowscore_id_count": 0
-                      }
-                    ],
-                    "contract": {
-                      "surface": "ft1",
-                      "expected_filename": "ft1.js",
-                      "filename2": "ft1.js",
-                      "jc_filter_link_present": true,
-                      "jc_filter_label": "竞足",
-                      "function_present": true,
-                      "row_index": 32,
-                      "filter_function": "SetLevel(3)",
-                      "predicate": "A[j][32] == 1",
-                      "row_index_contract_present": true,
-                      "predicate_contract_present": true,
-                      "valid": true
-                    },
-                    "data_url": "https://live.nowscore.com/data/ft1.js?1797817303000"
-                  },
-                  "sc1": {
-                    "surface": "sc1",
-                    "source_url": "https://live.nowscore.com/schedule.aspx?f=sc1",
-                    "backing_data_url": "https://live.nowscore.com/data/sc1.js",
-                    "calendar_dates": [
-                      "2026-12-22"
-                    ],
-                    "status": "OK",
-                    "parsed": [
-                      {
-                        "calendar_date": "2026-12-22",
-                        "status": "PASS",
-                        "target_row_count": 45,
-                        "jc_flagged_row_count": 4,
-                        "duplicate_nowscore_id_count": 0,
-                        "ambiguous_nowscore_id_count": 0
-                      }
-                    ],
-                    "contract": {
-                      "surface": "sc1",
-                      "expected_filename": "sc1.js",
-                      "filename2": "sc1.js",
-                      "jc_filter_link_present": true,
-                      "jc_filter_label": "竞足",
-                      "function_present": true,
-                      "row_index": 32,
-                      "filter_function": "SetLevel(3)",
-                      "predicate": "A[j][32] == 1",
-                      "row_index_contract_present": true,
-                      "predicate_contract_present": true,
-                      "valid": true
-                    },
-                    "data_url": "https://live.nowscore.com/data/sc1.js?1797817305000"
-                  }
-                },
-                "skipped": [],
-                "flagged_row_count": 4,
-                "duplicate_nowscore_id_count": 0,
-                "ambiguous_nowscore_id_count": 0
-              }
-            }
-          },
           {
             "business_date": "2026-12-22",
             "source": "nowscore_public_jc",
             "status": "NOT_YET_PUBLISHED",
             "success": false,
-            "fetched_at": "2026-12-21T09:41:46+08:00",
+            "fetched_at": "2026-12-21T16:00:00+08:00",
             "error": null,
             "business_date_contract": {
               "surface": "nowscore_public_jc_sales",
@@ -670,47 +422,71 @@
             "diagnostics": {
               "business_date_page_status": "NOT_YET_PUBLISHED"
             }
+          },
+          {
+            "business_date": "2026-12-23",
+            "source": "nowscore_public_jc",
+            "status": "NOT_YET_PUBLISHED",
+            "success": false,
+            "fetched_at": "2026-12-21T16:00:10+08:00",
+            "error": null,
+            "business_date_contract": {
+              "surface": "nowscore_public_jc_sales",
+              "date_anchor": "SelDate + niDate header date",
+              "sales_window": "11:00--次日11:00",
+              "match_number": "niDate group name + row number cell",
+              "selected_date": "2026-12-23",
+              "requested_date": "2026-12-23",
+              "date_selector_present": true,
+              "headers": [
+                {
+                  "group": "周一",
+                  "date": "2026-12-21",
+                  "sales_window": "11:00--次日11:00"
+                },
+                {
+                  "group": "周日",
+                  "date": "2026-12-20",
+                  "sales_window": "11:00--次日11:00"
+                }
+              ],
+              "requested_header": null,
+              "requested_group": null,
+              "conflicting_groups": {},
+              "valid": false,
+              "publication_status": "NOT_YET_PUBLISHED"
+            },
+            "diagnostics": {
+              "business_date_page_status": "NOT_YET_PUBLISHED"
+            }
           }
         ],
-        "match_count": 5,
-        "refresh_status": "partial_success"
+        "match_count": 0,
+        "refresh_status": "not_yet_published",
+        "reason": "NOT_YET_PUBLISHED"
       },
       "command": [
         "/opt/hostedtoolcache/Python/3.12.16/x64/bin/python",
         "scripts/daily_schedule_workspace.py",
         "--date",
-        "2026-12-21",
+        "2026-12-22",
         "--no-cache",
         "--fetch-only"
       ]
     },
     "next_base_jobs": {
-      "status": "SUCCESS",
+      "status": "SKIPPED",
       "returncode": 0,
       "summary": {
-        "status": "READY",
-        "fixture_count": 5,
-        "job_count": 5
-      },
-      "command": [
-        "/opt/hostedtoolcache/Python/3.12.16/x64/bin/python",
-        "scripts/base_prediction_jobs.py",
-        "--date",
-        "2026-12-21"
-      ]
+        "reason": "NEXT_UNIVERSE_NOT_YET_PUBLISHED"
+      }
     },
     "next_base_prediction": {
-      "status": "SUCCESS",
+      "status": "SKIPPED",
       "returncode": 0,
       "summary": {
-        "output": ": [Errno 111] Connection refused\n  [FETCH] ouzhi ... FAILED: URL Error: [Errno 111] Connection refused\n  [FETCH] yazhi ... FAILED: URL Error: [Errno 111] Connection refused\n  [FETCH] rangqiu ... FAILED: URL Error: [Errno 111] Connection refused\n  [FETCH] daxiao ... FAILED: URL Error: [Errno 111] Connection refused\n  [FETCH] shuju ... FAILED: URL Error: [Errno 111] Connection refused\n  [FETCH] touzhu ... FAILED: URL Error: [Errno 111] Connection refused\n  [FETCH] ouzhi ... FAILED: URL Error: [Errno 111] Connection refused\n  [FETCH] yazhi ... FAILED: URL Error: [Errno 111] Connection refused\n  [FETCH] rangqiu ... FAILED: URL Error: [Errno 111] Connection refused\n  [FETCH] daxiao ... FAILED: URL Error: [Errno 111] Connection refused\n  [FETCH] shuju ... FAILED: URL Error: [Errno 111] Connection refused\n  [FETCH] touzhu ... FAILED: URL Error: [Errno 111] Connection refused\n  [FETCH] ouzhi ... FAILED: URL Error: [Errno 111] Connection refused\n  [FETCH] yazhi ... FAILED: URL Error: [Errno 111] Connection refused\n  [FETCH] rangqiu ... FAILED: URL Error: [Errno 111] Connection refused\n  [FETCH] daxiao ... FAILED: URL Error: [Errno 111] Connection refused\n  [FETCH] shuju ... FAILED: URL Error: [Errno 111] Connection refused\n  [FETCH] touzhu ... FAILED: URL Error: [Errno 111] Connection refused\n{\n  \"business_date\": \"2026-12-21\",\n  \"universe\": 5,\n  \"jobs\": 5,\n  \"attempted\": 5,\n  \"frozen\": 0,\n  \"predicted\": 0,\n  \"insufficient_data\": 5,\n  \"prediction_failed\": 0,\n  \"missed_prematch\": 0,\n  \"pending\": 0,\n  \"failure_reasons\": {\n    \"MISSING_MARKET_INTELLIGENCE\": 5\n  },\n  \"input_provenance_failure_stages\": {},\n  \"shadow_attempted\": 0,\n  \"shadow_created\": 0,\n  \"shadow_existing\": 0,\n  \"shadow_failed\": 0,\n  \"shadow_failure_reasons\": {},\n  \"market_side_shadow_attempted\": 0,\n  \"market_side_shadow_created\": 0,\n  \"market_side_shadow_existing\": 0,\n  \"market_side_shadow_paired\": 0,\n  \"market_side_shadow_abstain\": 0,\n  \"market_side_shadow_failed\": 0,\n  \"market_side_shadow_failure_reasons\": {}\n}"
-      },
-      "command": [
-        "/opt/hostedtoolcache/Python/3.12.16/x64/bin/python",
-        "scripts/base_prediction_runner.py",
-        "--date",
-        "2026-12-21"
-      ]
+        "reason": "NEXT_UNIVERSE_NOT_YET_PUBLISHED"
+      }
     },
     "carryover_prospective": {
       "status": "SUCCESS",
@@ -731,14 +507,14 @@
         "/opt/hostedtoolcache/Python/3.12.16/x64/bin/python",
         "scripts/prospective_settlement.py",
         "--date",
-        "2026-12-19"
+        "2026-12-20"
       ]
     },
     "workspace": {
       "status": "SUCCESS",
       "returncode": 0,
       "summary": {
-        "target_date": "2026-12-20",
+        "target_date": "2026-12-21",
         "match_count": 25,
         "completed_count": 20,
         "published_as_latest": true,
@@ -748,7 +524,7 @@
         "/opt/hostedtoolcache/Python/3.12.16/x64/bin/python",
         "scripts/match_workspace.py",
         "--date",
-        "2026-12-20",
+        "2026-12-21",
         "--latest-only"
       ]
     },
@@ -756,7 +532,7 @@
       "status": "SUCCESS",
       "returncode": 0,
       "summary": {
-        "fixture_count": 20,
+        "fixture_count": 5,
         "frozen": 0,
         "pending": 0,
         "insufficient_data": 5,
@@ -766,7 +542,7 @@
         "/opt/hostedtoolcache/Python/3.12.16/x64/bin/python",
         "scripts/prediction_dashboard.py",
         "--date",
-        "2026-12-20"
+        "2026-12-21"
       ]
     },
     "site": {
