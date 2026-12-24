@@ -1,0 +1,60 @@
+name: JC calendar shadow transfer
+
+on:
+  pull_request:
+    paths:
+      - ".github/workflows/jc-calendar-transfer-check.yml"
+      - "scripts/jc_calendar_shadow.py"
+      - "scripts/jc_calendar_transfer.py"
+      - "tests/jc_calendar_transfer_smoke.py"
+      - "tests/test_jc_calendar_transfer.py"
+
+permissions:
+  contents: read
+
+jobs:
+  sender:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      digest: ${{ steps.fixture.outputs.digest }}
+      sample: ${{ steps.fixture.outputs.sample }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            scripts
+            tests
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: python -m pip install -r requirements.txt
+      - name: Send synthetic calendar only
+        id: fixture
+        run: python tests/jc_calendar_transfer_smoke.py send
+
+  receiver:
+    needs: sender
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            scripts
+            tests
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: python -m pip install -r requirements.txt
+      - name: Verify the pinned synthetic summary
+        env:
+          EXPECTED_DIGEST: ${{ needs.sender.outputs.digest }}
+          SYNTHETIC_SAMPLE: ${{ needs.sender.outputs.sample }}
+        run: python tests/jc_calendar_transfer_smoke.py receive
+      - name: Check fail-closed behavior
+        run: python -m pytest -q tests/test_jc_calendar_transfer.py tests/test_jc_calendar_shadow.py
