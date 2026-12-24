@@ -203,22 +203,24 @@ def sync_base_prediction_jobs(
     source_universe = (Path("data") / "prediction_universe" / f"{business_date}.json").as_posix()
     universe = load_prediction_universe(business_date, Path(universe_root))
     universe_status = universe.get("status") if universe else None
+    ledger_path = _ledger_path(business_date, Path(jobs_root))
     if (
         not universe
         or universe.get("business_date") != business_date
         or universe_status not in VALID_UNIVERSE_STATUSES
+        or (universe_status == "READY" and not isinstance(universe.get("fixtures"), list))
     ):
         ledger = _blocked_ledger(business_date, generated_at, source_universe)
-        _write_json(_ledger_path(business_date, Path(jobs_root)), ledger)
+        # Block execution without losing frozen references or removed-job history.
+        if ledger_path.exists():
+            saved = _load_json(ledger_path)
+            if not saved or saved.get("business_date") != business_date:
+                return ledger
+            ledger = {**saved, "status": "BLOCKED_UNIVERSE", "generated_at": generated_at}
+        _write_json(ledger_path, ledger)
         return ledger
 
-    fixtures = universe.get("fixtures")
-    if universe_status == "EMPTY_CONFIRMED":
-        fixtures = []
-    elif not isinstance(fixtures, list):
-        ledger = _blocked_ledger(business_date, generated_at, source_universe)
-        _write_json(_ledger_path(business_date, Path(jobs_root)), ledger)
-        return ledger
+    fixtures = [] if universe_status == "EMPTY_CONFIRMED" else universe["fixtures"]
 
     if coverage_registry is None:
         coverage_registry, default_records = load_default_coverage_context()
@@ -235,7 +237,6 @@ def sync_base_prediction_jobs(
     )
     coverage_rows = iter(coverage_audit.get("fixtures", []))
 
-    ledger_path = _ledger_path(business_date, Path(jobs_root))
     existing = _load_json(ledger_path) or {}
     old_jobs = [job for job in existing.get("jobs", []) if isinstance(job, dict)]
     old_by_id = {str(job.get("job_id")): job for job in old_jobs if _present(job.get("job_id"))}
