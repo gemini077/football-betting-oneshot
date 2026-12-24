@@ -148,6 +148,66 @@ class BasePredictionJobsTests(unittest.TestCase):
         self.assertEqual(0, ledger["job_count"])
         self.assertEqual([], ledger["jobs"])
 
+    def test_blocked_refresh_preserves_job_history_until_schedule_recovers(self):
+        from scripts.base_prediction_runner import run_base_prediction_jobs
+
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            schedule = root / "prediction_universe"
+            path = root / "base_prediction_jobs" / "2026-08-12.json"
+            rows = [fixture("frozen", 1), fixture("pending", 2)]
+            write_universe(schedule, universe_payload(fixtures=rows + [fixture("removed", 3)]))
+            self.sync(root)
+            valid = universe_payload(fixtures=rows)
+            write_universe(schedule, valid)
+            saved = self.sync(root)
+            saved["jobs"][0].update(status="FROZEN", prediction_id="prediction-1")
+            saved.update(frozen_count=1, pending_count=1)
+            path.write_text(json.dumps(saved), encoding="utf-8")
+
+            (schedule / path.name).unlink()
+            for attempt in (None, universe_payload(status="FETCH_FAILED"), {**valid, "fixtures": None}):
+                if attempt is not None:
+                    write_universe(schedule, attempt)
+                blocked = self.sync(root, now=NOW + timedelta(minutes=1))
+                self.assertEqual("BLOCKED_UNIVERSE", blocked["status"])
+                self.assertEqual(blocked, json.loads(path.read_text(encoding="utf-8")))
+                for key in ("jobs", "removed_jobs", "job_count", "frozen_count", "pending_count"):
+                    self.assertEqual(saved[key], blocked[key])
+
+            write_universe(schedule, valid)
+            # A new schedule alone cannot authorize the retained jobs before a successful sync.
+            result = run_base_prediction_jobs(
+                "2026-08-12", universe_root=schedule, jobs_root=path.parent, now=NOW,
+            )
+            self.assertEqual(0, result["attempted"])
+            self.assertEqual({"BLOCKED_UNIVERSE": 1}, result["failure_reasons"])
+            recovered = self.sync(root, now=NOW + timedelta(minutes=2))
+            self.assertEqual("READY", recovered["status"])
+            self.assertEqual("FROZEN", recovered["jobs"][0]["status"])
+            self.assertEqual("prediction-1", recovered["jobs"][0]["prediction_id"])
+            self.assertEqual(saved["jobs"][1]["created_at"], recovered["jobs"][1]["created_at"])
+
+    def test_blocked_refresh_never_relabels_or_replaces_an_unverifiable_ledger(self):
+        from scripts.base_prediction_runner import run_base_prediction_jobs
+
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            path = root / "base_prediction_jobs" / "2026-08-12.json"
+            path.parent.mkdir()
+            schedule = root / "prediction_universe"
+            write_universe(schedule, {**universe_payload(), "fixtures": None})
+            for raw in (b'{"jobs":', b'{"business_date":"2026-08-11","status":"READY"}'):
+                path.write_bytes(raw)
+                blocked = self.sync(root)
+                self.assertEqual("BLOCKED_UNIVERSE", blocked["status"])
+                self.assertEqual([], blocked["jobs"])
+                result = run_base_prediction_jobs(
+                    "2026-08-12", universe_root=schedule, jobs_root=path.parent, now=NOW,
+                )
+                self.assertEqual({"BLOCKED_UNIVERSE": 1}, result["failure_reasons"])
+                self.assertEqual(raw, path.read_bytes())
+
     def test_new_job_after_kickoff_is_marked_missed(self):
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp)

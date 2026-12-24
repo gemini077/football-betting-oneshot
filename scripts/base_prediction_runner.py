@@ -1825,7 +1825,7 @@ def run_base_prediction_jobs(
     universe = load_prediction_universe(business_date, Path(universe_root))
     if not universe or universe.get("business_date") != business_date or universe.get("status") not in UNIVERSE_STATUSES:
         return _blocked_summary(business_date, ledger)
-    if not ledger or ledger.get("status") not in UNIVERSE_STATUSES:
+    if not ledger or ledger.get("business_date") != business_date or ledger.get("status") not in UNIVERSE_STATUSES:
         return _blocked_summary(business_date, ledger)
 
     jobs = [job for job in ledger.get("jobs", []) if isinstance(job, dict)]
