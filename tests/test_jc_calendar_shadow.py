@@ -8,6 +8,7 @@ import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 import jc_calendar_shadow as shadow
+import nowscore_markets as nowscore
 
 NOW = datetime.fromisoformat("2026-12-24T20:00:00+08:00")
 
@@ -111,6 +112,56 @@ def test_newly_listed_dates_and_source_failure_cannot_confirm_gap(source, monkey
     assert shadow.compare(source, wrong_day)["status"] == "FIRST_DATE_MISMATCH"
     monkeypatch.setattr(shadow.daily, "fetch_nowscore_jc_schedule",
                         Mock(return_value={"status": "FETCH_ERROR", "success": False, "matches": []}))
+    assert shadow.compare(source, digest)["status"] == "SALES_PAGE_UNAVAILABLE"
+
+
+NOTICE = '<tr class="ni"><td colspan="20">竞彩暂没有开出当期赛事</td></tr>'
+EMPTY_PAGE = f"""<html><script>var SelDate='2026-12-24';</script>
+<select onchange="location='?date='+this.options[this.selectedIndex].value"></select>
+<table id="MatchTable">
+<tr class="ttis">{'<td>标题</td>' * 12}</tr>
+<tr class="ttis">{'<td>选项</td>' * 4}</tr>
+{NOTICE}</table></html>"""
+
+
+def use_sales_page(monkeypatch, html):
+    monkeypatch.setattr(shadow.daily, "fetch_nowscore_jc_schedule", nowscore.fetch_nowscore_jc_schedule)
+    monkeypatch.setattr(nowscore, "_fetch_bytes", Mock(return_value=html.encode()))
+
+
+def test_notice_is_shadow_only_and_never_implies_a_first_date(source, monkeypatch):
+    digest = shadow.capture(source)["digest"]
+    use_sales_page(monkeypatch, EMPTY_PAGE)
+    result = shadow.compare(source, digest)
+    assert result["source_status"] == "BUSINESS_DATE_CONTRACT_REJECTED"
+    assert result["status"] == "SHADOW_NO_CURRENT_EVENTS"
+    assert "first_date" not in result and result["calendar_first_date"] == "2026-12-26"
+    assert shadow.compare(source, digest, tomorrow=True)["status"] == "NO_LEADING_GAP_EVIDENCE"
+    same, _ = source.put({**source.get(digest), "first_date": "2026-12-24"})
+    assert shadow.compare(source, same)["status"] == "CALENDAR_NOT_LATER"
+    path = shadow.daily.ROOT / "data/base_prediction_jobs/2026-12-24.json"
+    saved = b'{"business_date":"2026-12-24","status":"READY","jobs":[{"status":"FROZEN"}]}'
+    path.write_bytes(saved)
+    assert shadow.compare(source, digest)["status"] == "SAVED_SCHEDULE_PRESENT"
+    assert path.read_bytes() == saved
+
+
+@pytest.mark.parametrize("html", [
+    EMPTY_PAGE.replace(NOTICE, ""),
+    EMPTY_PAGE.replace(NOTICE, NOTICE * 2),
+    EMPTY_PAGE.replace("暂没有", "暂未"),
+    EMPTY_PAGE.replace("MatchTable", "OtherTable"),
+    EMPTY_PAGE.replace("</html>", ""),
+    EMPTY_PAGE.replace("</table>", ""),
+    EMPTY_PAGE.replace("onchange", "disabled"),
+    EMPTY_PAGE.replace("</script>", "var SelDate='2026-12-25';</script>"),
+    EMPTY_PAGE.replace(NOTICE, NOTICE + "<tr><td>001</td></tr>"),
+    EMPTY_PAGE.replace("</html>", "<tr id='row_1'></tr></html>"),
+    EMPTY_PAGE.replace("</html>", "<tr class='niDate'></tr></html>"),
+])
+def test_no_notice_from_ambiguous_or_incomplete_page(source, monkeypatch, html):
+    digest = shadow.capture(source)["digest"]
+    use_sales_page(monkeypatch, html)
     assert shadow.compare(source, digest)["status"] == "NO_LEADING_GAP_EVIDENCE"
 
 
