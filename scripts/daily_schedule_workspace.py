@@ -8,7 +8,7 @@ import json
 from datetime import date, datetime, timedelta
 from pathlib import Path
 
-from automation_cycle import SHANGHAI, active_business_dates, next_business_date
+from automation_cycle import active_business_dates, next_business_date
 from fetch_sporttery import SPORTTERY_SCHEDULE_API, fetch_sales_calendar
 from match_workspace import ROOT, build
 from nowscore_markets import (
@@ -281,19 +281,22 @@ def _confirm_sales_gaps(payloads: list[dict], now: datetime) -> None:
                   if p["business_date"] in eligible]
     if not any(first for _, first in candidates):
         return
-    calendar = fetch_sales_calendar()
-    if not calendar:
-        return
-    try:
-        updated = datetime.strptime(calendar["updated_at"], "%Y-%m-%d %H:%M:%S").replace(tzinfo=SHANGHAI)
-    except (TypeError, ValueError):
-        return
-    if updated > now or active_business_dates(updated)[0] != active:
-        return
+    diagnostics = {}
+    calendar = fetch_sales_calendar(now, diagnostics)
     for index, first in candidates:
+        if not first:
+            continue
         original = payloads[index]
         day = original["business_date"]
-        if first != calendar["dates"][0] or _has_saved_schedule(day):
+        evidence = dict(diagnostics)
+        original["diagnostics"] = {**(original.get("diagnostics") or {}), "official_sales_calendar": evidence}
+        if not calendar:
+            continue
+        if first != calendar["dates"][0]:
+            evidence["status"] = "FIRST_DATE_MISMATCH"
+            continue
+        if _has_saved_schedule(day):
+            evidence["status"] = "SAVED_SCHEDULE_PRESENT"
             continue
         payloads[index] = {
             "date": day, "business_date": day, "source": "sporttery.cn",
@@ -301,6 +304,7 @@ def _confirm_sales_gaps(payloads: list[dict], now: datetime) -> None:
             "fetch_time": now.isoformat(), "fetched_at": now.isoformat(),
             "success": True, "status": "EMPTY_CONFIRMED",
             "matches": [], "unfiltered_match_count": 0,
+            "diagnostics": {"official_sales_calendar": evidence},
             "fallback_provenance": {"rejected_nowscore": _source_state(original),
                                     "official_sales_calendar": calendar},
         }

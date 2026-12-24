@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Run one bounded current-business-date source probe.
 
-The probe is intentionally independent of the production refresh path.  It
-records the response contract and date evidence for the two official Sporttery
+The uniform match list uses the same reader as the daily refresh. Other probes
+record the response contract and date evidence for the two official Sporttery
 route families plus the current 500.com trade page, without writing production
 state or retrying requests.
 """
@@ -25,8 +25,10 @@ from pathlib import Path
 from typing import Any
 
 try:
+    from fetch_sporttery import SPORTTERY_SCHEDULE_API, read_sales_calendar
     from fetch_trade_matches import parse_trade_matches
 except ImportError:  # package imports used by tests
+    from scripts.fetch_sporttery import SPORTTERY_SCHEDULE_API, read_sales_calendar
     from scripts.fetch_trade_matches import parse_trade_matches
 
 
@@ -42,10 +44,6 @@ REPO_CALCULATOR_URL = (
 )
 JC_MATCH_LIST_URL = (
     "https://webapi.sporttery.cn/gateway/jc/football/"
-    "getMatchListV1.qry?clientCode=3001"
-)
-UNIFORM_MATCH_LIST_URL = (
-    "https://webapi.sporttery.cn/gateway/uniform/football/"
     "getMatchListV1.qry?clientCode=3001"
 )
 JC_CALCULATOR_URL = (
@@ -117,8 +115,8 @@ PROBES = (
     {
         "id": "B_uniform_match_list",
         "family": "official_match_list",
-        "url": UNIFORM_MATCH_LIST_URL,
-        "headers": OFFICIAL_PAGE_HEADERS,
+        "url": SPORTTERY_SCHEDULE_API,
+        "headers": {},
     },
     {
         "id": "C_jc_calculator",
@@ -403,6 +401,21 @@ def _base_record(spec: dict[str, Any]) -> dict[str, Any]:
 def _fetch_probe(spec: dict[str, Any], target_date: str) -> dict[str, Any]:
     result = _base_record(spec)
     started = time.monotonic()
+    if spec["id"] == "B_uniform_match_list":
+        # Reuse the one production request. A usable calendar may legitimately
+        # have no rows for the probe's historical target date.
+        calendar, payload = read_sales_calendar(datetime.now(timezone.utc), result)
+        result["calendar_status"] = result.pop("status")
+        result["duration_ms"] = round((time.monotonic() - started) * 1000, 1)
+        result["http_success"] = result["http_status"] == 200
+        result["waf_block_evidence"] = _waf_evidence(result["http_status"], "")
+        result["waf_blocked"] = bool(result["waf_block_evidence"])
+        if calendar:
+            result.update(extract_official_summary(payload, target_date))
+            result["calendar_updated_at"] = calendar["updated_at"]
+            result["payload_success"] = True
+            result["success"] = bool(result["target_business_date_row_count"])
+        return result
     raw = b""
     content_type = ""
     body_text = ""
@@ -588,6 +601,10 @@ def main() -> int:
     payload = run_probe(args.date)
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    calendar = payload["probes"]["B_uniform_match_list"]
+    if calendar["calendar_status"] != "READY":
+        print(f"::warning::JC sales calendar unavailable ({calendar['calendar_status']}, HTTP {calendar['http_status']})",
+              file=sys.stderr)
     print(json.dumps(payload, ensure_ascii=False, indent=2))
     return 0
 
