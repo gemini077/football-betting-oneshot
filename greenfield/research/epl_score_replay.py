@@ -27,7 +27,7 @@ def load_season(directory, season):
     return rows
 
 
-def validate_season(rows, year):
+def validate_season(rows, year, *, allow_unscored=False):
     pairs = set()
     teams = set()
     for row in rows:
@@ -38,7 +38,11 @@ def validate_season(rows, year):
         teams.update((home, away))
         if not date(year, 8, 1) <= date.fromisoformat(row["date"]) <= date(year + 1, 6, 30):
             raise ValueError("out of season")
-        goals = row.get("score", {}).get("ft")
+        score_data = row.get("score")
+        if allow_unscored and score_data == [0, 0]:
+            # The partial snapshot uses a list instead of an explicit FT field.
+            continue
+        goals = score_data.get("ft") if isinstance(score_data, dict) else None
         if not isinstance(goals, list) or len(goals) != 2 or any(type(g) is not int or g < 0 for g in goals):
             raise ValueError("invalid regulation score")
     if len(pairs) != 380 or len(teams) != 20:
@@ -71,11 +75,15 @@ def rates(fitted, home, away):
 def score(lambdas, actual):
     # Use the existing grid only for ranking. Evaluate untruncated exact cells.
     ranking = top_scores(score_grid(*lambdas), 5)
-    observed = f"{actual[0]}-{actual[1]}"
 
     def probability(h, a):
         return poisson_pmf(lambdas[0], h) * poisson_pmf(lambdas[1], a)
 
+    return score_ranked(ranking, probability, actual)
+
+
+def score_ranked(ranking, probability, actual):
+    observed = f"{actual[0]}-{actual[1]}"
     return {
         "hits": {k: observed in ranking[:k] for k in TOP},
         "nll": -math.log(probability(*actual)),
@@ -83,9 +91,10 @@ def score(lambdas, actual):
     }
 
 
-def summarize(pairs):
+def summarize(pairs, models=MODELS):
+    reference, candidate = models
     result = {"matches": len(pairs)}
-    for model in MODELS:
+    for model in models:
         rows = [p[model] for p in pairs]
         result[model] = {
             "hits": {k: sum(r["hits"][k] for r in rows) for k in TOP},
@@ -93,8 +102,8 @@ def summarize(pairs):
             "mean_top3_mass": math.fsum(r["top3_mass"] for r in rows) / len(rows),
         }
     for k in TOP:
-        base = [p["pooled_league"]["hits"][k] for p in pairs]
-        team = [p["team_shrunk"]["hits"][k] for p in pairs]
+        base = [p[reference]["hits"][k] for p in pairs]
+        team = [p[candidate]["hits"][k] for p in pairs]
         result[f"top{k}_paired"] = {
             "gained": sum(b and not a for a, b in zip(base, team)),
             "lost": sum(a and not b for a, b in zip(base, team)),
