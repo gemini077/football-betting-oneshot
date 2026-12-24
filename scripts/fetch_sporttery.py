@@ -20,6 +20,7 @@
 """
 
 import argparse
+import hashlib
 import json
 import sys
 import time
@@ -28,9 +29,15 @@ import urllib.error
 from datetime import datetime, timedelta
 from pathlib import Path
 
+try:
+    from automation_cycle import SHANGHAI, active_business_dates
+except ImportError:
+    from scripts.automation_cycle import SHANGHAI, active_business_dates
+
 # ── 配置 ──────────────────────────────────────────
 SPORTTERY_API = "https://webapi.sporttery.cn/gateway/uniform/football/getMatchCalculatorV1.qry?channel=tycp"
 SPORTTERY_SCHEDULE_API = "https://webapi.sporttery.cn/gateway/uniform/football/getMatchListV1.qry?clientCode=3001"
+MAX_CALENDAR_BYTES = 10 * 1024 * 1024
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_CACHE_DIR = PROJECT_ROOT / "data" / "source_cache" / "sporttery"
 CACHE_TTL_HOURS = 1
@@ -46,8 +53,10 @@ def log(msg: str, level: str = "INFO"):
     print(f"[{ts}][{level}] {msg}", file=sys.stderr)
 
 
-def fetch_json(url: str, retries: int = 3) -> dict | None:
+def fetch_json(url: str, retries: int = 3, *, diagnostics: dict | None = None) -> dict | None:
     """抓取 JSON API，带重试"""
+    if diagnostics is None:
+        diagnostics = {}
     for attempt in range(retries):
         try:
             req = urllib.request.Request(
@@ -59,25 +68,38 @@ def fetch_json(url: str, retries: int = 3) -> dict | None:
                     "Referer": "https://m.sporttery.cn/",
                 }
             )
+            diagnostics["request_headers"] = sorted(req.headers)
             with urllib.request.urlopen(req, timeout=15) as resp:
-                raw = resp.read().decode("utf-8")
-                return json.loads(raw)
+                if url != SPORTTERY_SCHEDULE_API:
+                    return json.loads(resp.read().decode("utf-8"))
+                diagnostics["http_status"] = resp.getcode()
+                if diagnostics["http_status"] != 200:
+                    diagnostics["status"] = "HTTP_ERROR"
+                    return None
+                raw = resp.read(MAX_CALENDAR_BYTES + 1)
+                if len(raw) > MAX_CALENDAR_BYTES:
+                    diagnostics["status"] = "RESPONSE_TOO_LARGE"
+                    return None
+                diagnostics.update(response_bytes=len(raw), response_sha256=hashlib.sha256(raw).hexdigest())
+                parsed = json.loads(raw.decode("utf-8"))
+                diagnostics["response_type"] = "JSON"
+                return parsed
         except urllib.error.HTTPError as e:
+            diagnostics.update(http_status=e.code, status="HTTP_ERROR")
             log(f"HTTP {e.code} attempt {attempt+1}/{retries}", "WARN")
             # GitHub runners currently receive a stable gateway 567 here.
             # Retrying only delays the deterministic 500.com fallback.
             if e.code == 567:
                 return None
         except Exception as e:
+            diagnostics["status"] = "INVALID_RESPONSE" if isinstance(e, ValueError) else "FETCH_ERROR"
             log(f"Fetch error attempt {attempt+1}/{retries}: {e}", "WARN")
         if attempt < retries - 1:
             time.sleep(2 ** attempt)
     return None
 
 
-def fetch_sales_calendar() -> dict | None:
-    """Check the complete, unfiltered official JC list, never the odds subset."""
-    payload = fetch_json(SPORTTERY_SCHEDULE_API, retries=1)
+def _parse_sales_calendar(payload: object) -> dict | None:
     if (not isinstance(payload, dict) or payload.get("success") is not True
             or payload.get("emptyFlag") is not False or payload.get("errorCode") != "0"):
         return None
@@ -108,6 +130,31 @@ def fetch_sales_calendar() -> dict | None:
         return {"dates": dates, "total_count": len(ids), "updated_at": value["lastUpdateTime"]}
     except (KeyError, TypeError, ValueError):
         return None
+
+
+def read_sales_calendar(now: datetime, diagnostics: dict) -> tuple[dict | None, dict | None]:
+    """Return a validated calendar and its source for the read-only probe."""
+    payload = fetch_json(SPORTTERY_SCHEDULE_API, retries=1, diagnostics=diagnostics)
+    calendar = _parse_sales_calendar(payload)
+    if not calendar:
+        diagnostics.setdefault("status", "FETCH_ERROR" if payload is None else "INVALID_CALENDAR")
+        return None, None
+    try:
+        updated = datetime.strptime(calendar["updated_at"], "%Y-%m-%d %H:%M:%S").replace(tzinfo=SHANGHAI)
+    except (TypeError, ValueError):
+        diagnostics["status"] = "INVALID_TIMESTAMP"
+        return None, None
+    diagnostics.update(updated_at=updated.isoformat(), first_date=calendar["dates"][0])
+    if updated > now or active_business_dates(updated)[0] != active_business_dates(now)[0]:
+        diagnostics["status"] = "FUTURE_TIMESTAMP" if updated > now else "STALE_CALENDAR"
+        return None, None
+    diagnostics["status"] = "READY"
+    return calendar, payload
+
+
+def fetch_sales_calendar(now: datetime | None = None, diagnostics: dict | None = None) -> dict | None:
+    calendar, _ = read_sales_calendar(now or datetime.now(SHANGHAI), diagnostics if diagnostics is not None else {})
+    return calendar
 
 
 def parse_api_matches(match_info_list: list) -> list[dict]:

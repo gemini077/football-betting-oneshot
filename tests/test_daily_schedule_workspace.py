@@ -3,15 +3,17 @@ from __future__ import annotations
 import json
 import sys
 from datetime import date, datetime, timedelta
+from io import BytesIO
 from pathlib import Path
-from unittest.mock import patch
+from urllib.error import HTTPError
+from unittest.mock import ANY, patch
 
 import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 
-from scripts import daily_schedule_workspace
+from scripts import daily_schedule_workspace, probe_current_universe_rollover as probe
 import fetch_sporttery
 from base_prediction_jobs import sync_base_prediction_jobs
 from prediction_universe import update_prediction_universe
@@ -46,12 +48,55 @@ def _official_list():
     }
 
 
+def test_calendar_probe_and_refresh_report_same_block_without_retry(tmp_path):
+    spec = next(s for s in probe.PROBES if s["id"] == "B_uniform_match_list")
+    payloads = [_rejected_day(), _rejected_day("2026-12-25")]
+    error = HTTPError(fetch_sporttery.SPORTTERY_SCHEDULE_API, 567, "blocked", {}, None)
+    with patch.object(daily_schedule_workspace, "ROOT", tmp_path), \
+         patch.object(fetch_sporttery.urllib.request, "urlopen", side_effect=error) as request:
+        daily_schedule_workspace._confirm_sales_gaps(payloads, OBSERVED)
+        request.assert_called_once()
+        result = probe._fetch_probe(spec, "2026-12-24")
+    assert request.call_count == 2
+    first, second = request.call_args_list
+    assert first.args[0].full_url == second.args[0].full_url == spec["url"]
+    assert first.args[0].headers == second.args[0].headers
+    assert first.kwargs == second.kwargs == {"timeout": 15}
+    assert result["waf_blocked"] and not result["success"]
+    for payload in payloads:
+        assert not payload["success"]
+        state = daily_schedule_workspace._source_state(payload)
+        evidence = state["diagnostics"]["official_sales_calendar"]
+        assert evidence["status"] == result["calendar_status"] == "HTTP_ERROR"
+        assert evidence["http_status"] == result["http_status"] == 567
+
+
+@pytest.mark.parametrize("code,body,expected", [
+    (200, json.dumps(_official_list()).encode(), "READY"),
+    (200, b"<html>unavailable</html>", "INVALID_RESPONSE"),
+    (206, json.dumps(_official_list()).encode(), "HTTP_ERROR"),
+    (200, b'{"success": true}', "INVALID_CALENDAR"),
+])
+def test_calendar_probe_separates_source_readiness_from_historical_rows(code, body, expected):
+    spec = next(s for s in probe.PROBES if s["id"] == "B_uniform_match_list")
+    response = BytesIO(body)
+    response.getcode = lambda: code
+    with patch.object(probe, "datetime", wraps=datetime) as clock, \
+         patch.object(fetch_sporttery.urllib.request, "urlopen", return_value=response) as request:
+        clock.now.return_value = OBSERVED
+        result = probe._fetch_probe(spec, "2026-09-01")
+    request.assert_called_once()
+    assert result["calendar_status"] == expected
+    assert result["success"] is False
+    assert result["available_business_dates"] == (["2026-12-26"] if expected == "READY" else [])
+
+
 def test_leading_gap_uses_only_corroborated_empty_inventory(tmp_path):
     payloads = [_rejected_day(), _rejected_day("2026-12-25")]
     with patch.object(daily_schedule_workspace, "ROOT", tmp_path), \
          patch.object(fetch_sporttery, "fetch_json", return_value=_official_list()) as fetch:
         daily_schedule_workspace._confirm_sales_gaps(payloads, OBSERVED)
-    fetch.assert_called_once_with(fetch_sporttery.SPORTTERY_SCHEDULE_API, retries=1)
+    fetch.assert_called_once_with(fetch_sporttery.SPORTTERY_SCHEDULE_API, retries=1, diagnostics=ANY)
     for payload in payloads:
         day = payload["business_date"]
         universe = update_prediction_universe(day, payload, root=tmp_path / "universe")
@@ -60,6 +105,8 @@ def test_leading_gap_uses_only_corroborated_empty_inventory(tmp_path):
         evidence = universe["last_fetch"]["fallback_provenance"]
         assert evidence["rejected_nowscore"]["status"] == "BUSINESS_DATE_CONTRACT_REJECTED"
         assert evidence["official_sales_calendar"]["dates"] == ["2026-12-26"]
+        assert evidence["rejected_nowscore"]["diagnostics"]["official_sales_calendar"]["status"] == "READY"
+        assert daily_schedule_workspace._source_state(payload)["diagnostics"]["official_sales_calendar"]["first_date"] == "2026-12-26"
         jobs = sync_base_prediction_jobs(
             day, universe_root=tmp_path / "universe", jobs_root=tmp_path / "jobs",
             coverage_registry={}, historical_records=[],
@@ -69,7 +116,7 @@ def test_leading_gap_uses_only_corroborated_empty_inventory(tmp_path):
 
 @pytest.mark.parametrize("case", [
     "unavailable", "stale", "future_clock", "truncated", "bad_group", "bad_row",
-    "date_index_mismatch", "duplicate_id", "different_start", "target_listed",
+    "date_index_mismatch", "duplicate_id", "different_start", "target_listed", "invalid_time",
 ])
 def test_uncorroborated_gaps_remain_rejected(tmp_path, case):
     official = _official_list()
@@ -82,6 +129,8 @@ def test_uncorroborated_gaps_remain_rejected(tmp_path, case):
         value["lastUpdateTime"] = "2026-12-24 10:59:59"
     elif case == "future_clock":
         value["lastUpdateTime"] = "2026-12-24 16:51:00"
+    elif case == "invalid_time":
+        value["lastUpdateTime"] = "unknown"
     elif case == "truncated":
         value["totalCount"] = 2
     elif case == "bad_group":
@@ -102,6 +151,12 @@ def test_uncorroborated_gaps_remain_rejected(tmp_path, case):
         daily_schedule_workspace._confirm_sales_gaps(payloads, OBSERVED)
     assert payloads[0]["status"] == "BUSINESS_DATE_CONTRACT_REJECTED"
     assert payloads[0]["success"] is False
+    expected = {
+        "unavailable": "FETCH_ERROR", "stale": "STALE_CALENDAR", "future_clock": "FUTURE_TIMESTAMP",
+        "invalid_time": "INVALID_TIMESTAMP", "different_start": "FIRST_DATE_MISMATCH",
+        "target_listed": "FIRST_DATE_MISMATCH",
+    }
+    assert payloads[0]["diagnostics"]["official_sales_calendar"]["status"] == expected.get(case, "INVALID_CALENDAR")
 
 
 def test_sales_calendar_expires_at_shanghai_11am_not_midnight(tmp_path):
@@ -143,6 +198,7 @@ def test_empty_inventory_never_supersedes_saved_matches_or_jobs(tmp_path, folder
          patch.object(fetch_sporttery, "fetch_json", return_value=_official_list()):
         daily_schedule_workspace._confirm_sales_gaps(payloads, OBSERVED)
     assert payloads[0]["success"] is False
+    assert payloads[0]["diagnostics"]["official_sales_calendar"]["status"] == "SAVED_SCHEDULE_PRESENT"
 
 
 def _fetched_row(
