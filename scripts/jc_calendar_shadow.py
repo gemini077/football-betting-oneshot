@@ -87,6 +87,22 @@ def compare(store: SnapshotStore, digest: str, *, tomorrow: bool = False) -> dic
     result = {"business_date": day, "source_status": payload["status"],
               "captured_at": summary["captured_at"], "checked_at": finished.isoformat(),
               "digest": digest}
+    if payload["status"] == "FETCH_ERROR":
+        return {**result, "status": "SALES_PAGE_UNAVAILABLE"}
+    contract = payload.get("business_date_contract") or {}
+    if (payload["status"] == "BUSINESS_DATE_CONTRACT_REJECTED"
+            and not payload.get("error") and not fetched.get("matches")
+            and isinstance(contract, dict) and contract.get("explicit_no_current_events") is True
+            and contract.get("surface") == "nowscore_public_jc_sales"
+            and contract.get("date_selector_present") is True and contract.get("conflicting_groups") == {}
+            and contract.get("selected_date") == contract.get("requested_date") == day
+            and contract.get("headers") == [] and contract.get("valid") is False):
+        if summary["first_date"] <= day:
+            return {**result, "status": "CALENDAR_NOT_LATER"}
+        if daily._has_saved_schedule(day):
+            return {**result, "status": "SAVED_SCHEDULE_PRESENT"}
+        return {**result, "status": "SHADOW_NO_CURRENT_EVENTS",
+                "calendar_first_date": summary["first_date"]}
     if not first:
         return {**result, "status": "NO_LEADING_GAP_EVIDENCE"}
     if first != summary["first_date"]:
@@ -114,7 +130,7 @@ def main() -> int:
         } else "UNVERIFIABLE"
         result = {"status": "REJECTED", "reason": reason}
     print(json.dumps(result, sort_keys=True))
-    return 0 if result["status"] in {"CAPTURED", "SHADOW_AGREEMENT"} else 1
+    return 0 if result["status"] in {"CAPTURED", "SHADOW_AGREEMENT", "SHADOW_NO_CURRENT_EVENTS"} else 1
 
 
 if __name__ == "__main__":

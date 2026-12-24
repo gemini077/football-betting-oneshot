@@ -351,11 +351,25 @@ class _JcBusinessPageParser(HTMLParser):
         self.cell_active = False
         self.cell_text: list[str] = []
         self.rows: list[dict[str, object]] = []
+        self.sales_table_depth = 0
+        self.sales_table_count = 0
+        self.sales_rows: list[dict] = []
+        self.sales_table_conflict = False
 
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
         attributes = {key.lower(): value or "" for key, value in attrs}
         lower = tag.lower()
+        if lower == "table":
+            if attributes.get("id") == "MatchTable":
+                self.sales_table_count += 1
+                self.sales_table_depth = 1
+            elif self.sales_table_depth:
+                self.sales_table_depth += 1
+                self.sales_table_conflict = True
         if lower == "tr":
+            if (attributes.get("id", "").startswith("row_") or "matchid" in attributes
+                    or "cansale" in attributes or (self.sales_table_depth and self.tr_depth)):
+                self.sales_table_conflict = True
             if self.tr_depth == 0:
                 self.current = {
                     "attrs": attributes,
@@ -385,6 +399,10 @@ class _JcBusinessPageParser(HTMLParser):
 
     def handle_endtag(self, tag: str) -> None:
         lower = tag.lower()
+        if lower == "table" and self.sales_table_depth:
+            self.sales_table_depth -= 1
+            if self.tr_depth:
+                self.sales_table_conflict = True
         if lower in {"td", "th"} and self.current is not None and self.tr_depth == 1:
             self.current["cells"].append(" ".join("".join(self.cell_text).split()))
             self.cell_active = False
@@ -393,6 +411,8 @@ class _JcBusinessPageParser(HTMLParser):
             return
         self.tr_depth -= 1
         if self.tr_depth == 0 and self.current is not None:
+            if self.sales_table_depth:
+                self.sales_rows.append(self.current)
             self.rows.append(self.current)
             self.current = None
             self.cell_active = False
@@ -509,13 +529,13 @@ def parse_nowscore_jc_business_page(
         if group and group_date:
             group_dates.setdefault(group, []).append(group_date.isoformat())
 
-    selected_match = re.search(
+    selected_matches = re.findall(
         r"\bSelDate\s*=\s*['\"](\d{4}-\d{1,2}-\d{1,2})['\"]",
         page_text,
         re.I,
     )
     selected = _normalise_expected_date(
-        selected_match.group(1) if selected_match else None
+        selected_matches[0] if selected_matches else None
     )
     select_match = re.search(
         r"<select\b[^>]*onchange=[\"'][\s\S]*?</select>",
@@ -651,6 +671,16 @@ def parse_nowscore_jc_business_page(
             and not conflicting_groups
         ),
     }
+    # A selected, explicitly empty table says nothing about the next date.
+    # Keep the normal publication/fixture contract rejected even in this case.
+    if (not headers and selected_matches == [expected_text] and date_selector_present
+            and parser.sales_table_count == 1 and not parser.sales_table_depth
+            and not parser.sales_table_conflict and not parser.tr_depth
+            and re.search(r"</html\s*>\s*$", page_text, re.I)):
+        shape = [(row["attrs"].get("class"), len(row["cells"])) for row in parser.sales_rows]
+        if (shape == [("ttis", 12), ("ttis", 4), ("ni", 1)]
+                and parser.sales_rows[-1]["cells"] == ["竞彩暂没有开出当期赛事"]):
+            contract["explicit_no_current_events"] = True
     publication_status = _classify_nowscore_jc_publication(contract, expected)
     status = "PASS" if bool(
         contract["valid"]
