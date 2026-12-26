@@ -2,14 +2,147 @@ from __future__ import annotations
 
 import json
 import sys
-from datetime import date, timedelta
+from datetime import date, datetime, timedelta
 from pathlib import Path
 from unittest.mock import patch
+
+import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 
 from scripts import daily_schedule_workspace
+import fetch_sporttery
+from base_prediction_jobs import sync_base_prediction_jobs
+from prediction_universe import update_prediction_universe
+
+
+OBSERVED = datetime.fromisoformat("2026-12-24T16:50:24+08:00")
+
+
+def _rejected_day(day="2026-12-24"):
+    return daily_schedule_workspace._nowscore_schedule_payload(day, {
+        "status": "BUSINESS_DATE_CONTRACT_REJECTED", "success": False, "matches": [],
+        "business_date_contract": {
+            "surface": "nowscore_public_jc_sales", "selected_date": day,
+            "requested_date": day, "date_selector_present": True, "valid": False,
+            "requested_header": None, "conflicting_groups": {},
+            "headers": [{"group": "周六", "date": "2026-12-26", "sales_window": "11:00--次日11:00"}],
+        },
+    })
+
+
+def _official_list():
+    return {
+        "success": True, "errorCode": "0", "emptyFlag": False,
+        "value": {
+            "lastUpdateTime": "2026-12-24 11:00:02", "totalCount": 1,
+            "matchDateList": [{"businessDate": "2026-12-26"}],
+            "matchInfoList": [{
+                "businessDate": "2026-12-26", "matchCount": 1,
+                "subMatchList": [{"businessDate": "2026-12-26", "matchId": 2043681}],
+            }],
+        },
+    }
+
+
+def test_leading_gap_uses_only_corroborated_empty_inventory(tmp_path):
+    payloads = [_rejected_day(), _rejected_day("2026-12-25")]
+    with patch.object(daily_schedule_workspace, "ROOT", tmp_path), \
+         patch.object(fetch_sporttery, "fetch_json", return_value=_official_list()) as fetch:
+        daily_schedule_workspace._confirm_sales_gaps(payloads, OBSERVED)
+    fetch.assert_called_once_with(fetch_sporttery.SPORTTERY_SCHEDULE_API, retries=1)
+    for payload in payloads:
+        day = payload["business_date"]
+        universe = update_prediction_universe(day, payload, root=tmp_path / "universe")
+        assert universe["status"] == "EMPTY_CONFIRMED"
+        assert universe["source"] == "sporttery.cn" and universe["fixtures"] == []
+        evidence = universe["last_fetch"]["fallback_provenance"]
+        assert evidence["rejected_nowscore"]["status"] == "BUSINESS_DATE_CONTRACT_REJECTED"
+        assert evidence["official_sales_calendar"]["dates"] == ["2026-12-26"]
+        jobs = sync_base_prediction_jobs(
+            day, universe_root=tmp_path / "universe", jobs_root=tmp_path / "jobs",
+            coverage_registry={}, historical_records=[],
+        )
+        assert jobs["status"] == "EMPTY_CONFIRMED" and jobs["jobs"] == []
+
+
+@pytest.mark.parametrize("case", [
+    "unavailable", "stale", "future_clock", "truncated", "bad_group", "bad_row",
+    "date_index_mismatch", "duplicate_id", "different_start", "target_listed",
+])
+def test_uncorroborated_gaps_remain_rejected(tmp_path, case):
+    official = _official_list()
+    value = official["value"]
+    group = value["matchInfoList"][0]
+    row = group["subMatchList"][0]
+    if case == "unavailable":
+        official = None
+    elif case == "stale":
+        value["lastUpdateTime"] = "2026-12-24 10:59:59"
+    elif case == "future_clock":
+        value["lastUpdateTime"] = "2026-12-24 16:51:00"
+    elif case == "truncated":
+        value["totalCount"] = 2
+    elif case == "bad_group":
+        group["matchCount"] = 2
+    elif case == "bad_row":
+        row["businessDate"] = "2026-12-24"
+    elif case == "date_index_mismatch":
+        value["matchDateList"] = []
+    elif case == "duplicate_id":
+        group["subMatchList"].append(row)
+        value["totalCount"] = group["matchCount"] = 2
+    else:
+        day = "2026-12-24" if case == "target_listed" else "2026-12-27"
+        group["businessDate"] = row["businessDate"] = value["matchDateList"][0]["businessDate"] = day
+    payloads = [_rejected_day()]
+    with patch.object(daily_schedule_workspace, "ROOT", tmp_path), \
+         patch.object(fetch_sporttery, "fetch_json", return_value=official):
+        daily_schedule_workspace._confirm_sales_gaps(payloads, OBSERVED)
+    assert payloads[0]["status"] == "BUSINESS_DATE_CONTRACT_REJECTED"
+    assert payloads[0]["success"] is False
+
+
+def test_sales_calendar_expires_at_shanghai_11am_not_midnight(tmp_path):
+    payloads = [_rejected_day("2026-12-25")]
+    with patch.object(daily_schedule_workspace, "ROOT", tmp_path), \
+         patch.object(fetch_sporttery, "fetch_json", return_value=_official_list()):
+        daily_schedule_workspace._confirm_sales_gaps(
+            payloads, datetime.fromisoformat("2026-12-25T02:59:59+00:00")
+        )
+        assert payloads[0]["status"] == "EMPTY_CONFIRMED"
+        payloads = [_rejected_day("2026-12-25")]
+        daily_schedule_workspace._confirm_sales_gaps(
+            payloads, datetime.fromisoformat("2026-12-25T03:00:00+00:00")
+        )
+        assert payloads[0]["status"] == "BUSINESS_DATE_CONTRACT_REJECTED"
+
+
+def test_wrong_selector_internal_gap_and_past_days_do_not_trigger_official_request():
+    wrong = _rejected_day()
+    wrong["business_date_contract"]["selected_date"] = "2026-12-26"
+    gap = _rejected_day()
+    gap["business_date_contract"]["headers"].insert(
+        0, {"group": "周三", "date": "2026-12-23", "sales_window": "11:00--次日11:00"}
+    )
+    with patch.object(fetch_sporttery, "fetch_json") as fetch:
+        daily_schedule_workspace._confirm_sales_gaps([wrong, gap, _rejected_day("2026-12-23")], OBSERVED)
+        fetch.assert_not_called()
+
+
+@pytest.mark.parametrize("folder", ["prediction_universe", "base_prediction_jobs"])
+def test_empty_inventory_never_supersedes_saved_matches_or_jobs(tmp_path, folder):
+    directory = tmp_path / "data" / folder
+    directory.mkdir(parents=True)
+    path = directory / "2026-12-24.json"
+    path.write_text(json.dumps({"business_date": "2026-12-24", "status": "READY",
+                                "fixtures": [{"matchId": 1}], "jobs": [{"status": "FROZEN"}]}))
+    payloads = [_rejected_day()]
+    with patch.object(daily_schedule_workspace, "ROOT", tmp_path), \
+         patch.object(fetch_sporttery, "fetch_json", return_value=_official_list()):
+        daily_schedule_workspace._confirm_sales_gaps(payloads, OBSERVED)
+    assert payloads[0]["success"] is False
 
 
 def _fetched_row(
@@ -199,6 +332,23 @@ def test_attach_nowscore_bindings_uses_current_jc_rows_without_legacy_schedule_f
     assert result["bound"] == 1
     assert result["ambiguous"] == 0
     assert payloads[0]["matches"][0]["nowscoreMatchStatus"] == "EXACT_MATCH"
+
+
+def test_successful_lookahead_cannot_refresh_stale_empty_day(tmp_path, capsys):
+    target = _rejected_day()
+    lookahead = {"business_date": "2026-12-25", "source": "sporttery.cn",
+                 "success": True, "status": "EMPTY_CONFIRMED", "matches": []}
+    with patch.object(daily_schedule_workspace, "ROOT", tmp_path), \
+         patch.object(daily_schedule_workspace, "fetch_nowscore_jc_schedule", return_value={}), \
+         patch.object(daily_schedule_workspace, "_nowscore_schedule_payload", side_effect=[target, lookahead]), \
+         patch.object(daily_schedule_workspace, "fetch_sales_calendar", return_value=None), \
+         patch.object(daily_schedule_workspace, "update_prediction_universe", return_value={"status": "EMPTY_CONFIRMED"}), \
+         patch.object(daily_schedule_workspace, "sync_base_prediction_jobs", return_value={"status": "EMPTY_CONFIRMED"}), \
+         patch.object(daily_schedule_workspace, "build") as build, \
+         patch.object(sys, "argv", ["daily_schedule_workspace.py", "--date", "2026-12-24"]):
+        assert daily_schedule_workspace.main() == 1
+    assert json.loads(capsys.readouterr().out)["refresh_status"] == "failed_kept_previous_workspace"
+    build.assert_not_called()
 
 
 def test_main_keeps_both_universe_snapshots_failed_without_secondary_schedule_provider(tmp_path):

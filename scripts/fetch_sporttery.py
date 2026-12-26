@@ -30,6 +30,7 @@ from pathlib import Path
 
 # ── 配置 ──────────────────────────────────────────
 SPORTTERY_API = "https://webapi.sporttery.cn/gateway/uniform/football/getMatchCalculatorV1.qry?channel=tycp"
+SPORTTERY_SCHEDULE_API = "https://webapi.sporttery.cn/gateway/uniform/football/getMatchListV1.qry?clientCode=3001"
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_CACHE_DIR = PROJECT_ROOT / "data" / "source_cache" / "sporttery"
 CACHE_TTL_HOURS = 1
@@ -72,6 +73,41 @@ def fetch_json(url: str, retries: int = 3) -> dict | None:
         if attempt < retries - 1:
             time.sleep(2 ** attempt)
     return None
+
+
+def fetch_sales_calendar() -> dict | None:
+    """Check the complete, unfiltered official JC list, never the odds subset."""
+    payload = fetch_json(SPORTTERY_SCHEDULE_API, retries=1)
+    if (not isinstance(payload, dict) or payload.get("success") is not True
+            or payload.get("emptyFlag") is not False or payload.get("errorCode") != "0"):
+        return None
+    try:
+        value = payload["value"]
+        groups = value["matchInfoList"]
+        dates = [item["businessDate"] for item in value["matchDateList"]]
+        if not dates or dates != sorted(set(dates)) or not isinstance(groups, list):
+            return None
+        if dates != [group["businessDate"] for group in groups]:
+            return None
+        ids = set()
+        for group in groups:
+            day = group["businessDate"]
+            rows = group["subMatchList"]
+            if (datetime.strptime(day, "%Y-%m-%d").date().isoformat() != day
+                    or not isinstance(rows, list) or not rows
+                    or type(group["matchCount"]) is not int or group["matchCount"] != len(rows)):
+                return None
+            for row in rows:
+                match_id = str(row["matchId"])
+                if (row["businessDate"] != day or not match_id.isdecimal()
+                        or int(match_id) <= 0 or match_id in ids):
+                    return None
+                ids.add(match_id)
+        if type(value["totalCount"]) is not int or len(ids) != value["totalCount"]:
+            return None
+        return {"dates": dates, "total_count": len(ids), "updated_at": value["lastUpdateTime"]}
+    except (KeyError, TypeError, ValueError):
+        return None
 
 
 def parse_api_matches(match_info_list: list) -> list[dict]:
