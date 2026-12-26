@@ -137,7 +137,8 @@ def comparison(pairs):
     return {"matches": len(pairs), "models": models, "deltas": deltas}
 
 
-def replay(root):
+def matched_seasons(root):
+    """Yield each validated season with its full calendar and matched subset in order."""
     prior = read_archive(root, "prior")["matches"]
     baseline.validate_season(prior, 2022)
     partial = read_archive(root, "partial")["matches"]
@@ -147,22 +148,27 @@ def replay(root):
     extra = index_markets(read_archive(root, "supplement")["games"], True, seen)
     if len(markets) != 760 or len(extra) != 374:
         raise ValueError("unexpected archive coverage")
-    result = {"scope": "retrospective_only", "quote_timestamps_available": False,
-              "asof_verified_matches": 0, "excluded": {}}
-    primary = []
     for season, label in (("2324", "2023-24"), ("2425", "2024-25"), ("2526", "2025-26")):
         supplemental = season == "2526"
         rows = partial if supplemental else baseline.load_season(root / "data", label)
         matches, excluded = pair_season(season, rows, extra if supplemental else markets,
                                         partial=supplemental)
+        yield label, prior, rows, matches, excluded
+        prior = rows
+
+
+def replay(root):
+    result = {"scope": "retrospective_only", "quote_timestamps_available": False,
+              "asof_verified_matches": 0, "excluded": {}}
+    primary = []
+    for label, prior, _, matches, excluded in matched_seasons(root):
         pairs = evaluate(prior, matches)
         result["excluded"][label] = excluded
-        if supplemental:
+        if label == "2025-26":
             result["supplement_2025-26"] = comparison(pairs)
         else:
             result[label] = comparison(pairs)
             primary.extend(pairs)
-            prior = rows
     result["complete_seasons"] = comparison(primary)
     return result
 
