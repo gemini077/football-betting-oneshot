@@ -8,6 +8,8 @@ import json
 from datetime import date, datetime, timedelta
 from pathlib import Path
 
+from automation_cycle import SHANGHAI, active_business_dates, next_business_date
+from fetch_sporttery import SPORTTERY_SCHEDULE_API, fetch_sales_calendar
 from match_workspace import ROOT, build
 from nowscore_markets import (
     fetch_nowscore_jc_schedule,
@@ -226,6 +228,84 @@ def _nowscore_schedule_payload(business_date: str, fetched: dict) -> dict:
     }
 
 
+def _first_later_sales_day(payload: dict) -> str | None:
+    """Only a leading gap on a correctly selected JC page can be corroborated."""
+    day = payload["business_date"]
+    contract = payload.get("business_date_contract")
+    if (payload.get("status") != "BUSINESS_DATE_CONTRACT_REJECTED"
+            or payload.get("error") or payload.get("matches")
+            or not isinstance(contract, dict) or contract.get("valid") is not False
+            or contract.get("surface") != "nowscore_public_jc_sales"
+            or contract.get("selected_date") != day or contract.get("requested_date") != day
+            or contract.get("date_selector_present") is not True
+            or contract.get("requested_header") or contract.get("conflicting_groups") != {}):
+        return None
+    headers = contract.get("headers")
+    if not isinstance(headers, list) or not headers:
+        return None
+    dates = []
+    for header in headers:
+        if not isinstance(header, dict) or header.get("sales_window") != "11:00--次日11:00":
+            return None
+        try:
+            published = date.fromisoformat(header["date"])
+        except (KeyError, TypeError, ValueError):
+            return None
+        if (published.isoformat() <= day or header.get("group") != "周" + "一二三四五六日"[published.weekday()]):
+            return None
+        dates.append(published.isoformat())
+    return dates[0] if dates == sorted(set(dates)) else None
+
+
+def _has_saved_schedule(day: str) -> bool:
+    for folder, rows, count in (("prediction_universe", "fixtures", "fixture_count"),
+                                ("base_prediction_jobs", "jobs", "job_count")):
+        path = ROOT / "data" / folder / f"{day}.json"
+        try:
+            saved = json.loads(path.read_text(encoding="utf-8"))
+        except FileNotFoundError:
+            continue
+        except (OSError, ValueError):
+            return True
+        if (not isinstance(saved, dict) or saved.get("business_date") != day
+                or saved.get("status") == "READY" or saved.get(rows) != [] or saved.get(count) != 0):
+            return True
+    return False
+
+
+def _confirm_sales_gaps(payloads: list[dict], now: datetime) -> None:
+    """Confirm only currently listed inventory. Recheck both sources on every refresh."""
+    active, _ = active_business_dates(now)
+    eligible = {active, next_business_date(active)}
+    candidates = [(index, _first_later_sales_day(p)) for index, p in enumerate(payloads)
+                  if p["business_date"] in eligible]
+    if not any(first for _, first in candidates):
+        return
+    calendar = fetch_sales_calendar()
+    if not calendar:
+        return
+    try:
+        updated = datetime.strptime(calendar["updated_at"], "%Y-%m-%d %H:%M:%S").replace(tzinfo=SHANGHAI)
+    except (TypeError, ValueError):
+        return
+    if updated > now or active_business_dates(updated)[0] != active:
+        return
+    for index, first in candidates:
+        original = payloads[index]
+        day = original["business_date"]
+        if first != calendar["dates"][0] or _has_saved_schedule(day):
+            continue
+        payloads[index] = {
+            "date": day, "business_date": day, "source": "sporttery.cn",
+            "url": SPORTTERY_SCHEDULE_API, "business_date_source": "sporttery_uniform_match_list",
+            "fetch_time": now.isoformat(), "fetched_at": now.isoformat(),
+            "success": True, "status": "EMPTY_CONFIRMED",
+            "matches": [], "unfiltered_match_count": 0,
+            "fallback_provenance": {"rejected_nowscore": _source_state(original),
+                                    "official_sales_calendar": calendar},
+        }
+
+
 def _payload_nowscore_schedule_rows(payloads: list[dict]) -> list[dict]:
     rows: list[dict] = []
     for payload in payloads:
@@ -336,6 +416,7 @@ def main() -> int:
         payload = _nowscore_schedule_payload(business_date, fetched)
         payloads.append(payload)
     nowscore_binding = attach_nowscore_bindings(payloads)
+    _confirm_sales_gaps(payloads, now)
     universe_snapshots = []
     base_job_snapshots = []
     for offset, payload in enumerate(payloads):
@@ -374,7 +455,8 @@ def main() -> int:
             "coverage_registry_digest": base_jobs.get("coverage_registry_digest"),
             "coverage_summary": base_jobs.get("coverage_summary", {}),
         })
-        schedule_path = output_dir / f"{stamp}_nowscore_jc_{business_date}.json"
+        source = "sporttery_jc" if payload["source"] == "sporttery.cn" else "nowscore_jc"
+        schedule_path = output_dir / f"{stamp}_{source}_{business_date}.json"
         schedule_path.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
         schedule_paths.append(schedule_path)
     match_ids = {
@@ -407,9 +489,8 @@ def main() -> int:
             "base_prediction_jobs": base_job_snapshots,
         }, ensure_ascii=False, indent=2))
         return 0
-    # 抓取全部失败时保留旧工作台。失败诊断文件可以落盘，但绝不能用新的页面
-    # 生成时间伪装成赛程已更新。
-    if not successful_payloads:
+    # A successful lookahead must not make a stale target-day snapshot current.
+    if not _payload_is_successful(payloads[0]):
         print(json.dumps({
             "date": args.date,
             "business_dates": business_dates,
